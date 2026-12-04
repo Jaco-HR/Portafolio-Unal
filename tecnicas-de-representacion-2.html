@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Técnicas de Representación II — Portafolio UNAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amaranth:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Estilos específicos del contenido y galerías para evitar conflictos con styles.css */
+    main.main-content .eg-container {
+      max-width: 1200px !important;
+      margin: 0 auto !important;
+      padding: 48px 30px !important;
+    }
+    main.main-content .eg-intro-grid {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) !important;
+      gap: 32px !important;
+      align-items: center !important;
+      margin-bottom: 44px !important;
+    }
+    main.main-content .eg-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      margin-bottom: 12px;
+      background: #2b2b2b;
+      color: #f0f0f0;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    main.main-content .eg-title {
+      margin: 0 0 16px;
+      color: #ffffff;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      line-height: 1.2;
+    }
+    main.main-content .eg-intro-text p {
+      margin: 0;
+      color: #9e9e9e;
+      font-family: "Amaranth", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      letter-spacing: 0.8px;
+      text-align: justify;
+    }
+    main.main-content .eg-intro-media figure {
+      margin: 0 !important;
+    }
+    main.main-content .eg-intro-media img {
+      width: 100% !important;
+      height: auto !important;
+      display: block !important;
+      border-radius: 2px;
+      cursor: zoom-in;
+      color: #cfcfcf;
+      font-family: "Montserrat", sans-serif;
+      font-size: 12px;
+    }
+    main.main-content .eg-divider {
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      margin: 44px 0 !important;
+    }
+    main.main-content .eg-section-title {
+      margin: 0 0 22px !important;
+      color: #b0b0b0;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      font-size: clamp(1.2rem, 2vw, 1.5rem);
+      line-height: 1.3;
+      text-align: center;
+    }
+    main.main-content .eg-grid-6 {
+      display: grid !important;
+      grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+      gap: 14px !important;
+      align-items: start !important;
+    }
+    main.main-content .eg-grid-3 {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 20px !important;
+      align-items: start !important;
+    }
+    main.main-content .eg-card {
+      margin: 0 !important;
+      background: #141414;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+    main.main-content .eg-card img {
+      width: 100% !important;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block !important;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+    main.main-content .eg-card img:hover {
+      transform: scale(1.02);
+    }
+    main.main-content .eg-nav-arrows {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 12px 0 8px;
+    }
+    main.main-content .eg-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 38px;
+      padding: 0 14px;
+      background: #ffffff;
+      color: #000000;
+      font-family: "Montserrat", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    main.main-content .eg-nav-btn:hover {
+      opacity: 0.85;
+      transform: translateY(-1px);
+    }
+    main.main-content .eg-credits {
+      text-align: center;
+      color: #d5d5d5;
+      font-family: "Montserrat", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.7;
+      text-transform: uppercase;
+    }
+    .eg-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .eg-lightbox.is-open {
+      display: flex;
+    }
+    .eg-lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      object-fit: contain;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.75);
+    }
+    .eg-lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 24px;
+      background: transparent;
+      border: 0;
+      color: #ffffff;
+      font-size: 36px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      main.main-content .eg-intro-grid,
+      main.main-content .eg-grid-3 {
+        grid-template-columns: 1fr !important;
+      }
+      main.main-content .eg-grid-6 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+  </style>
+</head>
+<body class="portfolio-page subpage-tecnicas">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Inicio Portafolio UNAL">
+        <img src="assets/logo-unal-portafolio.png" alt="PORTAFOLIO UNAL">
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li class="has-dropdown">
+            <a href="proyectos.html">Proyectos</a>
+            <ul class="dropdown-menu">
+              <li><a href="proyectos-1.html">Proyectos 1</a></li>
+              <li><a href="proyectos-2.html">Proyectos 2</a></li>
+              <li><a href="proyectos-3.html">Proyectos 3</a></li>
+              <li><a href="proyectos-4.html">Proyectos 4</a></li>
+              <li><a href="proyectos-5.html">Proyectos 5</a></li>
+              <li><a href="proyectos-6.html">Proyectos 6</a></li>
+              <li><a href="proyectos-7.html">Proyectos 7</a></li>
+              <li><a href="enfasis-1.html">Énfasis 1</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="urbanismo.html">Urbanismo</a>
+            <ul class="dropdown-menu">
+              <li><a href="urbanismo-1.html">Urbanismo 1</a></li>
+              <li><a href="urbanismo-2.html">Urbanismo 2</a></li>
+              <li><a href="espacio-publico.html">Espacio Público</a></li>
+              <li><a href="pae-analisis-parques.html">PAE Análisis Parques</a></li>
+              <li><a href="paisaje-y-proyecto.html">Paisaje y Proyecto</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="historia.html">Historia</a>
+            <ul class="dropdown-menu">
+              <li><a href="historia-1.html">Historia 1</a></li>
+              <li><a href="historia-2.html">Historia 2</a></li>
+              <li><a href="historia-3.html">Historia 3</a></li>
+              <li><a href="historia-4.html">Historia 4</a></li>
+              <li><a href="historia-5.html">Historia 5</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown is-active">
+            <a href="tecnicas-de-representacion.html" class="active">Técnicas de representación</a>
+            <ul class="dropdown-menu">
+              <li class="has-dropdown">
+                <a href="tecnicas-de-representacion-1.html">Técnicas de representación 1</a>
+                <ul class="dropdown-menu">
+                  <li><a href="dibujo-arquitectonico.html">Dibujo Arquitectonico</a></li>
+                  <li><a href="dibujo-a-mano-alzada.html">Dibujo a mano alzada</a></li>
+                  <li><a href="exploracion-grafica.html">Exploración Grafica</a></li>
+                </ul>
+              </li>
+              <li><a href="tecnicas-de-representacion-2.html" class="active">Técnicas de representación 2</a></li>
+              <li><a href="tecnicas-de-representacion-3.html">Técnicas de representación 3</a></li>
+              <li><a href="3d-y-4d.html">3D y 4D</a></li>
+              <li><a href="introduccion-al-uso-de-bim.html">Introducción al uso de BIM</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnologia.html">Tecnología</a>
+            <ul class="dropdown-menu">
+              <li><a href="tecnologia-1.html">Tecnología 1</a></li>
+              <li><a href="tecnologia-2.html">Tecnología 2</a></li>
+              <li><a href="tecnologia-3.html">Tecnología 3</a></li>
+              <li><a href="tecnologia-4.html">Tecnología 4</a></li>
+              <li><a href="tecnologia-5.html">Tecnología 5</a></li>
+              <li><a href="tecnologia-6.html">Tecnología 6</a></li>
+              <li><a href="tecnologia-7.html">Tecnología 7</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="otros-trabajos.html">Otros Trabajos</a>
+            <ul class="dropdown-menu">
+              <li><a href="bioclimatica.html">Bioclimática</a></li>
+              <li><a href="diseno-en-guadua.html">Diseño en Guadua</a></li>
+              <li><a href="arquitectura-historia-y-cine.html">Arquitectura Historia y Cine</a></li>
+              <li><a href="laboratorio-de-tecnologia.html">Laboratorio de Tecnología</a></li>
+              <li><a href="introduccion-a-la-arquitectura.html">Introducción a la Arquitectura</a></li>
+              <li><a href="diseno-independientes.html">Diseño Independientes</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="eg-container">
+      <section class="eg-intro-grid" aria-labelledby="t2-titulo">
+        <div class="eg-intro-text">
+          <span class="eg-badge">TÉCNICAS DE REPRESENTACIÓN</span>
+          <h1 id="t2-titulo" class="eg-title">Técnicas De Representación II</h1>
+          <p>En el segundo módulo de Técnicas de Representación, se continúa con los principios del dibujo arquitectónico. Los estudiantes refuerzan sus conocimientos en lo aprendido anteriormente y estos ven introducido un nuevo tema, dibujo asistido por computador, en el cual aprenden nuevas competencias en base a AutoCAD y Revit.</p>
+        </div>
+        <div class="eg-intro-media">
+          <figure class="eg-card">
+            <img src="assets/webly-djandjadfn.jpg" alt="Técnicas de Representación II — Dibujo arquitectónico">
+          </figure>
+        </div>
+      </section>
+
+      <hr class="eg-divider">
+
+      <section aria-labelledby="dibujo-tecnico-titulo">
+        <h2 id="dibujo-tecnico-titulo" class="eg-section-title">Dibujo técnico</h2>
+        <div class="eg-grid-6">
+          <figure class="eg-card"><img src="assets/20241030-143150.jpg" alt="Dibujo técnico 1"></figure>
+          <figure class="eg-card"><img src="assets/20241030-143210.jpg" alt="Dibujo técnico 2"></figure>
+          <figure class="eg-card"><img src="assets/20241030-143233.jpg" alt="Dibujo técnico 3"></figure>
+          <figure class="eg-card"><img src="assets/20241030-143250.jpg" alt="Dibujo técnico 4"></figure>
+          <figure class="eg-card"><img src="assets/20241030-143332.jpg" alt="Dibujo técnico 5"></figure>
+          <figure class="eg-card"><img src="assets/20241030-143349.jpg" alt="Dibujo técnico 6"></figure>
+          <figure class="eg-card"><img src="assets/20241030-143403.jpg" alt="Dibujo técnico 7"></figure>
+          <figure class="eg-card"><img src="assets/20241030-143417.jpg" alt="Dibujo técnico 8"></figure>
+          <figure class="eg-card"><img src="assets/20241030-143432.jpg" alt="Dibujo técnico 9"></figure>
+          <figure class="eg-card"><img src="assets/20241030-143447.jpg" alt="Dibujo técnico 10"></figure>
+          <figure class="eg-card"><img src="assets/20241030-143510.jpg" alt="Dibujo técnico 11"></figure>
+          <figure class="eg-card"><img src="assets/20241030-143525.jpg" alt="Dibujo técnico 12"></figure>
+        </div>
+      </section>
+
+      <hr class="eg-divider">
+
+      <section aria-labelledby="mano-alzada-titulo">
+        <h2 id="mano-alzada-titulo" class="eg-section-title">Dibujo a Mano alzada</h2>
+        <div class="eg-grid-6">
+          <figure class="eg-card"><img src="assets/20241030-143052.jpg" alt="Dibujo a mano alzada 1"></figure>
+          <figure class="eg-card"><img src="assets/20241030-143107.jpg" alt="Dibujo a mano alzada 2"></figure>
+          <figure class="eg-card"><img src="assets/030323-i.jpg" alt="Dibujo a mano alzada 3"></figure>
+          <figure class="eg-card"><img src="assets/20241030-143313.jpg" alt="Dibujo a mano alzada 4"></figure>
+          <figure class="

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dibujo a mano alzada — Técnicas de representación 1 | Portafolio UNAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amaranth:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Estilos específicos del contenido y galerías para evitar conflictos con styles.css */
+    main.main-content .eg-container {
+      max-width: 1200px !important;
+      margin: 0 auto !important;
+      padding: 48px 30px !important;
+    }
+    main.main-content .eg-intro-grid {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) !important;
+      gap: 32px !important;
+      align-items: center !important;
+      margin-bottom: 44px !important;
+    }
+    main.main-content .eg-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      margin-bottom: 12px;
+      background: #e08484;
+      color: #ffffff;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    main.main-content .eg-title {
+      margin: 0 0 16px;
+      color: #ffffff;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      line-height: 1.2;
+    }
+    main.main-content .eg-intro-text p {
+      margin: 0;
+      color: #9e9e9e;
+      font-family: "Amaranth", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      letter-spacing: 0.8px;
+      text-align: justify;
+    }
+    main.main-content .eg-intro-text strong {
+      color: #e0e0e0;
+    }
+    main.main-content .eg-cta-note {
+      display: inline-block;
+      margin-top: 22px !important;
+      color: #e08484 !important;
+      font-family: "Montserrat", sans-serif !important;
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      font-style: italic;
+      text-decoration: underline;
+      letter-spacing: 0.08em !important;
+      text-transform: uppercase;
+      text-align: left !important;
+    }
+    main.main-content .eg-cta-note:hover {
+      color: #f3a4a4 !important;
+    }
+    main.main-content .eg-intro-media figure {
+      margin: 0 !important;
+    }
+    main.main-content .eg-intro-media img {
+      width: 100% !important;
+      height: auto !important;
+      display: block !important;
+      border-radius: 2px;
+      cursor: zoom-in;
+      color: #cfcfcf;
+      font-family: "Montserrat", sans-serif;
+      font-size: 12px;
+    }
+    main.main-content .eg-divider {
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      margin: 44px 0 !important;
+    }
+    main.main-content .eg-section-title {
+      margin: 0 0 22px !important;
+      color: #b0b0b0;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      font-size: clamp(1.2rem, 2vw, 1.5rem);
+      line-height: 1.3;
+      text-align: center;
+    }
+    main.main-content .eg-split-block {
+      display: grid !important;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr) !important;
+      gap: 28px !important;
+      align-items: start !important;
+    }
+    main.main-content .eg-prose p {
+      margin: 0 0 14px;
+      color: #9e9e9e;
+      font-family: "Amaranth", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      letter-spacing: 0.8px;
+      text-align: justify;
+    }
+    main.main-content .eg-prose p:last-child {
+      margin-bottom: 0;
+    }
+    main.main-content .eg-grid-2 {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 20px !important;
+      align-items: start !important;
+    }
+    main.main-content .eg-col-stack {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 20px !important;
+    }
+    main.main-content .eg-card {
+      margin: 0 !important;
+      background: #141414;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+    main.main-content .eg-card img {
+      width: 100% !important;
+      height: auto !important;
+      display: block !important;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+    main.main-content .eg-card img:hover {
+      transform: scale(1.02);
+    }
+    main.main-content .eg-nav-arrows {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 12px 0 8px;
+    }
+    main.main-content .eg-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 38px;
+      padding: 0 14px;
+      background: #ffffff;
+      color: #000000;
+      font-family: "Montserrat", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    main.main-content .eg-nav-btn:hover {
+      opacity: 0.85;
+      transform: translateY(-1px);
+    }
+    main.main-content .eg-credits {
+      text-align: center;
+      color: #d5d5d5;
+      font-family: "Montserrat", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.7;
+      text-transform: uppercase;
+    }
+    .eg-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .eg-lightbox.is-open {
+      display: flex;
+    }
+    .eg-lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      object-fit: contain;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.75);
+    }
+    .eg-lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 24px;
+      background: transparent;
+      border: 0;
+      color: #ffffff;
+      font-size: 36px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      main.main-content .eg-intro-grid,
+      main.main-content .eg-split-block,
+      main.main-content .eg-grid-2 {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+</head>
+<body class="portfolio-page subpage-tecnicas">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Inicio Portafolio UNAL">
+        <img src="assets/logo-unal-portafolio.png" alt="PORTAFOLIO UNAL">
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li class="has-dropdown">
+            <a href="pagina_proyectos.html">Proyectos</a>
+            <ul class="dropdown-menu">
+              <li><a href="proyectos-1.html">Proyectos 1</a></li>
+              <li><a href="proyectos-2.html">Proyectos 2</a></li>
+              <li><a href="proyectos-3.html">Proyectos 3</a></li>
+              <li><a href="proyectos-4.html">Proyectos 4</a></li>
+              <li><a href="proyectos-5.html">Proyectos 5</a></li>
+              <li><a href="proyectos-6.html">Proyectos 6</a></li>
+              <li><a href="proyectos-7.html">Proyectos 7</a></li>
+              <li><a href="enfasis-1.html">Énfasis 1</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="pagina_urbanismo.html">Urbanismo</a>
+            <ul class="dropdown-menu">
+              <li><a href="urbanismo-1.html">Urbanismo 1</a></li>
+              <li><a href="urbanismo-2.html">Urbanismo 2</a></li>
+              <li><a href="espacio-publico.html">Espacio Público</a></li>
+              <li><a href="pae-analisis-parques.html">PAE Análisis Parques</a></li>
+              <li><a href="paisaje-y-proyecto.html">Paisaje y Proyecto</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="pagina_historia.html">Historia</a>
+            <ul class="dropdown-menu">
+              <li><a href="historia-1.html">Historia 1</a></li>
+              <li><a href="historia-2.html">Historia 2</a></li>
+              <li><a href="historia-3.html">Historia 3</a></li>
+              <li><a href="historia-4.html">Historia 4</a></li>
+              <li><a href="historia-5.html">Historia 5</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown is-active">
+            <a href="tecnicas-de-representacion.html" class="active">Técnicas de representación</a>
+            <ul class="dropdown-menu">
+              <li class="has-dropdown is-active">
+                <a href="tecnicas-de-representacion-1.html" class="active">Técnicas de representación 1</a>
+                <ul class="dropdown-menu">
+                  <li><a href="dibujo-arquitectonico.html">Dibujo Arquitectonico</a></li>
+                  <li><a href="dibujo-a-mano-alzada.html" class="active">Dibujo a mano alzada</a></li>
+                  <li><a href="exploracion-grafica.html">Exploración Grafica</a></li>
+                </ul>
+              </li>
+              <li><a href="tecnicas-de-representacion-2.html">Técnicas de representación 2</a></li>
+              <li><a href="tecnicas-de-representacion-3.html">Técnicas de representación 3</a></li>
+              <li><a href="3d-y-4d.html">3D y 4D</a></li>
+              <li><a href="introduccion-al-uso-de-bim.html">Introducción al uso de BIM</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="pagina_tecnologia.html">Tecnología</a>
+            <ul class="dropdown-menu">
+              <li><a href="tecnologia-1.html">Tecnología 1</a></li>
+              <li><a href="tecnologia-2.html">Tecnología 2</a></li>
+              <li><a href="tecnologia-3.html">Tecnología 3</a></li>
+              <li><a href="tecnologia-4.html">Tecnología 4</a></li>
+              <li><a href="tecnologia-5.html">Tecnología 5</a></li>
+              <li><a href="tecnologia-6.html">Tecnología 6</a></li>
+              <li><a href="tecnologia-7.html">Tecnología 7</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="otros-trabajos.html">Otros Trabajos</a>
+            <ul class="dropdown-menu">
+              <li><a href="bioclimatica.html">Bioclimática</a></li>
+              <li><a href="diseno-en-guadua.html">Diseño en Guadua</a></li>
+              <li><a href="arquitectura-historia-y-cine.html">Arquitectura Historia y Cine</a></li>
+              <li><a href="laboratorio-de-tecnologia.html">Laboratorio de Tecnología</a></li>
+              <li><a href="introduccion-a-la-arquitectura.html">Introducción a la Arquitectura</a></li>
+              <li><a href="diseno-independientes.html">Diseño Independientes</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="eg-container">
+      <section class="eg-intro-grid" aria-labelledby="dma-titulo">
+        <div class="eg-intro-text">
+          <span class="eg-badge">FEATURED</span>
+          <h1 id="dma-titulo" class="eg-title">Dibujo a Mano Alzada</h1>
+          <p><strong>Dibujo a mano alzada</strong>. Es la técnica que se emplea para expresar con inmediatez las ideas necesarias para la elaboración de una determinada pieza, objeto o proceso.</p>
+          <a href="tecnologia-1.html" class="eg-cta-note">Start Your Project Today</a>
+        </div>
+        <div class="eg-intro-media">
+          <figure class="eg-card">
+            <img src="assets/img-20221012-210746-2.jpg" alt="Dibujo a mano alzada - Presentación">
+          </figure>
+        </div>
+      </section>
+
+      <hr class="eg-divider">
+
+      <section aria-label="Letra técnica">
+        <div class="eg-split-block">
+          <figure class="eg-card">
+            <img src="assets/letra-tecnica.jpg" alt="Letra técnica">
+          </figure>
+          <div class="eg-prose">
+            <p>La letra técnica es parte integral de un dibujo ya que explica algunos aspectos, señala dimensiones y forma parte de una presentación. Por eso una letra técnica mal realizada, rebaja la calidad del trabajo en general.</p>
+            <p>La utilidad de la letra técnica indicar por escrito toda la información necesaria de un Dibujo y el nombre es porque el tipo de letras y números deben trazarse de acuerdo con las técnicas.</p>
+            <p>Los textos de planos o rótulos deben contribuir a la sensación de precisión, claridad y limpieza que debe tener toda representación gráfica.Existe una técnica para dibujar letras y números, por lo tanto, independientemente de la caligrafía personal, se puede lograr una ‘caligrafía técnica’ aceptable, imitando los modelos normalizados y adoptando técnicas adecuadas de dibujo. La habilidad de dibujar buenas letras, con velocidad se desarrolla con la práctica.</p>
+          </div>
+        </div>
+      </section>
+
+      <hr class="eg-divider">
+
+      <section aria-labelledby="manejo-lineas-titulo">
+        <h2 id="manejo-lineas-titulo" class="eg-section-title">Manejo de las líneas</h2>
+        <div class="eg-grid-2">
+          <div class="eg-col-stack">
+            <figure class="eg-card"><img src="assets/representacion-de-rstro-con-manejo-de-linea_orig.jpg" alt="Representación de rostro con manejo de línea"></figure>
+            <figure class="eg-card"><img src="assets/figuras-circunscritsa-ma.jpg" alt="Figuras circunscritas a mano alzada"></figure>
+          </div>
+          <div class="eg-col-stack">
+            <figure class="eg-card"><img src="assets/lineas_orig.jpg" alt="Manejo de líneas"></figure>
+            <figure class="eg-card"><img src="assets/manejo-de-la-linea-curva.jpg" alt="Manejo de la línea curva"></figure>
+          </div>
+        </div>
+      </section>
+
+      <hr class="eg-divider">
+
+      <section aria-labelledby="sombras-tramas-titulo">
+        <h2 id="sombras-tramas-titulo" class="eg-section-title">Uso de sombras y tramas en isometrías</h2>
+        <div class="eg-grid-2">
+          <div class="eg-col-stack">
+            <figure class="eg-card"><img src="assets/luces-y-sombras_orig.jpg" alt="Luces y sombras"></figure>
+            <figure class="eg-card"><img src="assets/isometr-a-de-una-escalera_orig.jpg" alt="Isometría de una escalera"></figure>
+          </div>
+          <div class="eg-col-stack">
+            <figure class="eg-card"><img src="assets/manejo-de-tramas-y-mallas_orig.jpg" alt="Manejo de tramas y mallas"></figure>
+            <figure class="eg-card"><img src="assets/representacion-ismetrica-de-un-mueble_orig.jpg" alt="Representación isométrica de un mueble"></figure>
+          </div>
+        </div>
+      </section>
+
+      <hr class="eg-divider">
+
+      <section aria-labelledby="escala-humana-titulo">
+        <h2 id="escala-humana-titulo" class="eg-section-title">La escala humana</h2>
+        <div class="eg-split-block">
+          <figure class="eg-card">
+            <img src="assets/escalas-humanas.jpg" alt="La escala humana">
+          </figure>
+          <div class="eg-prose">
+            <p>Canon es una regla estética desarrollada por los griegos y que da origen al arte clásico. Se refieres especialmente a las proporciones ideales, los griegos pensaban que la belleza del cuerpo era tan importante como el equilibrio espiritual. Por eso era muy importante el cuidado de la salud y el cuerpo, hacían ejercicio físico y embellecían la ciudad con hermosas esculturas que armonizaban con sus bellos templos y toda su arquitectura urbana.</p>
+            <p>El concepto de «canon» hace alusión a las proporciones perfectas o ideales del cuerpo humano y se refiere a las relaciones armónicas entre las distintas partes de una figura. Lo desarrolló Policleto, escultor clásico griego del siglo V a. C., en un libro técnico titulado El Canon, que, aunque no se ha conservado, fue plasmado por el artista en su obra Dorífora y también en su posterior Diadúmeno. En ellas estableció que la altura perfecta de una figura humana era siete veces la altura de la cabeza. En el siglo siguiente Lisipo cambió el canon a 8 cabezas, con lo que las figuras aparecen más esbeltas, como podemos apreciar en su obra Apoyémonos.</p>
+          </div>
+        </div>
+      </section>
+
+      <hr class="eg-divider">
+
+      <section aria-labelledby="perspectivas-fuga-titulo">
+        <h2 id="perspectivas-fuga-titulo" class="eg-section-title">Perspectivas a uno y dos puntos de fuga</h2>
+        <div class="eg-grid-2">
+          <div class="eg-col-stack">
+            <figure class="eg-card"><img src="assets/punto-de-fuga-interior_orig.jpg" alt="Perspectiva a un punto de fuga interior"></figure>
+            <figure class="eg-card"><img src="assets/dos-puntos-de-fuga-interior_orig.jpg" alt="Perspectiva a dos puntos de fuga interior"></figure>
+          </div>
+          <div class="eg-col-stack">
+            <figure class="eg-card"><img src="assets/punto-de-fuga-exterior_orig.jpg" alt="Perspectiva a un punto de fuga exterior"></figure>
+            <figure class="eg-card"><img src="assets/manejo-de-dos-ppuntos-de-fuga-exterior_orig.jpg" alt="Manejo de dos puntos de fuga exterior"></figure>
+          </div>
+        </div>
+      </section>
+
+      <hr class="eg-divider">
+
+      <section aria-labelledby="memoria-arquitectonica-titulo">
+        <h2 id="memoria-arquitectonica-titulo" class="eg-section-title">Perspectiva memoria arquitectónica</h2>
+        <div class="eg-grid-2">
+          <div class="eg-col-stack">
+            <figure class="eg-card"><img src="assets/img-20221203-162843.jpg" alt="Perspectiva memoria arquitectónica 1"></figure>
+            <figure class="eg-card"><img src="assets/img-20221203-162804.jpg" alt="Perspectiva memoria arquitectónica 2"></figure>
+            <figure class="eg-card"><img src="assets/img-20221203-162542_orig.jpg" alt="Perspectiva memoria arquitectónica 3"></figure>
+            <figure class="eg-card"><img src="assets/camscanner-12-04-2022-10-28-1-2_orig.jpg" alt="Perspectiva memoria arquitectónica 4"></figure>
+          </div>
+          <div class="eg-col-stack">
+            <figure class="eg-card"><img src="assets/img-20221203-191430_orig.jpg" alt="Perspectiva memoria arquitectónica 5"></figure>
+            <figure class="eg-card"><img src="assets/img-20221203-162631_orig.jpg" alt="Perspectiva memoria arquitectónica 6"></figure>
+            <figure class="eg-card"><img src="assets/img-20221203-162702_orig.jpg" alt="Perspectiva memoria arquitectónica 7"></figure>
+            <figure class="eg-card"><img src="assets/camscanner-12-04-2022-10-30-1-2_orig.jpg" alt="Perspectiva memoria arquitectónica 8"></figure>
+          </div>
+        </div>
+      </section>
+
+      <hr class="eg-divider">
+
+      <nav class="eg-nav-arrows" aria-label="Navegación entre secciones de técnicas de representación 1">
+        <a href="dibujo-arquitectonico.html" class="eg-nav-btn" aria-label="Ir a Dibujo Arquitectónico">&lt;</a>
+        <a href="exploracion-grafica.html" class="eg-nav-btn" aria-label="Ir a Exploración Gráfica">&gt;</a>
+      </nav>
+
+      <hr class="eg-divider">
+
+      <div class="eg-credits">
+        © LOS CONTENIDOS DE ESTE PORTAFOLIO SON PROPIEDAD DE JACOBO HIALGO RAMIREZ,<br>
+        ESTUDIANTE DE ARQUITECTURA UNIVERSIDAD NACIONAL DE COLOMBIA SEDE MANIZALES.
+      </div>
+    </div>
+  </main>
+
+  <div id="egLightbox" class="eg-lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <button id="egLightboxClose" class="eg-lightbox-close" type="button" aria-label="Cerrar">&times;</button>
+    <img id="egLightboxImg" src="" alt="">
+  </div>
+
+  <script>
+    (function () {
+      // Menú hamburguesa para móviles
+      var navToggle = document.querySelector(".nav-toggle");
+      var mainNav = document.querySelector(".main-nav");
+      if (navToggle && mainNav) {
+        navToggle.addEventListener("click", function () {
+          var isOpen = mainNav.classList.toggle("is-open");
+          navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+      }
+
+      // Gestión de desplegables al pasar el ratón (escritorio)
+      var dropdownItems = document.querySelectorAll(".main-nav .has-dropdown");
+      var closeTimers = new WeakMap();
+
+      function clearCloseTimer(el) {
+        var timer = closeTimers.get(el);
+        if (timer) {
+          clearTimeout(timer);
+          closeTimers.delete(el);
+        }
+      }
+
+      function closeSiblings(item) {

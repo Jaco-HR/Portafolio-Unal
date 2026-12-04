@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historia 5 — Portafolio UNAL</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Cuadrícula, tarjetas, video y visor en pantalla completa (lightbox) con base en historia-2.html */
+    .media-grid {
+      display: grid;
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+    @media (max-width: 900px) {
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .grid-3, .grid-4, .grid-2, .grid-6 { grid-template-columns: 1fr; }
+    }
+
+    .media-card {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 4px;
+      background: #0d0d0d;
+      aspect-ratio: 4 / 3;
+    }
+    .media-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+    .media-card img:hover {
+      transform: scale(1.02);
+    }
+
+    .history-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin: 24px 0;
+    }
+    @media (max-width: 900px) {
+      .history-cards-grid { grid-template-columns: 1fr; }
+    }
+
+    .history-box-card {
+      background: #141414;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .history-box-card h3 {
+      margin-top: 0;
+      text-align: center;
+    }
+    .card-caption {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    /* Salidas académicas — Arquitectura Republicana: texto a la izquierda y 6 columnas (5 filas de 6 = 30 fotos) a la derecha */
+    .republicana-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 38%) minmax(0, 62%);
+      gap: 28px;
+      align-items: start;
+      margin: 22px 0 32px;
+    }
+    .republicana-layout h3 {
+      margin-top: 0;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .republicana-layout p {
+      line-height: 1.65;
+      text-align: justify;
+    }
+    .republicana-gallery-6col {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      background: #0d0d0d;
+      padding: 10px;
+      border-radius: 6px;
+    }
+    @media (max-width: 900px) {
+      .republicana-layout {
+        grid-template-columns: 1fr;
+      }
+      .republicana-gallery-6col {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    /* Salidas académicas: Sonsón, Rionegro - Medellín y UNAL en 3 columnas principales, cada una con filas de 4 columnas en fondo negro */
+    .fieldtrips-3col-dark {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin: 24px 0;
+      align-items: start;
+    }
+    .fieldtrip-dark-col {
+      background: #0d0d0d;
+      border-radius: 6px;
+      padding: 14px;
+      box-sizing: border-box;
+    }
+    .fieldtrip-dark-col h3 {
+      margin: 0 0 14px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .subgrid-4-dark {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      background: #0d0d0d;
+    }
+    @media (max-width: 960px) {
+      .fieldtrips-3col-dark {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Trabajo final: texto a la izquierda y video a la derecha ocupando el ancho completo */
+    .final-work-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 28px;
+      align-items: center;
+      margin: 22px 0 28px;
+      background: #141414;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+    .final-work-row h3 {
+      margin-top: 0;
+      text-transform: uppercase;
+    }
+    .final-work-row p {
+      margin: 0;
+      line-height: 1.65;
+      text-align: justify;
+    }
+    @media (max-width: 900px) {
+      .final-work-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .video-poster-card {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #0d0d0d;
+      text-decoration: none;
+    }
+    .video-poster-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0.88;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .video-poster-card:hover img {
+      transform: scale(1.02);
+      opacity: 1;
+    }
+    .video-poster-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.22) 55%, rgba(0, 0, 0, 0.52) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 16px;
+    }
+    .video-poster-title {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+    .video-poster-btn {
+      align-self: center;
+      background: #ff0000;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 18px;
+      border-radius: 6px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+    }
+    .video-fallback-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #cfcfcf;
+      text-decoration: underline;
+    }
+
+    /* Lightbox pantalla completa */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.92);
+      padding: 24px;
+    }
+    .lightbox-modal.is-open {
+      display: flex;
+    }
+    .lightbox-img {
+      max-width: 95vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Portafolio UNAL">
+        <img src="assets/logo-unal-portafolio.png" alt="PORTAFOLIO UNAL" />
+      </a>
+      <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li class="has-dropdown">
+            <a href="proyectos.html">Proyectos</a>
+            <ul class="dropdown-menu">
+              <li><a href="proyectos-1.html">Proyectos 1</a></li>
+              <li><a href="proyectos-2.html">Proyectos 2</a></li>
+              <li><a href="proyectos-3.html">Proyectos 3</a></li>
+              <li><a href="proyectos-4.html">Proyectos 4</a></li>
+              <li><a href="proyectos-5.html">Proyectos 5</a></li>
+              <li><a href="proyectos-6.html">Proyectos 6</a></li>
+              <li><a href="proyectos-7.html">Proyectos 7</a></li>
+              <li><a href="enfasis-1.html">Énfasis 1</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="urbanismo.html">Urbanismo</a>
+            <ul class="dropdown-menu">
+              <li><a href="urbanismo-1.html">Urbanismo 1</a></li>
+              <li><a href="urbanismo-2.html">Urbanismo 2</a></li>
+              <li><a href="espacio-publico.html">Espacio Público</a></li>
+              <li><a href="pae-analisis-parques.html">PAE Análisis Parques</a></li>
+              <li><a href="paisaje-y-proyecto.html">Paisaje y Proyecto</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="historia.html" class="active">Historia</a>
+            <ul class="dropdown-menu">
+              <li><a href="historia-1.html">Historia 1</a></li>
+              <li><a href="historia-2.html">Historia 2</a></li>
+              <li><a href="historia-3.html">Historia 3</a></li>
+              <li><a href="historia-4.html">Historia 4</a></li>
+              <li><a href="historia-5.html" class="active">Historia 5</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnicas-de-representacion.html">Técnicas de representación</a>
+            <ul class="dropdown-menu">
+              <li class="has-dropdown">
+                <a href="tecnicas-de-representacion-1.html">Técnicas de representación 1</a>
+                <ul class="dropdown-menu">
+                  <li><a href="dibujo-arquitectonico.html">Dibujo Arquitectonico</a></li>
+                  <li><a href="dibujo-a-mano-alzada.html">Dibujo a mano alzada</a></li>
+                  <li><a href="exploracion-grafica.html">Exploración Grafica</a></li>
+                </ul>
+              </li>
+              <li><a href="tecnicas-de-representacion-2.html">Técnicas de representación 2</a></li>
+              <li><a href="tecnicas-de-representacion-3.html">Técnicas de representación 3</a></li>
+              <li><a href="3d-y-4d.html">3D y 4D</a></li>
+              <li><a href="introduccion-al-uso-de-bim.html">Introducción al uso de BIM</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnologia.html">Tecnología</a>
+            <ul class="dropdown-menu">
+              <li><a href="tecnologia-1.html">Tecnología 1</a></li>
+              <li><a href="tecnologia-2.html">Tecnología 2</a></li>
+              <li><a href="tecnologia-3.html">Tecnología 3</a></li>
+              <li><a href="tecnologia-4.html">Tecnología 4</a></li>
+              <li><a href="tecnologia-5.html">Tecnología 5</a></li>
+              <li><a href="tecnologia-6.html">Tecnología 6</a></li>
+              <li><a href="tecnologia-7.html">Tecnología 7</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="otros-trabajos.html">Otros Trabajos</a>
+            <ul class="dropdown-menu">
+              <li><a href="bioclimatica.html">Bioclimática</a></li>
+              <li><a href="diseno-en-guadua.html">Diseño en Guadua</a></li>
+              <li><a href="arquitectura-historia-y-cine.html">Arquitectura Historia y Cine</a></li>
+              <li><a href="laboratorio-de-tecnologia.html">Laboratorio de Tecnología</a></li>
+              <li><a href="introduccion-a-la-arquitectura.html">Introducción a la Arquitectura</a></li>
+              <li><a href="diseno-independientes.html">Diseño Independientes</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner" style="background-image: url('assets/1293638005.jpg');">
+    <div class="banner-overlay">
+      <h1 class="banner-title">Historia: siglo X̄ A.C. - xxi</h1>
+    </div>
+  </section>
+
+  <main class="page-main">
+    <div class="container">
+      <!-- Introducción y 4 fotografías -->
+      <section class="course-intro" id="historia-5-intro">
+        <h2>Historia Desde el paleoindio a la actualidad</h2>
+        <div class="media-grid grid-2">
+          <div>
+            <p class="course-description">
+              <strong>Historia 5</strong> culmina el ciclo de la historia arquitectónica con un enfoque en la arquitectura colombiana antes y después de la colonización. Se analiza la arquitectura indígena, su evolución y desaparición con la llegada de los españoles, y la simbiosis entre la estética europea y las influencias indígenas en técnicas y diseño. Además, se estudia la transición hacia la arquitectura republicana, influenciada por el neoclasicismo y la modernización del siglo XIX, y su posterior evolución hacia la arquitectura moderna, marcada por la industrialización y nuevas corrientes funcionalistas, pero evidenciando cómo las diversas culturas y la forma de pensar del colombiano transformaron la arquitectura en Colombia.
+            </p>
+          </div>
+          <div class="media-grid grid-2">
+            <figure class="media-card">
+              <img src="assets/873419478.jpg" alt="Historia 5 — Imagen 1" loading="lazy" />
+            </figure>
+            <figure class="media-card">
+              <img src="assets/248372753.jpg" alt="Historia 5 — Imagen 2" loading="lazy" />
+            </figure>
+            <figure class="media-card">
+              <img src="assets/20250212-122050.jpg" alt="Historia 5 — Imagen 3" loading="lazy" />
+            </figure>
+            <figure class="media-card">
+              <img src="assets/20250211-170420-2.jpg" alt="Historia 5 — Imagen 4" loading="lazy" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <hr class="styled-hr" />
+
+      <!-- Módulos en fila de 3 columnas -->
+      <section class="delivery-group" id="modulos-historia-5">
+        <div class="history-cards-grid">
+          <article class="history-box-card">
+            <h3>modulo 1:</h3>
+            <p class="card-caption">El encuentro de dos mundos</p>
+          </article>
+          <article class="history-box-card">
+            <h3>modulo 2:</h3>
+            <p class="card-caption">La occidentalización</p>
+          </article>
+          <article class="history-box-card">
+            <h3>modulo 3:</h3>
+            <p class="card-caption">La independencia</p>
+          </article>
+        </div>
+      </section>
+
+      <hr class="styled-hr" />
+
+      <!-- Salidas académicas: Arquitectura Republicana (filas de 6 columnas) + Sonsón, Rionegro-Medellín y UNAL (filas de 4 columnas cada uno) -->
+      <section class="delivery-group" id="salidas-academicas">
+        <h2>salidas académicas</h2>
+
+        <div class="republicana-layout">
+          <div>
+            <h3>arquitecura republicana - centro histórico de manizales</h3>
+            <p>
+              La arquitectura republicana en el centro histórico de Manizales surgió como una respuesta directa a los grandes incendios que asolaron la ciudad en 1922 y 1925. Estos desastres consumieron gran parte de la urbe, que hasta entonces estaba construida principalmente con bahareque y madera, materiales característicos de su fase inicial de poblamiento. La reconstrucción no solo buscó la seguridad, sino también proyectar una imagen de progreso y modernidad. El nuevo estilo se materializó en el uso de concreto, ladrillo y hierro, lo que permitió la construcción de edificios más sólidos y de mayor altura, caracterizados por fachadas simétricas, balcones con balaustradas de hierro y elementos decorativos de inspiración neoclásica, francesa e italiana. Este cambio fue una transformación urbana y simbólica que consolidó la estética actual del centro, marcada por la monumentalidad y la resistencia al fuego.
+            </p>
+          </div>
+
+          <div class="republicana-gallery-6col">
+            <figure class="media-card"><img src="assets/20250129-071447.jpg" alt="Arquitectura republicana Manizales 1" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-084059.jpg" alt="Arquitectura republicana Manizales 2" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-085930.jpg" alt="Arquitectura republicana Manizales 3" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-082630.jpg" alt="Arquitectura republicana Manizales 4" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-092439.jpg" alt="Arquitectura republicana Manizales 5" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-091743.jpg" alt="Arquitectura republicana Manizales 6" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-091320.jpg" alt="Arquitectura republicana Manizales 7" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-091136.jpg" alt="Arquitectura republicana Manizales 8" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-094516.jpg" alt="Arquitectura republicana Manizales 9" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-093821.jpg" alt="Arquitectura republicana Manizales 10" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-085937.jpg" alt="Arquitectura republicana Manizales 11" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-072620.jpg" alt="Arquitectura republicana Manizales 12" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-072250.jpg" alt="Arquitectura republicana Manizales 13" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-073633.jpg" alt="Arquitectura republicana Manizales 14" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-075123.jpg" alt="Arquitectura republicana Manizales 15" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-082924.jpg" alt="Arquitectura republicana Manizales 16" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-073017.jpg" alt="Arquitectura republicana Manizales 17" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-073859.jpg" alt="Arquitectura republicana Manizales 18" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-084646.jpg" alt="Arquitectura republicana Manizales 19" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-093248.jpg" alt="Arquitectura republicana Manizales 20" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-085352.jpg" alt="Arquitectura republicana Manizales 21" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-085905.jpg" alt="Arquitectura republicana Manizales 22" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-085941.jpg" alt="Arquitectura republicana Manizales 23" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-091314.jpg" alt="Arquitectura republicana Manizales 24" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-091335.jpg" alt="Arquitectura republicana Manizales 25" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-091830.jpg" alt="Arquitectura republicana Manizales 26" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-091903.jpg" alt="Arquitectura republicana Manizales 27" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-091917.jpg" alt="Arquitectura republicana Manizales 28" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-092405.jpg" alt="Arquitectura republicana Manizales 29" loading="lazy" /></figure>
+            <figure class="media-card"><img src="assets/20250129-091145.jpg" alt="Arquitectura republicana Manizales 30" loading="lazy" /></figure>
+          </div>
+        </div>
+
+        <div class="fieldtrips-3col-dark">
+          <article class="fieldtrip-dark-col">
+            <h3>sónson</h3>
+            <div class="subgrid-4-dark">
+              <figure class="media-card"><img src="assets/20250210-073715.jpg" alt="Sonsón 1" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-095315.jpg" alt="Sonsón 2" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-133029.jpg" alt="Sonsón 3" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-152327.jpg" alt="Sonsón 4" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-154829.jpg" alt="Sonsón 5" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-153525.jpg" alt="Sonsón 6" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-155037.jpg" alt="Sonsón 7" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-165335.jpg" alt="Sonsón 8" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-165724.jpg" alt="Sonsón 9" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-171709.jpg" alt="Sonsón 10" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-150920.jpg" alt="Sonsón 11" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-151012.jpg" alt="Sonsón 12" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-152639.jpg" alt="Sonsón 13" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-153158.jpg" alt="Sonsón 14" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-154723.jpg" alt="Sonsón 15" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-154857.jpg" alt="Sonsón 16" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-154913.jpg" alt="Sonsón 17" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-155117.jpg" alt="Sonsón 18" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-162812.jpg" alt="Sonsón 19" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-164630.jpg" alt="Sonsón 20" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-165453.jpg" alt="Sonsón 21" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-165546.jpg" alt="Sonsón 22" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-170427.jpg" alt="Sonsón 23" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-170848.jpg" alt="Sonsón 24" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-170947.jpg" alt="Sonsón 25" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-170953.jpg" alt="Sonsón 26" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-132657.jpg" alt="Sonsón 27" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-171327.jpg" alt="Sonsón 28" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-171445.jpg" alt="Sonsón 29" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-171724.jpg" alt="Sonsón 30" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-171917.jpg" alt="Sonsón 31" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-172036.jpg" alt="Sonsón 32" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-173418.jpg" alt="Sonsón 33" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-173624.jpg" alt="Sonsón 34" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-174238.jpg" alt="Sonsón 35" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-175151.jpg" alt="Sonsón 36" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-181838.jpg" alt="Sonsón 37" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-184151.jpg" alt="Sonsón 38" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-182245.jpg" alt="Sonsón 39" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-142428.jpg" alt="Sonsón 40" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-153606.jpg" alt="Sonsón 41" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-155724.jpg" alt="Sonsón 42" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-170054.jpg" alt="Sonsón 43" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-171045.jpg" alt="Sonsón 44" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-171628.jpg" alt="Sonsón 45" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-171808.jpg" alt="Sonsón 46" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-175307.jpg" alt="Sonsón 47" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-162459.jpg" alt="Sonsón 48" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-172547.jpg" alt="Sonsón 49" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-172642.jpg" alt="Sonsón 50" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-163955.jpg" alt="Sonsón 51" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-160644.jpg" alt="Sonsón 52" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-161248.jpg" alt="Sonsón 53" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-155906.jpg" alt="Sonsón 54" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-155533.jpg" alt="Sonsón 55" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250210-162510.jpg" alt="Sonsón 56" loading="lazy" /></figure>
+            </div>
+          </article>
+
+          <article class="fieldtrip-dark-col">
+            <h3>rionegro - medellín</h3>
+            <div class="subgrid-4-dark">
+              <figure class="media-card"><img src="assets/20250211-093717.jpg" alt="Rionegro - Medellín 1" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-093755.jpg" alt="Rionegro - Medellín 2" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-101604.jpg" alt="Rionegro - Medellín 3" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-101816.jpg" alt="Rionegro - Medellín 4" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-105748.jpg" alt="Rionegro - Medellín 5" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-093218.jpg" alt="Rionegro - Medellín 6" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-093648.jpg" alt="Rionegro - Medellín 7" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-095444.jpg" alt="Rionegro - Medellín 8" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-100505.jpg" alt="Rionegro - Medellín 9" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-100639.jpg" alt="Rionegro - Medellín 10" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-100655.jpg" alt="Rionegro - Medellín 11" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-101343.jpg" alt="Rionegro - Medellín 12" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-103612.jpg" alt="Rionegro - Medellín 13" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-105029.jpg" alt="Rionegro - Medellín 14" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-105355.jpg" alt="Rionegro - Medellín 15" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-111030.jpg" alt="Rionegro - Medellín 16" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-111621.jpg" alt="Rionegro - Medellín 17" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-150757.jpg" alt="Rionegro - Medellín 18" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-151819.jpg" alt="Rionegro - Medellín 19" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-151825.jpg" alt="Rionegro - Medellín 20" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-162503.jpg" alt="Rionegro - Medellín 21" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-162739.jpg" alt="Rionegro - Medellín 22" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-162950.jpg" alt="Rionegro - Medellín 23" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-163222.jpg" alt="Rionegro - Medellín 24" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-163243.jpg" alt="Rionegro - Medellín 25" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-164754.jpg" alt="Rionegro - Medellín 26" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-165213.jpg" alt="Rionegro - Medellín 27" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-170106.jpg" alt="Rionegro - Medellín 28" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-170304.jpg" alt="Rionegro - Medellín 29" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-170420-2(1).jpg" alt="Rionegro - Medellín 30" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-221431.jpg" alt="Rionegro - Medellín 31" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-150505.jpg" alt="Rionegro - Medellín 32" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-150950.jpg" alt="Rionegro - Medellín 33" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-151715.jpg" alt="Rionegro - Medellín 34" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-152424.jpg" alt="Rionegro - Medellín 35" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-152455.jpg" alt="Rionegro - Medellín 36" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-153510.jpg" alt="Rionegro - Medellín 37" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-153610.jpg" alt="Rionegro - Medellín 38" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-154445.jpg" alt="Rionegro - Medellín 39" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-155324.jpg" alt="Rionegro - Medellín 40" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-162304.jpg" alt="Rionegro - Medellín 41" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-162528.jpg" alt="Rionegro - Medellín 42" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-163139.jpg" alt="Rionegro - Medellín 43" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-165232.jpg" alt="Rionegro - Medellín 44" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-165402.jpg" alt="Rionegro - Medellín 45" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-170912.jpg" alt="Rionegro - Medellín 46" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-215821.jpg" alt="Rionegro - Medellín 47" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-220142.jpg" alt="Rionegro - Medellín 48" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-221411.jpg" alt="Rionegro - Medellín 49" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-150150.jpg" alt="Rionegro - Medellín 50" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-152014.jpg" alt="Rionegro - Medellín 51" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-153127.jpg" alt="Rionegro - Medellín 52" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-154810.jpg" alt="Rionegro - Medellín 53" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-154830.jpg" alt="Rionegro - Medellín 54" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-165438.jpg" alt="Rionegro - Medellín 55" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250211-221145.jpg" alt="Rionegro - Medellín 56" loading="lazy" /></figure>
+            </div>
+          </article>
+
+          <article class="fieldtrip-dark-col">
+            <h3>unal</h3>
+            <div class="subgrid-4-dark">
+              <figure class="media-card"><img src="assets/20250212-084741.jpg" alt="UNAL 1" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-085305.jpg" alt="UNAL 2" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-093757.jpg" alt="UNAL 3" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-095008.jpg" alt="UNAL 4" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-100119.jpg" alt="UNAL 5" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-122205.jpg" alt="UNAL 6" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-084843.jpg" alt="UNAL 7" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-085921.jpg" alt="UNAL 8" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-090039.jpg" alt="UNAL 9" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-090419.jpg" alt="UNAL 10" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-090919.jpg" alt="UNAL 11" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-091734.jpg" alt="UNAL 12" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-091743.jpg" alt="UNAL 13" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-092127.jpg" alt="UNAL 14" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-092237.jpg" alt="UNAL 15" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-093201.jpg" alt="UNAL 16" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-095401.jpg" alt="UNAL 17" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-095655.jpg" alt="UNAL 18" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-100245.jpg" alt="UNAL 19" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-100558.jpg" alt="UNAL 20" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-112659.jpg" alt="UNAL 21" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-115120.jpg" alt="UNAL 22" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-122003.jpg" alt="UNAL 23" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-122047.jpg" alt="UNAL 24" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-122100.jpg" alt="UNAL 25" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-131346.jpg" alt="UNAL 26" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-134920.jpg" alt="UNAL 27" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-085439.jpg" alt="UNAL 28" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-085940.jpg" alt="UNAL 29" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-090106.jpg" alt="UNAL 30" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-090551.jpg" alt="UNAL 31" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-092306.jpg" alt="UNAL 32" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-092952.jpg" alt="UNAL 33" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-094533.jpg" alt="UNAL 34" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-094749.jpg" alt="UNAL 35" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-095012.jpg" alt="UNAL 36" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-095019.jpg" alt="UNAL 37" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-095050.jpg" alt="UNAL 38" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-095142.jpg" alt="UNAL 39" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-095209.jpg" alt="UNAL 40" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-095340.jpg" alt="UNAL 41" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-100234.jpg" alt="UNAL 42" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-100707.jpg" alt="UNAL 43" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-100726.jpg" alt="UNAL 44" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-111323.jpg" alt="UNAL 45" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-114645.jpg" alt="UNAL 46" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-115815.jpg" alt="UNAL 47" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-122056.jpg" alt="UNAL 48" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-123124.jpg" alt="UNAL 49" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-131115.jpg" alt="UNAL 50" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-135010.jpg" alt="UNAL 51" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-163351.jpg" alt="UNAL 52" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-183450.jpg" alt="UNAL 53" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-192028.jpg" alt="UNAL 54" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-095235.jpg" alt="UNAL 55" loading="lazy" /></figure>
+              <figure class="media-card"><img src="assets/20250212-185603.jpg" alt="UNAL 56" loading="lazy" /></figure>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <hr class="styled-hr" />
+
+      <!-- Trabajo final: texto a la izquierda y video a la derecha -->
+      <section class="delivery-group" id="trabajo-final">
+        <h2>trabajo final</h2>
+        <div class="final-work-row">
+          <div>
+            <h3>palacio de bellas artes de medellín</h3>
+            <p>
+              Adéntrate en la historia del Palacio de Bellas Artes de Medellín, un tesoro arquitectónico y cultural desde 1937. Este video te lleva a un viaje a través del tiempo, desde su concepción en los albores de la modernización de la ciudad hasta su papel crucial en la transformación de la emblemática Avenida La Playa. Descubre los secretos de su diseño Art Decó, una fusión de elegancia clásica y audacia moderna, y explora los eventos históricos que han dado vida a sus majestuosos salones. Acompáñanos a desentrañar la relevancia actual de este icónico edificio, que continúa siendo un vibrante centro cultural y la orgullosa sede de la Sociedad de Mejoras Públicas. Prepárate para maravillarte con la belleza y la historia del Palacio de Bellas Artes, un símbolo perdurable del patrimonio de Medellín.
+            </p>
+            <a class="video-fallback-link" href="https://www.youtube.com/watch?v=kIJ9bElkD9Q" target="_blank" rel="noopener noreferrer">
+              Abrir video directamente en YouTube
+            </a>
+          </div>
+          <div>
+            <a class="video-poster-card" href="https://www.youtube.com/watch?v=kIJ9bElkD9Q" target="_blank" rel="noopener noreferrer" aria-label="Ver Palacio de Bellas Artes de Medellín en YouTube">
+              <img src="https://img.youtube.com/vi/kIJ9bElkD9Q/hqdefault.jpg" alt="Palacio de Bellas Artes de Medellín" loading="lazy" />
+              <span class="video-poster-overlay">
+                <span class="video-poster-title">Palacio de Bellas Artes de Medellín</span>
+                <span class="video-poster-btn">&#9654; Ver en YouTube</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Navegación entre páginas de Historia -->
+      <nav class="page-pager" aria-label="Navegación entre páginas de Historia">
+        <a href="historia-4.html" class="btn-nav" aria-label="Ir a Historia 4">&lt;</a>
+        <a href="historia.html" class="btn-nav" aria-label="Volver a Historia">&gt;</a>
+      </nav>
+    </div>
+  </main>
+
+  <!-- Modal Lightbox para ver cualquier imagen en pantalla completa -->
+  <div id="lightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">&times;</button>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Portafolio Académico de Arquitectura — Universidad Nacional de Colombia, Sede Manizales.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const toggle = document.querySelector('.nav-toggle');
+      const nav = document.querySelector('.main-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          const isOpen = nav.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      const modal = document.getElementById('lightboxModal');
+      const modalImg = document.getElementById('lightboxImg');
+      const closeBtn = document.getElementById('lightboxClose');
+
+      document.querySelectorAll('.media-card img').forEach(function (img) {
+        img.addEventListener('click', function () {
+          modalImg.src = img.currentSrc || img.src;
+          modalImg.alt = img.alt || 'Imagen ampliada';
+          modal.classList.add('is-open');
+        });
+      });
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modalImg.src = '';
+      }
+
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

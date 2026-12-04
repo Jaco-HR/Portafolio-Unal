@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratorio de Tecnología — Portafolio UNAL</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Banda superior clara fiel al diseño original de Weebly */
+    .light-intro-band {
+      background-color: #f8f8f8;
+      color: #555555;
+      padding: 56px 0;
+    }
+    .intro-split-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .intro-dashed-box {
+      padding: 20px;
+      border: 8px dashed rgba(0, 0, 0, 0.04);
+      box-sizing: border-box;
+      background: rgba(255, 255, 255, 0.45);
+    }
+    .intro-dashed-box h2 {
+      color: #8c8c8c;
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+    .intro-dashed-box .course-description {
+      color: #777777;
+      margin: 0;
+      line-height: 1.65;
+    }
+    .intro-feature-img {
+      margin: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #efefef;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      aspect-ratio: 4 / 3;
+    }
+    .intro-feature-img img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+
+    @media (max-width: 900px) {
+      .intro-split-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    /* Visor principal sin barra lateral y con tamaño uniforme en todas las diapositivas */
+    .presentation-card {
+      background: #141414;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 28px 0;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .presentation-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .presentation-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #f0f0f0;
+      letter-spacing: 0.02em;
+    }
+    .presentation-meta {
+      font-size: 0.9rem;
+      color: #b5b5b5;
+    }
+    .slide-progress-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .slide-progress-fill {
+      height: 100%;
+      width: 5.26%;
+      background: #ffffff;
+      transition: width 0.25s ease;
+    }
+    .slide-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b0b0b;
+      border-radius: 6px;
+      padding: 14px;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      max-height: 640px;
+      box-sizing: border-box;
+    }
+    .slide-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 4px;
+      cursor: zoom-in;
+    }
+    .presentation-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .slide-hint {
+      font-size: 0.85rem;
+      color: #969696;
+    }
+    .slide-step-buttons {
+      display: flex;
+      gap: 10px;
+    }
+    .slide-step-btn {
+      background: #222222;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 5px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .slide-step-btn:hover {
+      background: #353535;
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .presentation-card {
+        padding: 14px;
+      }
+      .slide-stage {
+        aspect-ratio: 4 / 3;
+        max-height: 420px;
+        padding: 8px;
+      }
+    }
+
+    /* Lightbox pantalla completa */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.92);
+      padding: 24px;
+    }
+    .lightbox-modal.is-open {
+      display: flex;
+    }
+    .lightbox-img {
+      max-width: 95vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Portafolio UNAL">
+        <img src="assets/logo-unal-portafolio.png" alt="PORTAFOLIO UNAL" />
+      </a>
+      <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li class="has-dropdown">
+            <a href="proyectos.html">Proyectos</a>
+            <ul class="dropdown-menu">
+              <li><a href="proyectos-1.html">Proyectos 1</a></li>
+              <li><a href="proyectos-2.html">Proyectos 2</a></li>
+              <li><a href="proyectos-3.html">Proyectos 3</a></li>
+              <li><a href="proyectos-4.html">Proyectos 4</a></li>
+              <li><a href="proyectos-5.html">Proyectos 5</a></li>
+              <li><a href="proyectos-6.html">Proyectos 6</a></li>
+              <li><a href="proyectos-7.html">Proyectos 7</a></li>
+              <li><a href="enfasis-1.html">Énfasis 1</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="urbanismo.html">Urbanismo</a>
+            <ul class="dropdown-menu">
+              <li><a href="urbanismo-1.html">Urbanismo 1</a></li>
+              <li><a href="urbanismo-2.html">Urbanismo 2</a></li>
+              <li><a href="espacio-publico.html">Espacio Público</a></li>
+              <li><a href="pae-analisis-parques.html">PAE Análisis Parques</a></li>
+              <li><a href="paisaje-y-proyecto.html">Paisaje y Proyecto</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="historia.html">Historia</a>
+            <ul class="dropdown-menu">
+              <li><a href="historia-1.html">Historia 1</a></li>
+              <li><a href="historia-2.html">Historia 2</a></li>
+              <li><a href="historia-3.html">Historia 3</a></li>
+              <li><a href="historia-4.html">Historia 4</a></li>
+              <li><a href="historia-5.html">Historia 5</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnicas-de-representacion.html">Técnicas de representación</a>
+            <ul class="dropdown-menu">
+              <li class="has-dropdown">
+                <a href="tecnicas-de-representacion-1.html">Técnicas de representación 1</a>
+                <ul class="dropdown-menu">
+                  <li><a href="dibujo-arquitectonico.html">Dibujo Arquitectonico</a></li>
+                  <li><a href="dibujo-a-mano-alzada.html">Dibujo a mano alzada</a></li>
+                  <li><a href="exploracion-grafica.html">Exploración Grafica</a></li>
+                </ul>
+              </li>
+              <li><a href="tecnicas-de-representacion-2.html">Técnicas de representación 2</a></li>
+              <li><a href="tecnicas-de-representacion-3.html">Técnicas de representación 3</a></li>
+              <li><a href="3d-y-4d.html">3D y 4D</a></li>
+              <li><a href="introduccion-al-uso-de-bim.html">Introducción al uso de BIM</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnologia.html">Tecnología</a>
+            <ul class="dropdown-menu">
+              <li><a href="tecnologia-1.html">Tecnología 1</a></li>
+              <li><a href="tecnologia-2.html">Tecnología 2</a></li>
+              <li><a href="tecnologia-3.html">Tecnología 3</a></li>
+              <li><a href="tecnologia-4.html">Tecnología 4</a></li>
+              <li><a href="tecnologia-5.html">Tecnología 5</a></li>
+              <li><a href="tecnologia-6.html">Tecnología 6</a></li>
+              <li><a href="tecnologia-7.html">Tecnología 7</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="otros-trabajos.html" class="active">Otros Trabajos</a>
+            <ul class="dropdown-menu">
+              <li><a href="bioclimatica.html">Bioclimática</a></li>
+              <li><a href="diseno-en-guadua.html">Diseño en Guadua</a></li>
+              <li><a href="arquitectura-historia-y-cine.html">Arquitectura Historia y Cine</a></li>
+              <li><a href="laboratorio-de-tecnologia.html" class="active">Laboratorio de Tecnología</a></li>
+              <li><a href="introduccion-a-la-arquitectura.html">Introducción a la Arquitectura</a></li>
+              <li><a href="diseno-independientes.html">Diseño Independientes</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- Sección superior clara: descripción del curso e imagen de taller -->
+    <section class="light-intro-band" id="introduccion-laboratorio">
+      <div class="container">
+        <div class="intro-split-grid">
+          <div class="intro-dashed-box">
+            <h2>laboratorio de tecnología</h2>
+            <p class="course-description">
+              En esta materia, se lleva a cabo el desarrollo constructivo de un proyecto previamente trabajado en taller, iniciando con un análisis exhaustivo del sistema constructivo original. a través de asesorías colectivas se logra identificar errores de diseño y problemas constructivos que poco a poco moldean el proyecto hacia un espacio mejor estructurado y de mayor calidad espacial. Posteriormente, se realiza una comparación con un nuevo sistema constructivo que garantiza viabilidad en su ejecución y cumplimiento con los requisitos normativos establecidos en la <strong>NSR-10</strong>.
+            </p>
+          </div>
+          <figure class="intro-feature-img">
+            <img
+              id="workshopFeatureImg"
+              src="assets/dall-e-2025-02-21-18-25-13-a-detailed-architectural-workspace-featuring-blueprints-construction-models-and-drafting-tools-a-group-of-students-and-a-professor-discuss-a-struct.webp"
+              alt="Taller de Laboratorio de Tecnología — análisis estructural y constructivo"
+              class="zoomable-img"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección oscura con visor limpio de 19 diapositivas de tamaño uniforme -->
+    <section class="delivery-group" id="casa-balcanes">
+      <div class="container">
+        <hr class="styled-hr" />
+
+        <div class="presentation-card" aria-label="Presentación Laboratorio de Tecnología — Casa Balcanes">
+          <div class="presentation-header">
+            <h3 class="presentation-title">Casa Balcanes — Semestre 2024-2</h3>
+            <span class="presentation-meta" id="slideCounter">Diapositiva 1 de 19</span>
+          </div>
+
+          <div class="slide-progress-track" aria-hidden="true">
+            <div class="slide-progress-fill" id="slideProgressFill"></div>
+          </div>
+
+          <div class="slide-stage">
+            <img
+              id="activeSlideImg"
+              class="zoomable-img"
+              src="assets/laboratorio-de-tecnolog-a-pptx-page-0001_orig.jpg"
+              alt="Laboratorio de Tecnología — Casa Balcanes — Diapositiva 1"
+            />
+          </div>
+
+          <div class="presentation-footer">
+            <span class="slide-hint">Haz clic en la lámina para ampliar · Usa las flechas ← / → del teclado</span>
+            <div class="slide-step-buttons">
+              <button type="button" class="slide-step-btn" id="prevSlideBtn" aria-label="Diapositiva anterior">‹ Anterior</button>
+              <button type="button" class="slide-step-btn" id="nextSlideBtn" aria-label="Diapositiva siguiente">Siguiente ›</button>
+            </div>
+          </div>
+        </div>
+
+        <hr class="styled-hr" />
+
+        <!-- Navegación entre páginas de Otros Trabajos -->
+        <nav class="page-pager" aria-label="Navegación entre páginas de Otros Trabajos">
+          <a href="arquitectura-historia-y-cine.html" class="btn-nav" aria-label="Ir a Arquitectura Historia y Cine">&lt;</a>
+          <a href="introduccion-a-la-arquitectura.html" class="btn-nav" aria-label="Ir a Introducción a la Arquitectura">&gt;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Lightbox para ver cualquier imagen en pantalla completa -->
+  <div id="lightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">&times;</button>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Portafolio Académico de Arquitectura — Universidad Nacional de Colombia, Sede Manizales.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Menú hamburguesa móvil
+      const toggle = document.querySelector('.nav-toggle');
+      const nav = document.querySelector('.main-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          const isOpen = nav.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      // Imagen del taller DALL-E: prueba extensiones si el archivo en assets/ no es .webp
+      const workshopImg = document.getElementById('workshopFeatureImg');
+      const baseWorkshopPath = 'assets/dall-e-2025-02-21-18-25-13-a-detailed-architectural-workspace-featuring-blueprints-construction-models-and-drafting-tools-a-group-of-students-and-a-professor-discuss-a-struct';
+      const workshopCandidates = [
+        `${baseWorkshopPath}.webp`,
+        `${baseWorkshopPath}.jpg`,
+        `${baseWorkshopPath}.png`,
+        `${baseWorkshopPath}ured-architectural-project.webp`,
+        `${baseWorkshopPath}ured-architectural-project.jpg`,
+        `${baseWorkshopPath}ured-architectural-project.png`
+      ];
+      let candidateIdx = 0;
+      if (workshopImg) {
+        workshopImg.addEventListener('error', function () {
+          candidateIdx += 1;
+          if (candidateIdx < workshopCandidates.length) {
+            workshopImg.src = workshopCandidates[candidateIdx];
+          }
+        });
+      }
+
+      // Diapositivas 1..6 usan _orig.jpg; de la 7 en adelante (7..19) usan .jpg estándar
+      const totalSlides = 19;
+      let currentSlide = 0;
+
+      const activeSlideImg = document.getElementById('activeSlideImg');
+      const slideCounter = document.getElementById('slideCounter');
+      const slideProgressFill = document.getElementById('slideProgressFill');
+      const prevSlideBtn = document.getElementById('prevSlideBtn');
+      const nextSlideBtn = document.getElementById('nextSlideBtn');
+
+      function getSlideSrc(slideNumber) {
+        const pageNum = String(slideNumber).padStart(4, '0');
+        return slideNumber <= 6
+          ? `assets/laboratorio-de-tecnolog-a-pptx-page-${pageNum}_orig.jpg`
+          : `assets/laboratorio-de-tecnolog-a-pptx-page-${pageNum}.jpg`;
+      }
+
+      function showSlide(index) {
+        currentSlide = (index + totalSlides) % totalSlides;
+        const slideNumber = currentSlide + 1;
+        activeSlideImg.src = getSlideSrc(slideNumber);
+        activeSlideImg.alt = `Laboratorio de Tecnología — Casa Balcanes — Diapositiva ${slideNumber}`;
+        slideCounter.textContent = `Diapositiva ${slideNumber} de ${totalSlides}`;
+        if (slideProgressFill) {
+          slideProgressFill.style.width = `${(slideNumber / totalSlides) * 100}%`;
+        }
+      }
+
+      if (prevSlideBtn) {
+        prevSlideBtn.addEventListener('click', function () {
+          showSlide(currentSlide - 1);
+        });
+      }
+      if (nextSlideBtn) {
+        nextSlideBtn.addEventListener('click', function () {
+          showSlide(currentSlide + 1);
+        });
+      }
+
+      // Modal Lightbox en pantalla completa
+      const modal = document.getElementById('lightboxModal');
+      const modalImg = document.getElementById('lightboxImg');
+      const closeBtn = document.getElementById('lightboxClose');
+
+      document.querySelectorAll('.zoomable-img').forEach(function (img) {
+        img.addEventListener('click', function () {
+          modalImg.src = img.currentSrc || img.src;
+          modalImg.alt = img.alt || 'Imagen ampliada';
+          modal.classList.add('is-open');
+        });
+      });
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modalImg.src = '';
+      }
+
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (modal.classList.contains('is-open')) {
+          if (e.key === 'Escape') closeModal();
+          return;
+        }
+        if (e.key === 'ArrowLeft') showSlide(currentSlide - 1);
+        if (e.key === 'ArrowRight') showSlide(currentSlide + 1);
+      });
+    });
+  </script>
+</body>
+</html>

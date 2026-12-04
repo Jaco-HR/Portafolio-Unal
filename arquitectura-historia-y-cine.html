@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arquitectura, Historia y Cine — Portafolio UNAL</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amaranth:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Estilos específicos del contenido de la página sin pisar header/nav/footer de styles.css */
+    .cine-page {
+      background-color: #1c1c1c;
+      color: #e6e6e6;
+    }
+
+    .cine-intro-band {
+      background-color: #f8f8f8;
+      color: #262626;
+      padding: 46px 24px 54px;
+    }
+
+    .cine-container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .cine-page-title {
+      text-align: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6f6f6f;
+      margin: 0 0 32px;
+    }
+
+    .cine-top-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .cine-text-box {
+      padding: 14px 18px;
+      border: 6px dashed rgba(0, 0, 0, 0.05);
+      background-color: rgba(0, 0, 0, 0.015);
+    }
+
+    .cine-description {
+      margin: 0;
+      font-family: 'Amaranth', sans-serif;
+      font-size: 1rem;
+      line-height: 1.62;
+      letter-spacing: 0.02em;
+      color: #555555;
+    }
+
+    .cine-description strong {
+      color: #222222;
+      font-weight: 700;
+    }
+
+    .cine-hero-figure {
+      margin: 0;
+      overflow: hidden;
+      background-color: #141414;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    .cine-hero-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+
+    .cine-hero-figure img:hover {
+      transform: scale(1.02);
+    }
+
+    /* Sección oscura para presentaciones de Canva y video de YouTube */
+    .cine-media-band {
+      background-color: #1c1c1c;
+      padding: 44px 24px 64px;
+    }
+
+    .cine-canva-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .cine-canva-card {
+      background-color: #141414;
+      padding: 10px;
+      box-sizing: border-box;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .canva-embed-frame {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-top: 56.25%;
+      overflow: hidden;
+      background-color: #0e0e0e;
+    }
+
+    .canva-embed-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      padding: 0;
+      margin: 0;
+    }
+
+    .cine-video-wrap {
+      margin-top: 32px;
+      background-color: #141414;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .youtube-embed-frame {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      overflow: hidden;
+      background-color: #0e0e0e;
+    }
+
+    .youtube-embed-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .youtube-card-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at center, #252525 0%, #111111 100%);
+      color: #f2f2f2;
+    }
+
+    .youtube-card-fallback.is-visible {
+      display: flex;
+    }
+
+    .youtube-card-title {
+      margin: 0;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .youtube-card-sub {
+      margin: 0;
+      max-width: 480px;
+      font-family: 'Amaranth', sans-serif;
+      font-size: 0.95rem;
+      color: #cccccc;
+    }
+
+    .youtube-open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background-color: #ffffff;
+      color: #141414;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .youtube-open-btn:hover {
+      background-color: #e4e4e4;
+    }
+
+    .cine-pager {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 42px;
+    }
+
+    .cine-pager a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 28px;
+      background-color: #ffffff;
+      color: #1c1c1c;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .cine-pager a:hover {
+      background-color: #e0e0e0;
+    }
+
+    /* Lightbox pantalla completa */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.92);
+      padding: 24px;
+    }
+
+    .lightbox-modal.is-open {
+      display: flex;
+    }
+
+    .lightbox-img {
+      max-width: 95vw;
+      max-height: 90vh;
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      width: 40px;
+      height: 40px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .cine-top-grid,
+      .cine-canva-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+  </style>
+</head>
+<body class="cine-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Portafolio UNAL">
+        <img src="assets/logo-unal-portafolio.png" alt="PORTAFOLIO UNAL" />
+      </a>
+      <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li class="has-dropdown">
+            <a href="proyectos.html">Proyectos</a>
+            <ul class="dropdown-menu">
+              <li><a href="proyectos-1.html">Proyectos 1</a></li>
+              <li><a href="proyectos-2.html">Proyectos 2</a></li>
+              <li><a href="proyectos-3.html">Proyectos 3</a></li>
+              <li><a href="proyectos-4.html">Proyectos 4</a></li>
+              <li><a href="proyectos-5.html">Proyectos 5</a></li>
+              <li><a href="proyectos-6.html">Proyectos 6</a></li>
+              <li><a href="proyectos-7.html">Proyectos 7</a></li>
+              <li><a href="enfasis-1.html">Énfasis 1</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="urbanismo.html">Urbanismo</a>
+            <ul class="dropdown-menu">
+              <li><a href="urbanismo-1.html">Urbanismo 1</a></li>
+              <li><a href="urbanismo-2.html">Urbanismo 2</a></li>
+              <li><a href="espacio-publico.html">Espacio Público</a></li>
+              <li><a href="pae-analisis-parques.html">PAE Análisis Parques</a></li>
+              <li><a href="paisaje-y-proyecto.html">Paisaje y Proyecto</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="historia.html">Historia</a>
+            <ul class="dropdown-menu">
+              <li><a href="historia-1.html">Historia 1</a></li>
+              <li><a href="historia-2.html">Historia 2</a></li>
+              <li><a href="historia-3.html">Historia 3</a></li>
+              <li><a href="historia-4.html">Historia 4</a></li>
+              <li><a href="historia-5.html">Historia 5</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnicas-de-representacion.html">Técnicas de representación</a>
+            <ul class="dropdown-menu">
+              <li class="has-dropdown">
+                <a href="tecnicas-de-representacion-1.html">Técnicas de representación 1</a>
+                <ul class="dropdown-menu">
+                  <li><a href="dibujo-arquitectonico.html">Dibujo Arquitectonico</a></li>
+                  <li><a href="dibujo-a-mano-alzada.html">Dibujo a mano alzada</a></li>
+                  <li><a href="exploracion-grafica.html">Exploración Grafica</a></li>
+                </ul>
+              </li>
+              <li><a href="tecnicas-de-representacion-2.html">Técnicas de representación 2</a></li>
+              <li><a href="tecnicas-de-representacion-3.html">Técnicas de representación 3</a></li>
+              <li><a href="3d-y-4d.html">3D y 4D</a></li>
+              <li><a href="introduccion-al-uso-de-bim.html">Introducción al uso de BIM</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnologia.html">Tecnología</a>
+            <ul class="dropdown-menu">
+              <li><a href="tecnologia-1.html">Tecnología 1</a></li>
+              <li><a href="tecnologia-2.html">Tecnología 2</a></li>
+              <li><a href="tecnologia-3.html">Tecnología 3</a></li>
+              <li><a href="tecnologia-4.html">Tecnología 4</a></li>
+              <li><a href="tecnologia-5.html">Tecnología 5</a></li>
+              <li><a href="tecnologia-6.html">Tecnología 6</a></li>
+              <li><a href="tecnologia-7.html">Tecnología 7</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="otros-trabajos.html" class="active">Otros Trabajos</a>
+            <ul class="dropdown-menu">
+              <li><a href="bioclimatica.html">Bioclimática</a></li>
+              <li><a href="diseno-en-guadua.html">Diseño en Guadua</a></li>
+              <li><a href="arquitectura-historia-y-cine.html" class="active">Arquitectura Historia y Cine</a></li>
+              <li><a href="laboratorio-de-tecnologia.html">Laboratorio de Tecnología</a></li>
+              <li><a href="introduccion-a-la-arquitectura.html">Introducción a la Arquitectura</a></li>
+              <li><a href="diseno-independientes.html">Diseño Independientes</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="cine-intro-band" aria-labelledby="titulo-cine">
+      <div class="cine-container">
+        <h1 id="titulo-cine" class="cine-page-title">ARQUITECTURA, HISTORIA Y CINE</h1>
+
+        <div class="cine-top-grid">
+          <div class="cine-text-box">
+            <p class="cine-description">
+              La materia &ldquo;Arquitectura, Historia y Cine&rdquo; explora la interconexión profunda entre estas tres disciplinas. Aunque a primera vista parezcan diferentes, se entrelazan de forma crucial: la arquitectura sirve como un marco físico para la narrativa histórica y cinematográfica. En el cine, los edificios y los espacios urbanos no son simples telones de fondo; funcionan como elementos compositivos que <strong>enmarcan las escenas y definen la atmósfera</strong>, mientras que en la historia, la arquitectura es un registro tangible de épocas pasadas. Es a través de la arquitectura que las narrativas históricas se anclan en el espacio, y al mismo tiempo, el cine utiliza esa materialidad para construir sus mundos. La materia subraya que la <strong>arquitectura es fundamental</strong> en todas estas relaciones, actuando como un elemento duradero y simbólico que perdura en la memoria colectiva, mucho después de que la historia o la película hayan terminado.
+            </p>
+          </div>
+
+          <figure class="cine-hero-figure">
+            <img src="assets/gemini-generated-image-hlz2yvhlz2yvhlz2.png" alt="Arquitectura, Historia y Cine — escena arquitectónica" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cine-media-band" aria-label="Presentaciones y filminuto">
+      <div class="cine-container">
+        <div class="cine-canva-grid">
+          <article class="cine-canva-card">
+            <div class="canva-embed-frame">
+              <iframe
+                loading="lazy"
+                src="https://www.canva.com/design/DAGtvBiRxrA/IlyaaD4zj63Y7wIheDLwNw/view?embed"
+                title="W Cine Negro Y Dogma 95"
+                allowfullscreen="allowfullscreen"
+                allow="fullscreen">
+              </iframe>
+            </div>
+          </article>
+
+          <article class="cine-canva-card">
+            <div class="canva-embed-frame">
+              <iframe
+                loading="lazy"
+                src="https://www.canva.com/design/DAGtvClKooI/B3mR8WDAZwfpaDtH-ZyelQ/view?embed"
+                title="W Análisis Parásitos"
+                allowfullscreen="allowfullscreen"
+                allow="fullscreen">
+              </iframe>
+            </div>
+          </article>
+        </div>
+
+        <div class="cine-video-wrap">
+          <div class="youtube-embed-frame">
+            <iframe
+              id="ytFilminutoFrame"
+              src="https://www.youtube.com/embed/tHeoYbHwddw"
+              title="Andar. Filminuto — Arquitectura, Historia y Cine"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+            <div id="ytFallbackCard" class="youtube-card-fallback" aria-live="polite">
+              <h2 class="youtube-card-title">Andar. Filminuto</h2>
+              <p class="youtube-card-sub">
+                El reproductor de YouTube restringió la reproducción incrustada en este entorno. Puedes abrir el filminuto directamente en YouTube.
+              </p>
+              <a class="youtube-open-btn" href="https://www.youtube.com/watch?v=tHeoYbHwddw" target="_blank" rel="noopener noreferrer">
+                Abrir en YouTube
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <nav class="cine-pager" aria-label="Navegación entre subpáginas de Otros Trabajos">
+          <a href="diseno-en-guadua.html" aria-label="Anterior">&lt;</a>
+          <a href="laboratorio-de-tecnologia.html" aria-label="Siguiente">&gt;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">&times;</button>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Portafolio Académico de Arquitectura — Universidad Nacional de Colombia, Sede Manizales.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const toggle = document.querySelector('.nav-toggle');
+      const nav = document.querySelector('.main-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          const isOpen = nav.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      const ytFrame = document.getElementById('ytFilminutoFrame');
+      const ytFallback = document.getElementById('ytFallbackCard');
+      if (ytFrame && ytFallback) {
+        if (window.location.protocol === 'file:') {
+          ytFrame.style.display = 'none';
+          ytFallback.classList.add('is-visible');
+        }
+        ytFrame.addEventListener('error', function () {
+          ytFrame.style.display = 'none';
+          ytFallback.classList.add('is-visible');
+        });
+      }
+
+      const modal = document.getElementById('lightboxModal');
+      const modalImg = document.getElementById('lightboxImg');
+      const closeBtn = document.getElementById('lightboxClose');
+
+      document.querySelectorAll('.cine-hero-figure img').forEach(function (img) {
+        img.addEventListener('click', function () {
+          modalImg.src = img.currentSrc || img.src;
+          modalImg.alt = img.alt || 'Imagen ampliada';
+          modal.classList.add('is-open');
+        });
+      });
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modalImg.src = '';
+      }
+
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

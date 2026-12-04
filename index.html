@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio Jacobo Hidalgo Ramírez — Portafolio UNAL</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --accent-study: #f59e0b;
+      --accent-skills: #38bdf8;
+      --accent-hobbies: #34d399;
+      --surface-card: rgba(255, 255, 255, 0.035);
+      --surface-elevated: rgba(255, 255, 255, 0.06);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Portada con imagen de fondo borrosa y opaca tipo Bioclimática */
+    .page-home .section-banner {
+      position: relative;
+      height: 185px;
+      background-color: #161616;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .page-home .section-banner__bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: blur(3.5px) brightness(0.78);
+      transform: scale(1.05);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .page-home .section-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 15, 15, 0.48);
+      backdrop-filter: blur(1.5px);
+      z-index: 1;
+    }
+
+    .page-home .section-banner::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: min(160px, 40%);
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-study), var(--accent-skills), var(--accent-hobbies));
+      z-index: 3;
+    }
+
+    .page-home .section-banner .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .page-home .section-banner .page-title {
+      font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      line-height: 1.25;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Aparición suave al desplazarse */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* Bloque Sobre mí + CV abajo sin huecos vacíos */
+    .about-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+      text-align: left;
+    }
+
+    .about-layout .section-heading {
+      text-align: left;
+      margin-bottom: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .about-layout .section-heading::after {
+      content: "";
+      display: inline-block;
+      width: 44px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-study), var(--accent-skills));
+    }
+
+    .about-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .about-col {
+      background: linear-gradient(180deg, var(--surface-elevated) 0%, var(--surface-card) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .about-col--study {
+      border-top: 3px solid var(--accent-study);
+    }
+
+    .about-col--skills {
+      border-top: 3px solid var(--accent-skills);
+    }
+
+    .about-col--hobbies {
+      border-top: 3px solid var(--accent-hobbies);
+    }
+
+    .about-col:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
+    }
+
+    .about-col h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: #ffffff;
+    }
+
+    .about-col--study h3 {
+      color: #fde68a;
+    }
+
+    .about-col--skills h3 {
+      color: #bae6fd;
+    }
+
+    .about-col--hobbies h3 {
+      color: #a7f3d0;
+    }
+
+    .about-col p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: #dcdcdc;
+    }
+
+    .about-col ul {
+      padding-left: 1.15rem;
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: #dcdcdc;
+    }
+
+    .about-col li {
+      margin-bottom: 0.3rem;
+    }
+
+    .about-subnote {
+      margin-top: auto;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.85rem;
+      color: #b8b8b8;
+    }
+
+    .portfolio-intro {
+      margin: 0;
+      padding: 0.9rem 1.15rem;
+      border-left: 3px solid var(--accent-skills);
+      background: rgba(56, 189, 248, 0.06);
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      opacity: 0.95;
+    }
+
+    .about-lower-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 440px) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .cv-embed-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 1rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+    }
+
+    .cv-embed-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .cv-embed-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .cv-expand-btn {
+      background: #ffffff;
+      color: #111111;
+      border: none;
+      border-radius: 6px;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .cv-expand-btn:hover {
+      transform: translateY(-1px);
+      background: #bae6fd;
+    }
+
+    .cv-caption {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    .highlight-panel {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--accent-hobbies);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .highlight-panel h3 {
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      font-size: 1.12rem;
+      color: #ffffff;
+    }
+
+    .highlight-panel p {
+      margin-top: 0;
+      opacity: 0.9;
+      line-height: 1.65;
+    }
+
+    .quick-sections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.15rem;
+    }
+
+    .quick-link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-decoration: none;
+      color: inherit;
+      font-weight: 500;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .quick-link-card::after {
+      content: "→";
+      opacity: 0.55;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .quick-link-card:hover {
+      transform: translateY(-2px);
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .quick-link-card:hover::after {
+      opacity: 1;
+      transform: translateX(3px);
+    }
+
+    .quick-link-card.is-highlighted {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--accent-study);
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    .quick-link-card.is-highlighted:hover {
+      background: rgba(245, 158, 11, 0.28);
+      border-color: #fbbf24;
+    }
+
+    /* Galería en 2 hileras de 5 en formato vertical sin recorte */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .photo-item {
+      position: relative;
+      margin: 0;
+      background: #111111;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .photo-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(52, 211, 153, 0.55);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .photo-item img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: contain;
+      background-color: #111111;
+    }
+
+    .photo-badge {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      padding: 0.15rem 0.45rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border-radius: 5px;
+      background: rgba(15, 15, 15, 0.78);
+      color: #a7f3d0;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .photo-item:hover .photo-badge {
+      opacity: 1;
+    }
+
+    /* Marcador y estilos de victoria en el Triqui */
+    .triqui-scoreboard {
+      display: flex;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+      font-size: 0.78rem;
+      color: #d4d4d4;
+      flex-wrap: wrap;
+    }
+
+    .triqui-score-pill {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .triqui-cell.is-winner {
+      background-color: #1e6f50;
+      color: #ffffff;
+      border-color: #4ade80;
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.45);
+    }
+
+    .triqui-cell.is-winner-o {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border-color: #60a5fa;
+      box-shadow: 0 0 14px rgba(96, 165, 250, 0.45);
+    }
+
+    /* Modales (CV y Fotos ampliadas con zoom) */
+    .media-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .media-modal.is-open {
+      display: flex;
+    }
+
+    .cv-modal-content {
+      position: relative;
+      width: min(920px, 95vw);
+      height: 90vh;
+      background: #181818;
+      border-radius: 10px;
+      padding: 2.75rem 1rem 1rem;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .cv-modal-content iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 6px;
+    }
+
+    .photo-modal-content {
+      position: relative;
+      width: min(820px, 94vw);
+      max-height: 92vh;
+      background: #161616;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 2.75rem 1.25rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .photo-stage {
+      width: 100%;
+      height: 64vh;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0d0d0d;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .photo-modal-content img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+      transform-origin: center center;
+      transition: transform 0.2s ease;
+      cursor: zoom-in;
+    }
+
+    .photo-modal-content img.is-zoomed {
+      cursor: zoom-out;
+    }
+
+    .zoom-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .photo-modal-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .modal-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .modal-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.9rem;
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 6px;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1024px) {
+      .photo-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .about-columns {
+        grid-template-columns: 1fr;
+      }
+      .about-lower-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body class="page-home">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Portafolio UNAL">
+        <img src="assets/logo-unal-portafolio.png" alt="PORTAFOLIO UNAL">
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li class="is-active"><a href="index.html">Home</a></li>
+
+          <li class="has-dropdown">
+            <a href="proyectos.html">Proyectos</a>
+            <ul class="dropdown-menu">
+              <li><a href="proyectos-1.html">Proyectos 1</a></li>
+              <li><a href="proyectos-2.html">Proyectos 2</a></li>
+              <li><a href="proyectos-3.html">Proyectos 3</a></li>
+              <li><a href="proyectos-4.html">Proyectos 4</a></li>
+              <li><a href="proyectos-5.html">Proyectos 5</a></li>
+              <li><a href="proyectos-6.html">Proyectos 6</a></li>
+              <li><a href="proyectos-7.html">Proyectos 7</a></li>
+              <li><a href="enfasis-1.html">Énfasis 1</a></li>
+            </ul>
+          </li>
+
+          <li class="has-dropdown">
+            <a href="urbanismo.html">Urbanismo</a>
+            <ul class="dropdown-menu">
+              <li><a href="urbanismo-1.html">Urbanismo 1</a></li>
+              <li><a href="urbanismo-2.html">Urbanismo 2</a></li>
+              <li><a href="espacio-publico.html">Espacio Público</a></li>
+              <li><a href="pae-analisis-parques.html">PAE Análisis Parques</a></li>
+              <li><a href="paisaje-y-proyecto.html">Paisaje y Proyecto</a></li>
+            </ul>
+          </li>
+
+          <li class="has-dropdown">
+            <a href="historia.html">Historia</a>
+            <ul class="dropdown-menu">
+              <li><a href="historia-1.html">Historia 1</a></li>
+              <li><a href="historia-2.html">Historia 2</a></li>
+              <li><a href="historia-3.html">Historia 3</a></li>
+              <li><a href="historia-4.html">Historia 4</a></li>
+              <li><a href="historia-5.html">Historia 5</a></li>
+            </ul>
+          </li>
+
+          <li class="has-dropdown">
+            <a href="tecnicas-de-representacion.html">Técnicas de representación</a>
+            <ul class="dropdown-menu">
+              <li class="has-dropdown">
+                <a href="tecnicas-de-representacion-1.html">Técnicas de representación 1</a>
+                <ul class="dropdown-menu">
+                  <li><a href="dibujo-arquitectonico.html">Dibujo Arquitectonico</a></li>
+                  <li><a href="dibujo-a-mano-alzada.html">Dibujo a mano alzada</a></li>
+                  <li><a href="exploracion-grafica.html">Exploración Grafica</a></li>
+                </ul>
+              </li>
+              <li><a href="tecnicas-de-representacion-2.html">Técnicas de representación 2</a></li>
+              <li><a href="tecnicas-de-representacion-3.html">Técnicas de representación 3</a></li>
+              <li><a href="3d-y-4d.html">3D y 4D</a></li>
+              <li><a href="introduccion-al-uso-de-bim.html">Introducción al uso de BIM</a></li>
+            </ul>
+          </li>
+
+          <li class="has-dropdown">
+            <a href="tecnologia.html">Tecnología</a>
+            <ul class="dropdown-menu">
+              <li><a href="tecnologia-1.html">Tecnología 1</a></li>
+              <li><a href="tecnologia-2.html">Tecnología 2</a></li>
+              <li><a href="tecnologia-3.html">Tecnología 3</a></li>
+              <li><a href="tecnologia-4.html">Tecnología 4</a></li>
+              <li><a href="tecnologia-5.html">Tecnología 5</a></li>
+              <li><a href="tecnologia-6.html">Tecnología 6</a></li>
+              <li><a href="tecnologia-7.html">Tecnología 7</a></li>
+            </ul>
+          </li>
+
+          <li class="has-dropdown">
+            <a href="otros-trabajos.html">Otros Trabajos</a>
+            <ul class="dropdown-menu">
+              <li><a href="bioclimatica.html">Bioclimática</a></li>
+              <li><a href="diseno-en-guadua.html">Diseño en Guadua</a></li>
+              <li><a href="arquitectura-historia-y-cine.html">Arquitectura Historia y Cine</a></li>
+              <li><a href="laboratorio-de-tecnologia.html">Laboratorio de Tecnología</a></li>
+              <li><a href="introduccion-a-la-arquitectura.html">Introducción a la Arquitectura</a></li>
+              <li><a href="diseno-independientes.html">Diseño Independientes</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Cambia "assets/hero-home.jpg" por el nombre de tu imagen en la carpeta assets/ -->
+    <section class="section-banner">
+      <img src="assets/hero-home.jpg" alt="" class="section-banner__bg" aria-hidden="true">
+      <div class="container">
+        <h1 class="page-title">PORTAFOLIO JACOBO HIDALGO RAMÍREZ</h1>
+      </div>
+    </section>
+
+    <section class="section-intro reveal-on-scroll" aria-labelledby="sobre-mi-titulo">
+      <div class="container">
+        <div class="about-layout">
+          <h2 id="sobre-mi-titulo" class="section-heading">SOBRE MÍ</h2>
+
+          <div class="about-columns">
+            <article class="about-col about-col--study">
+              <h3>Estudios:</h3>
+              <p>
+                Estudiante de Arquitectura en la Universidad Nacional de Colombia, Sede Manizales, con interés en el proyecto arquitectónico, el espacio público, el paisaje, la rehabilitación urbana y el diseño de mobiliario.
+              </p>
+              <p>
+                Cuento además con formación técnica en atención al cliente y gestión ambiental, base que aporta orden, lectura del entorno y comunicación clara en cada proceso.
+              </p>
+              <div class="about-subnote">
+                Apoyo académico y experimental en monitorías y laboratorio de modelado.
+              </div>
+            </article>
+
+            <article class="about-col about-col--skills">
+              <h3>Habilidades:</h3>
+              <ul>
+                <li><strong>Modelado y BIM:</strong> SketchUp, Rhino y Revit</li>
+                <li><strong>Dibujo y SIG:</strong> AutoCAD, QGIS e Illustrator</li>
+                <li><strong>Visualización:</strong> Twinmotion, D5 Render e IA</li>
+              </ul>
+              <p>
+                Combino representación técnica, análisis territorial y modelado tridimensional para comunicar ideas espaciales desde las primeras exploraciones hasta el detalle.
+              </p>
+              <div class="about-subnote">
+                Enfoque práctico entre dibujo, territorio, 3D y fabricación digital.
+              </div>
+            </article>
+
+            <article class="about-col about-col--hobbies">
+              <h3>Pasatiempos:</h3>
+              <p>
+                Disfruto caminar al aire libre, recorrer nuevos lugares y observar cómo se viven los espacios cotidianos. Me gusta ver series y películas para luego hacerles crítica ( ͡° ͜ʖ ͡° ).
+              </p>
+              <p>
+                También me atraen la fotografía, el modelado 3D (con algo de videojuegos) y ver o buscar información sobre proyectos urbanos y de infraestructura de gran escala.
+              </p>
+              <div class="about-subnote">
+                Curiosidad por la ciudad, el territorio, lo visual y el 3D.
+              </div>
+            </article>
+          </div>
+
+          <p class="portfolio-intro">
+            En este portafolio están presentes mis trabajos realizados a lo largo de los semestres, reunidos por asignaturas, exploraciones y procesos de diseño.
+          </p>
+
+          <div class="about-lower-grid">
+            <aside class="cv-embed-card" aria-label="Hoja de vida de Jacobo Hidalgo Ramírez">
+              <div class="cv-embed-header">
+                <span class="cv-embed-label">Hoja de Vida</span>
+                <button type="button" id="cv-expand-btn" class="cv-expand-btn">Ampliar CV</button>
+              </div>
+
+              <div style="position: relative; width: 100%; height: 0; padding-top: 141.4286%;
+ padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 0.4em; margin-bottom: 0.6em; overflow: hidden;
+ border-radius: 8px; will-change: transform;">
+                <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0; margin: 0;"
+                  src="https://www.canva.com/design/DAHOqO0eKK4/CP6PkOavOLbtoa3tHYszuQ/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen" title="Curriculum Vitae Jacobo Hidalgo Ramírez">
+                </iframe>
+              </div>
+
+              <span class="cv-caption">
+                <a href="https://www.canva.com/design/DAHOqO0eKK4/CP6PkOavOLbtoa3tHYszuQ/view?utm_content=DAHOqO0eKK4&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener noreferrer">Curriculum Vitae — Jacobo Hidalgo Ramírez</a>
+              </span>
+            </aside>
+
+            <div class="highlight-panel">
+              <h3>Recorrido del Portafolio</h3>
+              <p>
+                Explora los ejes académicos y de investigación desarrollados a lo largo de la carrera en arquitectura, representación, urbanismo, historia y tecnología, además de trabajos complementarios y desarrollos independientes.
+              </p>
+
+              <div class="quick-sections">
+                <a href="proyectos.html" class="quick-link-card">Proyectos</a>
+                <a href="urbanismo.html" class="quick-link-card">Urbanismo</a>
+                <a href="historia.html" class="quick-link-card">Historia</a>
+                <a href="tecnicas-de-representacion.html" class="quick-link-card">Técnicas</a>
+                <a href="tecnologia.html" class="quick-link-card">Tecnología</a>
+                <a href="otros-trabajos.html" class="quick-link-card">Otros Trabajos</a>
+                <a href="diseno-independientes.html" class="quick-link-card is-highlighted">Diseños Independientes</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section reveal-on-scroll" aria-labelledby="fotos-titulo">
+      <div class="container">
+        <h2 id="fotos-titulo" class="section-heading">ALGUNAS DE MIS FOTOGRAFÍAS FAVORITAS</h2>
+
+        <div class="photo-grid">
+          <figure class="photo-item" data-index="0">
+            <img src="assets/img-20200313-113428.jpg" alt="Fotografía favorita 1">
+            <span class="photo-badge">Zoom #01</span>
+          </figure>
+          <figure class="photo-item" data-index="1">
+            <img src="assets/img-20200909-170405.jpg" alt="Fotografía favorita 2">
+            <span class="photo-badge">Zoom #02</span>
+          </figure>
+          <figure class="photo-item" data-index="2">
+            <img src="assets/img-20210731-202110.jpg" alt="Fotografía favorita 3">
+            <span class="photo-badge">Zoom #03</span>
+          </figure>
+          <figure class="photo-item" data-index="3">
+            <img src="assets/img-20210801-102414.jpg" alt="Fotografía favorita 4">
+            <span class="photo-badge">Zoom #04</span>
+          </figure>
+          <figure class="photo-item" data-index="4">
+            <img src="assets/img-20210926-082317.jpg" alt="Fotografía favorita 5">
+            <span class="photo-badge">Zoom #05</span>
+          </figure>
+          <figure class="photo-item" data-index="5">
+            <img src="assets/img-20220308-183445.jpg" alt="Fotografía favorita 6">
+            <span class="photo-badge">Zoom #06</span>
+          </figure>
+          <figure class="photo-item" data-index="6">
+            <img src="assets/img-20220925-095451.jpg" alt="Fotografía favorita 7">
+            <span class="photo-badge">Zoom #07</span>
+          </figure>
+          <figure class="photo-item" data-index="7">
+            <img src="assets/img-20230309-061408.jpg" alt="Fotografía favorita 8">
+            <span class="photo-badge">Zoom #08</span>
+          </figure>
+          <figure class="photo-item" data-index="8">
+            <img src="assets/mvimg-20220321-112915.jpg" alt="Fotografía favorita 9">
+            <span class="photo-badge">Zoom #09</span>
+          </figure>
+          <figure class="photo-item" data-index="9">
+            <img src="assets/mvimg-20220912-133803.jpg" alt="Fotografía favorita 10">
+            <span class="photo-badge">Zoom #10</span>
+          </figure>
+        </div>
+
+        <p class="photo-reflection">
+          Podré no ser el mejor en cuanto a fotografía, pero puedo decir que en estas se pueden plasmar cosas que te recordarán tanto buenos como malos momentos que te hacen la persona que eres, y de cierta forma te van mostrando en lo que te convertirás.
+        </p>
+      </div>
+    </section>
+
+    <section class="triqui-section reveal-on-scroll" aria-labelledby="triqui-titulo">
+      <div class="container">
+        <div class="triqui-card">
+          <h2 id="triqui-titulo" class="triqui-title">Triqui</h2>
+          <p id="triqui-status" class="triqui-status" aria-live="polite">Turno del Jugador X</p>
+
+          <div class="triqui-scoreboard" aria-label="Marcador de la sesión">
+            <span class="triqui-score-pill">X: <strong id="score-x">0</strong></span>
+            <span class="triqui-score-pill">Empates: <strong id="score-draw">0</strong></span>
+            <span class="triqui-score-pill">O: <strong id="score-o">0</strong></span>
+          </div>
+
+          <div id="triqui-board" class="triqui-board" role="grid" aria-label="Tablero de Triqui 3 por 3">
+            <button type="button" class="triqui-cell" data-index="0" aria-label="Casilla 1"></button>
+            <button type="button" class="triqui-cell" data-index="1" aria-label="Casilla 2"></button>
+            <button type="button" class="triqui-cell" data-index="2" aria-label="Casilla 3"></button>
+            <button type="button" class="triqui-cell" data-index="3" aria-label="Casilla 4"></button>
+            <button type="button" class="triqui-cell" data-index="4" aria-label="Casilla 5"></button>
+            <button type="button" class="triqui-cell" data-index="5" aria-label="Casilla 6"></button>
+            <button type="button" class="triqui-cell" data-index="6" aria-label="Casilla 7"></button>
+            <button type="button" class="triqui-cell" data-index="7" aria-label="Casilla 8"></button>
+            <button type="button" class="triqui-cell" data-index="8" aria-label="Casilla 9"></button>
+          </div>
+
+          <button type="button" id="triqui-reset" class="triqui-reset">Reiniciar Juego</button>
+        </div>
+
+        <nav class="section-pager" aria-label="Navegación entre secciones principales">
+          <a href="otros-trabajos.html" class="btn-nav" aria-label="Sección anterior">&lt;</a>
+          <a href="proyectos.html" class="btn-nav" aria-label="Siguiente sección">&gt;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal ampliado para el CV de Canva -->
+  <div id="cv-modal" class="media-modal" role="dialog" aria-modal="true" aria-label="Vista ampliada de Hoja de Vida">
+    <div class="cv-modal-content">
+      <button type="button" id="cv-modal-close" class="modal-close-btn">Cerrar ✕</button>
+      <iframe
+        src="https://www.canva.com/design/DAHOqO0eKK4/CP6PkOavOLbtoa3tHYszuQ/view?embed"
+        allowfullscreen="allowfullscreen"
+        allow="fullscreen"
+        title="Curriculum Vitae ampliado">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- Modal ampliado para fotografías con control de zoom -->
+  <div id="photo-modal" class="media-modal" role="dialog" aria-modal="true" aria-label="Vista ampliada de fotografía">
+    <div class="photo-modal-content">
+      <button type="button" id="photo-modal-close" class="modal-close-btn">Cerrar ✕</button>
+
+      <div class="photo-stage">
+        <img id="photo-modal-img" src="" alt="">
+      </div>
+
+      <div class="photo-modal-controls">
+        <div style="display: flex; gap: 0.5rem; align-items: center;">
+          <button type="button" id="photo-prev-btn" class="modal-btn">&lt; Anterior</button>
+          <span id="photo-modal-counter"></span>
+          <button type="button" id="photo-next-btn" class="modal-btn">Siguiente &gt;</button>
+        </div>
+
+        <div class="zoom-toolbar">
+          <button type="button" id="zoom-out-btn" class="modal-btn" aria-label="Alejar zoom">−</button>
+          <span id="zoom-level-label">100%</span>
+          <button type="button" id="zoom-in-btn" class="modal-btn" aria-label="Acercar zoom">+</button>
+          <button type="button" id="zoom-reset-btn" class="modal-btn">Restablecer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" aria-label="Contactos y redes">
+    <div class="container">
+      <div class="footer-inner">
+        <p class="footer-heading">Contactos</p>
+        <div class="social-links">
+          <a
+            href="https://letterboxd.com/jaco0112/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link"
+            aria-label="Letterboxd de Jacobo Hidalgo Ramírez"
+          >
+            <img src="assets/334406403_orig.png" alt="Letterboxd" class="social-icon">
+            <span>Letterboxd</span>
+          </a>
+
+          <a
+            href="https://www.instagram.com/jaco_hr/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link"
+            aria-label="Instagram de Jacobo Hidalgo Ramírez"
+          >
+            <img src="assets/ig-1-orig-dark_3_orig.png" alt="Instagram" class="social-icon">
+            <span>Instagram</span>
+          </a>
+
+          <a
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=jacohidalgor@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link"
+            aria-label="Envíame un correo"
+          >
+            <img src="assets/contacto-gmail-jacocv.png" alt="contacto-gmail-jacocv" class="social-icon">
+            <span>Envíame un correo</span>
+          </a>
+        </div>
+      </div>
+
+      <p class="footer-credit">
+        © LOS CONTENIDOS DE ESTE PORTAFOLIO SON PROPIEDAD DE JACOBO HIDALGO RAMIREZ,<br>
+        ESTUDIANTE DE ARQUITECTURA UNIVERSIDAD NACIONAL DE COLOMBIA SEDE MANIZALES.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* Aparición suave al desplazarse */
+      const revealEls = document.querySelectorAll('.reveal-on-scroll');
+      if ('IntersectionObserver' in window && revealEls.length) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      /* Modal Ampliar CV */
+      const expandBtn = document.getElementById('cv-expand-btn');
+      const cvModal = document.getElementById('cv-modal');
+      const closeCvBtn = document.getElementById('cv-modal-close');
+
+      if (expandBtn && cvModal && closeCvBtn) {
+        expandBtn.addEventListener('click', () => cvModal.classList.add('is-open'));
+        closeCvBtn.addEventListener('click', () => cvModal.classList.remove('is-open'));
+        cvModal.addEventListener('click', (e) => {
+          if (e.target === cvModal) cvModal.classList.remove('is-open');
+        });
+      }
+
+      /* Modal Ampliar Fotografías con Zoom */
+      const photoItems = Array.from(document.querySelectorAll('.photo-item'));
+      const photoModal = document.getElementById('photo-modal');
+      const photoModalImg = document.getElementById('photo-modal-img');
+      const photoCounter = document.getElementById('photo-modal-counter');
+      const closePhotoBtn = document.getElementById('photo-modal-close');
+      const prevPhotoBtn = document.getElementById('photo-prev-btn');
+      const nextPhotoBtn = document.getElementById('photo-next-btn');
+      const zoomInBtn = document.getElementById('zoom-in-btn');
+      const zoomOutBtn = document.getElementById('zoom-out-btn');
+      const zoomResetBtn = document.getElementById('zoom-reset-btn');
+      const zoomLabel = document.getElementById('zoom-level-label');
+
+      let currentPhotoIndex = 0;
+      let zoomScale = 1;
+
+      function applyZoom(newScale) {
+        zoomScale = Math.min(3, Math.max(1, Number(newScale.toFixed(2))));
+        photoModalImg.style.transform = `scale(${zoomScale})`;
+        photoModalImg.classList.toggle('is-zoomed', zoomScale > 1);
+        if (zoomLabel) {
+          zoomLabel.textContent = `${Math.round(zoomScale * 100)}%`;
+        }
+      }
+
+      function closePhotoModal() {
+        if (!photoModal) return;
+        photoModal.classList.remove('is-open');
+        applyZoom(1);
+      }
+
+      function openPhotoModal(index) {
+        currentPhotoIndex = (index + photoItems.length) % photoItems.length;
+        const imgEl = photoItems[currentPhotoIndex].querySelector('img');
+        photoModalImg.src = imgEl.getAttribute('src');
+        photoModalImg.alt = imgEl.getAttribute('alt');
+        photoCounter.textContent = `${currentPhotoIndex + 1} / ${photoItems.length}`;
+        applyZoom(1);
+        photoModal.classList.add('is-open');
+      }
+
+      photoItems.forEach((item, idx) => {
+        item.addEventListener('click', () => openPhotoModal(idx));
+      });
+
+      if (photoModalImg) {
+        photoModalImg.addEventListener('click', () => {
+          applyZoom(zoomScale > 1 ? 1 : 1.75);
+        });
+      }
+
+      if (zoomInBtn) zoomInBtn.addEventListener('click', () => applyZoom(zoomScale + 0.25));
+      if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => applyZoom(zoomScale - 0.25));
+      if (zoomResetBtn) zoomResetBtn.addEventListener('click', () => applyZoom(1));
+
+      if (closePhotoBtn && photoModal) {
+        closePhotoBtn.addEventListener('click', closePhotoModal);
+        photoModal.addEventListener('click', (e) => {
+          if (e.target === photoModal) closePhotoModal();
+        });
+      }
+
+      if (prevPhotoBtn) {
+        prevPhotoBtn.addEventListener('click', () => openPhotoModal(currentPhotoIndex - 1));
+      }
+      if (nextPhotoBtn) {
+        nextPhotoBtn.addEventListener('click', () => openPhotoModal(currentPhotoIndex + 1));
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (cvModal) cvModal.classList.remove('is-open');
+          closePhotoModal();
+        } else if (photoModal && photoModal.classList.contains('is-open')) {
+          if (e.key === 'ArrowLeft') openPhotoModal(currentPhotoIndex - 1);
+          if (e.key === 'ArrowRight') openPhotoModal(currentPhotoIndex + 1);
+          if (e.key === '+' || e.key === '=') applyZoom(zoomScale + 0.25);
+          if (e.key === '-') applyZoom(zoomScale - 0.25);
+        }
+      });
+
+      /* Juego Triqui con resaltado de línea ganadora y marcador */
+      const cells = Array.from(document.querySelectorAll('.triqui-cell'));
+      const statusEl = document.getElementById('triqui-status');
+      const resetBtn = document.getElementById('triqui-reset');
+      const scoreXEl = document.getElementById('score-x');
+      const scoreOEl = document.getElementById('score-o');
+      const scoreDrawEl = document.getElementById('score-draw');
+
+      const winningCombos = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8],
+        [0, 3, 6],
+        [1, 4, 7],
+        [2, 5, 8],
+        [0, 4, 8],
+        [2, 4, 6]
+      ];
+
+      let board = Array(9).fill(null);
+      let currentPlayer = 'X';
+      let gameOver = false;
+      let scores = { X: 0, O: 0, EMPATE: 0 };
+
+      function updateScoreboard() {
+        if (scoreXEl) scoreXEl.textContent = String(scores.X);
+        if (scoreOEl) scoreOEl.textContent = String(scores.O);
+        if (scoreDrawEl) scoreDrawEl.textContent = String(scores.EMPATE);
+      }
+
+      function getWinResult() {
+        for (const combo of winningCombos) {
+          const [a, b, c] = combo;
+          if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+            return { winner: board[a], combo };
+          }
+        }
+        return board.every(Boolean) ? { winner: 'EMPATE', combo: [] } : null;
+      }
+
+      function highlightWinner(winner, combo) {
+        const winClass = winner === 'O' ? 'is-winner-o' : 'is-winner';
+        combo.forEach((idx) => cells[idx].classList.add(winClass));
+      }
+
+      function handleCellClick(e) {
+        const cell = e.currentTarget;
+        const idx = Number(cell.dataset.index);
+
+        if (gameOver || board[idx]) return;
+
+        board[idx] = currentPlayer;
+        cell.textContent = currentPlayer;
+        cell.disabled = true;
+
+        const outcome = getWinResult();
+        if (outcome && (outcome.winner === 'X' || outcome.winner === 'O')) {
+          statusEl.textContent = 'Ganó el Jugador ' + outcome.winner;
+          highlightWinner(outcome.winner, outcome.combo);
+          scores[outcome.winner] += 1;
+          updateScoreboard();
+          gameOver = true;
+        } else if (outcome && outcome.winner === 'EMPATE') {
+          statusEl.textContent = 'Empate';
+          scores.EMPATE += 1;
+          updateScoreboard();
+          gameOver = true;
+        } else {
+          currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+          statusEl.textContent = 'Turno del Jugador ' + currentPlayer;
+        }
+      }
+
+      function resetGame() {
+        board = Array(9).fill(null);
+        currentPlayer = 'X';
+        gameOver = false;
+        statusEl.textContent = 'Turno del Jugador X';
+        cells.forEach((cell) => {
+          cell.textContent = '';
+          cell.disabled = false;
+          cell.classList.remove('is-winner', 'is-winner-o');
+        });
+      }
+
+      cells.forEach((cell) => cell.addEventListener('click', handleCellClick));
+      resetBtn.addEventListener('click', resetGame);
+    })();
+  </script>
+</body>
+</html>

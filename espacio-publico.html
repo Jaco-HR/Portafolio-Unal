@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espacio Público — Portafolio UNAL</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Sección superior clara (fiel al diseño original de Espacio Público) */
+    .light-intro-band {
+      background-color: #f8f8f8;
+      color: #2c2c2c;
+      padding: 56px 0;
+      border-bottom: 1px solid #e2e2e2;
+    }
+    .light-intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .light-intro-text h1 {
+      margin: 0 0 28px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #8c8c8c;
+    }
+    .light-intro-text p {
+      margin: 0;
+      text-align: justify;
+      font-size: 0.96rem;
+      line-height: 1.75;
+      color: #6b6b6b;
+    }
+    @media (max-width: 900px) {
+      .light-intro-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Tarjetas de medios e imágenes */
+    .media-card {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #1b1b1b;
+    }
+    .media-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+    .media-card img:hover {
+      transform: scale(1.02);
+    }
+
+    /* Títulos centrados de sección */
+    .section-heading-center {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    /* Grid de Entregas de Espacio Público (2 Canva apilados izq + 1 Canva vertical der) */
+    .canva-entregas-grid {
+      display: grid;
+      grid-template-columns: 1.28fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .canva-stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .canva-embed-wrap {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-top: 56.25%;
+      box-shadow: 0 2px 8px 0 rgba(63, 69, 81, 0.16);
+      overflow: hidden;
+      border-radius: 8px;
+      background: #1a1a1a;
+      will-change: transform;
+    }
+    .canva-embed-wrap--vertical {
+      padding-top: 140%;
+    }
+    .canva-embed-wrap iframe {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      border: none;
+      padding: 0;
+      margin: 0;
+    }
+    .canva-caption-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      color: #a0a0a0;
+      text-decoration: none;
+    }
+    .canva-caption-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+    @media (max-width: 900px) {
+      .canva-entregas-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Separador horizontal */
+    .section-divider {
+      border: 0;
+      border-top: 1px solid #383838;
+      margin: 44px 0;
+    }
+
+    /* Grid de Trabajos en Clase (Infografía izq + 3 carruseles der) */
+    .trabajos-clase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .trabajos-col-left h4 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #b5b5b5;
+    }
+    .trabajos-col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    @media (max-width: 900px) {
+      .trabajos-clase-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Carruseles (estilo historia-4) */
+    .carousel-box {
+      position: relative;
+      background: #141414;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid #333333;
+    }
+    .carousel-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #111111;
+    }
+    .carousel-slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+    .carousel-slide.is-active {
+      display: block;
+    }
+    .carousel-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      cursor: zoom-in;
+      background: #111111;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.72);
+      color: #ffffff;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+      z-index: 5;
+    }
+    .carousel-btn:hover {
+      background: rgba(0, 0, 0, 0.95);
+    }
+    .carousel-btn--prev { left: 10px; }
+    .carousel-btn--next { right: 10px; }
+
+    .carousel-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: #181818;
+      border-top: 1px solid #2b2b2b;
+      font-size: 12px;
+      color: #cccccc;
+    }
+    .carousel-thumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: #555555;
+      cursor: pointer;
+    }
+    .carousel-dot.is-active {
+      background: #ffffff;
+    }
+
+    /* Sección Juegos de Rol */
+    .juegos-rol-grid {
+      display: grid;
+      grid-template-columns: 0.42fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .juegos-rol-text {
+      text-align: justify;
+      font-size: 0.96rem;
+      line-height: 1.72;
+      color: #d4d4d4;
+    }
+    .juegos-rol-text p {
+      margin: 0 0 14px;
+    }
+    .juegos-rol-text p:last-child {
+      margin-bottom: 0;
+    }
+    @media (max-width: 900px) {
+      .juegos-rol-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.92);
+      padding: 24px;
+    }
+    .lightbox-modal.is-open {
+      display: flex;
+    }
+    .lightbox-img {
+      max-width: 95vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Portafolio UNAL">
+        <img src="assets/logo-unal-portafolio.png" alt="PORTAFOLIO UNAL" />
+      </a>
+      <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li class="has-dropdown">
+            <a href="proyectos.html">Proyectos</a>
+            <ul class="dropdown-menu">
+              <li><a href="proyectos-1.html">Proyectos 1</a></li>
+              <li><a href="proyectos-2.html">Proyectos 2</a></li>
+              <li><a href="proyectos-3.html">Proyectos 3</a></li>
+              <li><a href="proyectos-4.html">Proyectos 4</a></li>
+              <li><a href="proyectos-5.html">Proyectos 5</a></li>
+              <li><a href="proyectos-6.html">Proyectos 6</a></li>
+              <li><a href="proyectos-7.html">Proyectos 7</a></li>
+              <li><a href="enfasis-1.html">Énfasis 1</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="urbanismo.html" class="active">Urbanismo</a>
+            <ul class="dropdown-menu">
+              <li><a href="urbanismo-1.html">Urbanismo 1</a></li>
+              <li><a href="urbanismo-2.html">Urbanismo 2</a></li>
+              <li><a href="espacio-publico.html" class="active">Espacio Público</a></li>
+              <li><a href="pae-analisis-parques.html">PAE Análisis Parques</a></li>
+              <li><a href="paisaje-y-proyecto.html">Paisaje y Proyecto</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="historia.html">Historia</a>
+            <ul class="dropdown-menu">
+              <li><a href="historia-1.html">Historia 1</a></li>
+              <li><a href="historia-2.html">Historia 2</a></li>
+              <li><a href="historia-3.html">Historia 3</a></li>
+              <li><a href="historia-4.html">Historia 4</a></li>
+              <li><a href="historia-5.html">Historia 5</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnicas-de-representacion.html">Técnicas de representación</a>
+            <ul class="dropdown-menu">
+              <li class="has-dropdown">
+                <a href="tecnicas-de-representacion-1.html">Técnicas de representación 1</a>
+                <ul class="dropdown-menu">
+                  <li><a href="dibujo-arquitectonico.html">Dibujo Arquitectonico</a></li>
+                  <li><a href="dibujo-a-mano-alzada.html">Dibujo a mano alzada</a></li>
+                  <li><a href="exploracion-grafica.html">Exploración Grafica</a></li>
+                </ul>
+              </li>
+              <li><a href="tecnicas-de-representacion-2.html">Técnicas de representación 2</a></li>
+              <li><a href="tecnicas-de-representacion-3.html">Técnicas de representación 3</a></li>
+              <li><a href="3d-y-4d.html">3D y 4D</a></li>
+              <li><a href="introduccion-al-uso-de-bim.html">Introducción al uso de BIM</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnologia.html">Tecnología</a>
+            <ul class="dropdown-menu">
+              <li><a href="tecnologia-1.html">Tecnología 1</a></li>
+              <li><a href="tecnologia-2.html">Tecnología 2</a></li>
+              <li><a href="tecnologia-3.html">Tecnología 3</a></li>
+              <li><a href="tecnologia-4.html">Tecnología 4</a></li>
+              <li><a href="tecnologia-5.html">Tecnología 5</a></li>
+              <li><a href="tecnologia-6.html">Tecnología 6</a></li>
+              <li><a href="tecnologia-7.html">Tecnología 7</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="otros-trabajos.html">Otros Trabajos</a>
+            <ul class="dropdown-menu">
+              <li><a href="bioclimatica.html">Bioclimática</a></li>
+              <li><a href="diseno-en-guadua.html">Diseño en Guadua</a></li>
+              <li><a href="arquitectura-historia-y-cine.html">Arquitectura Historia y Cine</a></li>
+              <li><a href="laboratorio-de-tecnologia.html">Laboratorio de Tecnología</a></li>
+              <li><a href="introduccion-a-la-arquitectura.html">Introducción a la Arquitectura</a></li>
+              <li><a href="diseno-independientes.html">Diseño Independientes</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Introducción en banda clara superior -->
+  <section class="light-intro-band" id="introduccion-espacio-publico">
+    <div class="container">
+      <div class="light-intro-grid">
+        <div class="light-intro-text">
+          <h1>Espacio público</h1>
+          <p>
+            El espacio público (EP) es un concepto complejo y multifacético, comprendido desde diversas perspectivas y escalas, pero con un consenso en sus funciones y beneficios como conjunto de elementos urbanos. Su gestión efectiva requiere la integración de usuarios, organizaciones e infraestructura, siendo su calidad crucial para el desarrollo social, económico, ambiental y la calidad de vida. Las ciudades colombianas sufren de un déficit cuantitativo y cualitativo de EP, cuya problemática no se limita al diseño, sino a un proceso de gestión integral que abarca planificación, regulación, mantenimiento y evaluación. Existe un interés nacional reciente en promover instrumentos de gestión del suelo para mejorar la provisión y calidad de los espacios públicos, lo que demanda profesionales capacitados.
+          </p>
+        </div>
+        <figure class="media-card">
+          <img src="assets/373304045_orig.jpg" alt="Espacio público urbano" class="zoomable-img" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <main class="page-main">
+    <div class="container">
+      <!-- Sección 1: Entregas de Espacio Público (Embeds de Canva) -->
+      <section class="delivery-group" id="entregas-espacio-publico">
+        <h3 class="section-heading-center">Entregas de espacio público</h3>
+        <div class="canva-entregas-grid">
+          <div class="canva-stack-col">
+            <div>
+              <div class="canva-embed-wrap">
+                <iframe
+                  loading="lazy"
+                  src="https://www.canva.com/design/DAGo9cXR4fI/m8zlEJpUsvZ82qEkbAOQWA/view?embed"
+                  title="Espacio de permanencia"
+                  allowfullscreen="allowfullscreen"
+                  allow="fullscreen">
+                </iframe>
+              </div>
+              <a
+                class="canva-caption-link"
+                href="https://www.canva.com/design/DAGo9cXR4fI/m8zlEJpUsvZ82qEkbAOQWA/view?utm_content=DAGo9cXR4fI&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link"
+                target="_blank"
+                rel="noopener">
+                Espacio de permanencia — Abrir en Canva
+              </a>
+            </div>
+
+            <div>
+              <div class="canva-embed-wrap">
+                <iframe
+                  loading="lazy"
+                  src="https://www.canva.com/design/DAGtbdaFMpI/kYVpD6JAKkGI7EAf7fxaOQ/view?embed"
+                  title="Espacio de tránsito"
+                  allowfullscreen="allowfullscreen"
+                  allow="fullscreen">
+                </iframe>
+              </div>
+              <a
+                class="canva-caption-link"
+                href="https://www.canva.com/design/DAGtbdaFMpI/kYVpD6JAKkGI7EAf7fxaOQ/view?utm_content=DAGtbdaFMpI&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link"
+                target="_blank"
+                rel="noopener">
+                Espacio de tránsito — Abrir en Canva
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <div class="canva-embed-wrap canva-embed-wrap--vertical">
+              <iframe
+                loading="lazy"
+                src="https://www.canva.com/design/DAGs5KlThPA/4fI4lZHF7PoiByrgf68_bQ/view?embed"
+                title="Áreas verdes urbanas"
+                allowfullscreen="allowfullscreen"
+                allow="fullscreen">
+              </iframe>
+            </div>
+            <a
+              class="canva-caption-link"
+              href="https://www.canva.com/design/DAGs5KlThPA/4fI4lZHF7PoiByrgf68_bQ/view?utm_content=DAGs5KlThPA&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link"
+              target="_blank"
+              rel="noopener">
+              ÁREAS VERDES URBANAS — Jacobo Hidalgo Ramírez
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <hr class="section-divider" />
+
+      <!-- Sección 2: Trabajos en clase -->
+      <section class="delivery-group" id="trabajos-en-clase">
+        <h3 class="section-heading-center">Trabajos en clase</h3>
+        <div class="trabajos-clase-grid">
+          <!-- Columna izquierda: Infografía Espacio Público Renacentista -->
+          <div class="trabajos-col-left">
+            <h4>Espacio Público renacentista</h4>
+            <figure class="media-card">
+              <img
+                src="assets/ciudad-barroca-y-renacentista-2_orig.png"
+                alt="Infografía Ciudad Barroca y Renacentista"
+                class="zoomable-img"
+              />
+            </figure>
+          </div>
+
+          <!-- Columna derecha: 3 presentaciones en carruseles -->
+          <div class="trabajos-col-right">
+            <!-- Carrusel 1: Espacio Público Formal -->
+            <div class="carousel-box" data-carousel>
+              <div class="carousel-viewport">
+                <div class="carousel-slide is-active">
+                  <img src="assets/ep-formal-1_orig.jpg" alt="Espacio Público Formal — Diapositiva 1" class="zoomable-img" />
+                </div>
+                <div class="carousel-slide">
+                  <img src="assets/ep-formal-2_orig.jpg" alt="Espacio Público Formal — Diapositiva 2" class="zoomable-img" />
+                </div>
+                <div class="carousel-slide">
+                  <img src="assets/ep-formal-3_orig.jpg" alt="Espacio Público Formal — Diapositiva 3" class="zoomable-img" />
+                </div>
+                <div class="carousel-slide">
+                  <img src="assets/ep-formal-4_orig.jpg" alt="Espacio Público Formal — Diapositiva 4" class="zoomable-img" />
+                </div>
+                <div class="carousel-slide">
+                  <img src="assets/ep-formal-5_orig.jpg" alt="Espacio Público Formal — Diapositiva 5" class="zoomable-img" />
+                </div>
+                <div class="carousel-slide">
+                  <img src="assets/ep-formal-6_orig.jpg" alt="Espacio Público Formal — Diapositiva 6" class="zoomable-img" />
+                </div>
+                <button type="button" class="carousel-btn carousel-btn--prev" aria-label="Anterior">&#8249;</button>
+                <button type="button" class="carousel-btn carousel-btn--next" aria-label="Siguiente">&#8250;</button>
+              </div>
+              <div class="carousel-footer">
+                <span class="carousel-counter">1 / 6</span>
+                <div class="carousel-thumbs"></div>
+              </div>
+            </div>
+
+            <!-- Carrusel 2: Espacios Públicos Ambiguos -->
+            <div class="carousel-box" data-carousel>
+              <div class="carousel-viewport">
+                <div class="carousel-slide is-active">
+                  <img src="assets/espacios-p-blicos-ambiguos-1_orig.jpg" alt="Espacios Públicos Ambiguos — Diapositiva 1" class="zoomable-img" />
+                </div>
+                <div class="carousel-slide">
+                  <img src="assets/espacios-p-blicos-ambiguos-2_orig.jpg" alt="Espacios Públicos Ambiguos — Diapositiva 2" class="zoomable-img" />
+                </div>
+                <div class="carousel-slide">
+                  <img src="assets/espacios-p-blicos-ambiguos-3_orig.jpg" alt="Espacios Públicos Ambiguos — Diapositiva 3" class="zoomable-img" />
+                </div>
+                <div class="carousel-slide">
+                  <img src="assets/espacios-p-blicos-ambiguos-4_orig.jpg" alt="Espacios Públicos Ambiguos — Diapositiva 4" class="zoomable-img" />
+                </div>
+                <div class="carousel-slide">
+                  <img src="assets/espacios-p-blicos-ambiguos-5_orig.jpg" alt="Espacios Públicos Ambiguos — Diapositiva 5" class="zoomable-img" />
+                </div>
+                <div class="carousel-slide">
+                  <img src="assets/espacios-p-blicos-ambiguos-6_orig.jpg" alt="Espacios Públicos Ambiguos — Diapositiva 6" class="zoomable-img" />
+                </div>
+                <button type="button" class="carousel-btn carousel-btn--prev" aria-label="Anterior">&#8249;</button>
+                <button type="button" class="carousel-btn carousel-btn--next" aria-label="Siguiente">&#8250;</button>
+              </div>
+              <div class="carousel-footer">
+                <span class="carousel-counter">1 / 6</span>
+                <div class="carousel-thumbs"></div>
+              </div>
+            </div>
+
+            <!-- Carrusel 3: Baja efectividad, Baja calidad -->
+            <div class="carousel-box" data-carousel>
+              <div class="carousel-viewport">
+                <div class="carousel-slide is-active">
+                  <img src="assets/1bebc_orig.jpg" alt="Baja efectividad, Baja calidad — Diapositiva 1" class="zoomable-img" />
+                </div>
+                <div class="carousel-slide">
+                  <img src="assets/2bebc_orig.jpg" alt="Baja efectividad, Baja calidad — Diapositiva 2" class="zoomable-img" />
+                </div>
+                <div class="carousel-slide">
+                  <img src="assets/3bebc_orig.jpg" alt="Baja efectividad, Baja calidad — Diapositiva 3" class="zoomable-img" />
+                </div>
+                <div class="carousel-slide">
+                  <img src="assets/4bebc_orig.jpg" alt="Baja efectividad, Baja calidad — Diapositiva 4" class="zoomable-img" />
+                </div>
+                <div class="carousel-slide">
+                  <img src="assets/5bebc_orig.jpg" alt="Baja efectividad, Baja calidad — Diapositiva 5" class="zoomable-img" />
+                </div>
+                <div class="carousel-slide">
+                  <img src="assets/6bebc_orig.jpg" alt="Baja efectividad, Baja calidad — Diapositiva 6" class="zoomable-img" />
+                </div>
+                <button type="button" class="carousel-btn carousel-btn--prev" aria-label="Anterior">&#8249;</button>
+                <button type="button" class="carousel-btn carousel-btn--next" aria-label="Siguiente">&#8250;</button>
+              </div>
+              <div class="carousel-footer">
+                <span class="carousel-counter">1 / 6</span>
+                <div class="carousel-thumbs"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="section-divider" />
+
+      <!-- Sección 3: Juegos de Rol -->
+      <section class="delivery-group" id="juegos-de-rol">
+        <h3 class="section-heading-center">Juegos de rol</h3>
+        <div class="juegos-rol-grid">
+          <figure class="media-card">
+            <img
+              src="assets/gemini-generated-image-1clyhp1clyhp1cly_orig.jpeg"
+              alt="Ilustración dinámicas de juegos de rol en espacio público"
+              class="zoomable-img"
+            />
+          </figure>
+          <div class="juegos-rol-text">
+            <p>
+              A lo largo de las clases se realizan juegos de rol en los cuales los estudiantes se dividen entre gobierno, ciudadanos de clase alta, clase media, clase baja, trabajadores formales, informales y propietarios de tierras. En estas actividades, cada grupo asume un papel específico con intereses propios, y lucha por defender su espacio dentro del entorno urbano. Estos ejercicios permiten simular situaciones reales en las que distintos sectores de la sociedad se ven enfrentados por decisiones sobre el uso y transformación del espacio público. Así, se ponen en evidencia los conflictos que suelen surgir al momento de proponer o implementar un proyecto que afecta el territorio compartido.
+            </p>
+            <p>
+              Durante las dinámicas, se analizan los beneficios que ciertos actores obtienen con la ejecución de los proyectos, mientras que se hacen visibles también los perjuicios que otros sectores podrían experimentar. Por ejemplo, mientras algunos roles celebran una intervención urbana que mejora la movilidad o embellece una zona, otros señalan los posibles desplazamientos, pérdidas económicas o impactos sociales que se generan. Esta confrontación permite comprender la complejidad de la planificación urbana y el reto que representa alcanzar acuerdos equitativos entre sectores con intereses contrapuestos. En ese sentido, los juegos de rol no solo ayudan a visualizar los impactos de las decisiones sobre el espacio público, sino que también fomentan el diálogo, la empatía y el pensamiento crítico en torno a la justicia territorial y la participación ciudadana.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Navegación entre páginas de Urbanismo -->
+      <nav class="page-pager" aria-label="Navegación entre páginas de Urbanismo">
+        <a href="urbanismo-2.html" class="btn-nav" aria-label="Ir a Urbanismo 2">&lt;</a>
+        <a href="pae-analisis-parques.html" class="btn-nav" aria-label="Ir a PAE Análisis Parques">&gt;</a>
+      </nav>
+    </div>
+  </main>
+
+  <!-- Modal Lightbox para ver cualquier imagen en pantalla completa -->
+  <div id="lightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">&times;</button>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Portafolio Académico de Arquitectura — Universidad Nacional de Colombia, Sede Manizales.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      function initPage() {
+        const toggle = document.querySelector('.nav-toggle');
+        const nav = document.querySelector('.main-nav');
+        if (toggle && nav) {
+          toggle.addEventListener('click', function () {
+            const isOpen = nav.classList.toggle('is-open');
+            toggle.setAttribute('aria-expanded', String(isOpen));
+          });
+        }
+
+        document.querySelectorAll('[data-carousel]').forEach(function (carousel) {
+          const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
+          const prevBtn = carousel.querySelector('.carousel-btn--prev');
+          const nextBtn = carousel.querySelector('.carousel-btn--next');
+          const counter = carousel.querySelector('.carousel-counter');
+          const thumbsContainer = carousel.querySelector('.carousel-thumbs');
+          if (!slides.length) return;
+
+          let currentIndex = slides.findIndex(function (s) {
+            return s.classList.contains('is-active');
+          });
+          if (currentIndex < 0) currentIndex = 0;
+
+          if (thumbsContainer) {
+            thumbsContainer.innerHTML = '';
+          }
+
+          const dots = slides.map(function (_, idx) {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'carousel-dot' + (idx === currentIndex ? ' is-active' : '');
+            dot.setAttribute('aria-label', 'Ir a imagen ' + (idx + 1));
+            dot.addEventListener('click', function (e) {
+              e.stopPropagation();
+              showSlide(idx);
+            });
+            if (thumbsContainer) {
+              thumbsContainer.appendChild(dot);
+            }
+            return dot;
+          });
+
+          function showSlide(index) {
+            currentIndex = ((index % slides.length) + slides.length) % slides.length;
+            slides.forEach(function (slide, idx) {
+              slide.classList.toggle('is-active', idx === currentIndex);
+            });
+            dots.forEach(function (dot, idx) {
+              dot.classList.toggle('is-active', idx === currentIndex);
+            });
+            if (counter) {
+              counter.textContent = (currentIndex + 1) + ' / ' + slides.length;
+            }
+          }
+
+          if (prevBtn) {
+            prevBtn.addEventListener('click', function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+              showSlide(currentIndex - 1);
+            });
+          }
+          if (nextBtn) {
+            nextBtn.addEventListener('click', function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+              showSlide(currentIndex + 1);
+            });
+          }
+
+          showSlide(currentIndex);
+        });
+
+        const modal = document.getElementById('lightboxModal');
+        const modalImg = document.getElementById('lightboxImg');
+        const closeBtn = document.getElementById('lightboxClose');
+
+        document.querySelectorAll('.zoomable-img').forEach(function (img) {
+          img.addEventListener('click', function () {
+            if (!modal || !modalImg) return;
+            modalImg.src = img.getAttribute('src') || img.currentSrc || img.src;
+            modalImg.alt = img.alt || 'Imagen ampliada';
+            modal.classList.add('is-open');
+          });
+        });
+
+        function closeModal() {
+          if (!modal || !modalImg) return;
+          modal.classList.remove('is-open');
+          modalImg.src = '';
+        }
+
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (modal) {
+          modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeModal();
+          });
+        }
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) {
+            closeModal();
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initPage);
+      } else {
+        initPage();
+      }
+    })();
+  </script>
+</body>
+</html>

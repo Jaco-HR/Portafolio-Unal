@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paisaje y Proyecto — Urbanismo — Portafolio UNAL</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Banda clara superior fiel al diseño original de Paisaje y Proyecto */
+    .light-intro-band {
+      background-color: #f8f8f8;
+      color: #2c2c2c;
+      padding: 56px 0;
+      border-bottom: 1px solid #e2e2e2;
+    }
+    .light-intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .light-intro-text h1 {
+      margin: 0 0 24px;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8c8c8c;
+    }
+    .light-intro-text p {
+      margin: 0;
+      text-align: justify;
+      font-size: 0.96rem;
+      line-height: 1.75;
+      color: #6b6b6b;
+    }
+    @media (max-width: 900px) {
+      .light-intro-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Tarjeta de imagen */
+    .media-card {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #1b1b1b;
+    }
+    .media-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+    .media-card img:hover {
+      transform: scale(1.02);
+    }
+
+    /* Títulos centrados de sección */
+    .section-heading-center {
+      text-align: center;
+      margin: 0 0 28px;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #a1a1a1;
+    }
+
+    /* Grid de Entregas de Paisaje (2 columnas para los embeds de Canva) */
+    .canva-paisaje-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+    .canva-embed-wrap {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-top: 56.25%;
+      padding-bottom: 0;
+      margin-top: 1.6em;
+      margin-bottom: 0.9em;
+      box-shadow: 0 2px 8px 0 rgba(63, 69, 81, 0.16);
+      overflow: hidden;
+      border-radius: 8px;
+      background: #1a1a1a;
+      will-change: transform;
+    }
+    .canva-embed-wrap iframe {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      border: none;
+      padding: 0;
+      margin: 0;
+    }
+    .canva-caption-link {
+      display: inline-block;
+      font-size: 13px;
+      color: #999999;
+      text-decoration: none;
+    }
+    .canva-caption-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+    @media (max-width: 900px) {
+      .canva-paisaje-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Separador horizontal */
+    .section-divider {
+      border: 0;
+      border-top: 1px solid #383838;
+      margin: 44px 0;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.92);
+      padding: 24px;
+    }
+    .lightbox-modal.is-open {
+      display: flex;
+    }
+    .lightbox-img {
+      max-width: 95vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Portafolio UNAL">
+        <img src="assets/logo-unal-portafolio.png" alt="PORTAFOLIO UNAL" />
+      </a>
+      <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li class="has-dropdown">
+            <a href="proyectos.html">Proyectos</a>
+            <ul class="dropdown-menu">
+              <li><a href="proyectos-1.html">Proyectos 1</a></li>
+              <li><a href="proyectos-2.html">Proyectos 2</a></li>
+              <li><a href="proyectos-3.html">Proyectos 3</a></li>
+              <li><a href="proyectos-4.html">Proyectos 4</a></li>
+              <li><a href="proyectos-5.html">Proyectos 5</a></li>
+              <li><a href="proyectos-6.html">Proyectos 6</a></li>
+              <li><a href="proyectos-7.html">Proyectos 7</a></li>
+              <li><a href="enfasis-1.html">Énfasis 1</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="urbanismo.html" class="active">Urbanismo</a>
+            <ul class="dropdown-menu">
+              <li><a href="urbanismo-1.html">Urbanismo 1</a></li>
+              <li><a href="urbanismo-2.html">Urbanismo 2</a></li>
+              <li><a href="espacio-publico.html">Espacio Público</a></li>
+              <li><a href="pae-analisis-parques.html">PAE Análisis Parques</a></li>
+              <li><a href="paisaje-y-proyecto.html" class="active">Paisaje y Proyecto</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="historia.html">Historia</a>
+            <ul class="dropdown-menu">
+              <li><a href="historia-1.html">Historia 1</a></li>
+              <li><a href="historia-2.html">Historia 2</a></li>
+              <li><a href="historia-3.html">Historia 3</a></li>
+              <li><a href="historia-4.html">Historia 4</a></li>
+              <li><a href="historia-5.html">Historia 5</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnicas-de-representacion.html">Técnicas de representación</a>
+            <ul class="dropdown-menu">
+              <li class="has-dropdown">
+                <a href="tecnicas-de-representacion-1.html">Técnicas de representación 1</a>
+                <ul class="dropdown-menu">
+                  <li><a href="dibujo-arquitectonico.html">Dibujo Arquitectonico</a></li>
+                  <li><a href="dibujo-a-mano-alzada.html">Dibujo a mano alzada</a></li>
+                  <li><a href="exploracion-grafica.html">Exploración Grafica</a></li>
+                </ul>
+              </li>
+              <li><a href="tecnicas-de-representacion-2.html">Técnicas de representación 2</a></li>
+              <li><a href="tecnicas-de-representacion-3.html">Técnicas de representación 3</a></li>
+              <li><a href="3d-y-4d.html">3D y 4D</a></li>
+              <li><a href="introduccion-al-uso-de-bim.html">Introducción al uso de BIM</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnologia.html">Tecnología</a>
+            <ul class="dropdown-menu">
+              <li><a href="tecnologia-1.html">Tecnología 1</a></li>
+              <li><a href="tecnologia-2.html">Tecnología 2</a></li>
+              <li><a href="tecnologia-3.html">Tecnología 3</a></li>
+              <li><a href="tecnologia-4.html">Tecnología 4</a></li>
+              <li><a href="tecnologia-5.html">Tecnología 5</a></li>
+              <li><a href="tecnologia-6.html">Tecnología 6</a></li>
+              <li><a href="tecnologia-7.html">Tecnología 7</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="otros-trabajos.html">Otros Trabajos</a>
+            <ul class="dropdown-menu">
+              <li><a href="bioclimatica.html">Bioclimática</a></li>
+              <li><a href="diseno-en-guadua.html">Diseño en Guadua</a></li>
+              <li><a href="arquitectura-historia-y-cine.html">Arquitectura Historia y Cine</a></li>
+              <li><a href="laboratorio-de-tecnologia.html">Laboratorio de Tecnología</a></li>
+              <li><a href="introduccion-a-la-arquitectura.html">Introducción a la Arquitectura</a></li>
+              <li><a href="diseno-independientes.html">Diseño Independientes</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Introducción en banda clara superior -->
+  <section class="light-intro-band" id="introduccion-paisaje-y-proyecto">
+    <div class="container">
+      <div class="light-intro-grid">
+        <div class="light-intro-text">
+          <h1>Qué es la arquitectura del paisaje?</h1>
+          <p>
+            Paisaje y Proyecto son dos conceptos inseparables que definen el acto mismo de hacer arquitectura. El paisaje entendido no sólo como entorno natural, sino como un entramado de capas físicas, sociales e históricas— es el campo sobre el que la arquitectura interviene y dialoga. El proyecto, por su parte, es la herramienta o dispositivo espacio-temporal que transforma ese paisaje, ya sea desde el respeto o desde la confrontación.<br /><br />
+            Paisaje y Proyecto es un curso que investiga críticamente las dinámicas contemporáneas entre territorio, naturaleza y arquitectura, tomando como punto de partida las nuevas reflexiones teóricas y críticas desarrolladas por autores contemporáneos sobre estas relaciones. El curso se nutre de diversas miradas provenientes de la arquitectura del paisaje y el pensamiento ecológico, incluyendo los aportes de Iñaki Ábalos, Gilles Clément y Charles Waldheim, entre otros
+          </p>
+        </div>
+        <figure class="media-card">
+          <img src="assets/877421922_orig.jpg" alt="Paisaje y Proyecto — Arquitectura del paisaje" class="zoomable-img" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <main class="page-main">
+    <div class="container">
+      <!-- Entregas de Paisaje (Embeds de Canva) -->
+      <section class="delivery-group" id="entregas-de-paisaje">
+        <h2 class="section-heading-center">Entregas de paisaje</h2>
+        <div class="canva-paisaje-grid">
+          <div>
+            <div class="canva-embed-wrap">
+              <iframe
+                loading="lazy"
+                src="https://www.canva.com/design/DAHDYEPJHuU/n3WDpW7ZL4ibnCCsWFLt0Q/view?embed"
+                title="La crisis urbana y los orígenes del paisaje"
+                allowfullscreen="allowfullscreen"
+                allow="fullscreen">
+              </iframe>
+            </div>
+            <a
+              class="canva-caption-link"
+              href="https://www.canva.com/design/DAHDYEPJHuU/n3WDpW7ZL4ibnCCsWFLt0Q/view?utm_content=DAHDYEPJHuU&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link"
+              target="_blank"
+              rel="noopener">
+              La crisis urbana y los orígenes del paisaje
+            </a> de Jacobo Hidalgo Ramirez
+          </div>
+
+          <div>
+            <div class="canva-embed-wrap">
+              <iframe
+                loading="lazy"
+                src="https://www.canva.com/design/DAHFRpE8Jdo/RoyKB2MJr8e0GYLcnH6kSw/view?embed"
+                title="Anna Heringer"
+                allowfullscreen="allowfullscreen"
+                allow="fullscreen">
+              </iframe>
+            </div>
+            <a
+              class="canva-caption-link"
+              href="https://www.canva.com/design/DAHFRpE8Jdo/RoyKB2MJr8e0GYLcnH6kSw/view?utm_content=DAHFRpE8Jdo&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link"
+              target="_blank"
+              rel="noopener">
+              Anna Heringer
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <hr class="section-divider" />
+
+      <!-- Navegación entre páginas de Urbanismo -->
+      <nav class="page-pager" aria-label="Navegación entre páginas de Urbanismo">
+        <a href="pae-analisis-parques.html" class="btn-nav" aria-label="Ir a PAE Análisis Parques">&lt;</a>
+        <a href="urbanismo.html" class="btn-nav" aria-label="Ir a Urbanismo">&gt;</a>
+      </nav>
+    </div>
+  </main>
+
+  <!-- Modal Lightbox para ver la imagen en pantalla completa -->
+  <div id="lightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">&times;</button>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Portafolio Académico de Arquitectura — Universidad Nacional de Colombia, Sede Manizales.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      function initPage() {
+        const toggle = document.querySelector('.nav-toggle');
+        const nav = document.querySelector('.main-nav');
+        if (toggle && nav) {
+          toggle.addEventListener('click', function () {
+            const isOpen = nav.classList.toggle('is-open');
+            toggle.setAttribute('aria-expanded', String(isOpen));
+          });
+        }
+
+        const modal = document.getElementById('lightboxModal');
+        const modalImg = document.getElementById('lightboxImg');
+        const closeBtn = document.getElementById('lightboxClose');
+
+        document.querySelectorAll('.zoomable-img').forEach(function (img) {
+          img.addEventListener('click', function () {
+            if (!modal || !modalImg) return;
+            modalImg.src = img.getAttribute('src') || img.currentSrc || img.src;
+            modalImg.alt = img.alt || 'Imagen ampliada';
+            modal.classList.add('is-open');
+          });
+        });
+
+        function closeModal() {
+          if (!modal || !modalImg) return;
+          modal.classList.remove('is-open');
+          modalImg.src = '';
+        }
+
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (modal) {
+          modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeModal();
+          });
+        }
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) {
+            closeModal();
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initPage);
+      } else {
+        initPage();
+      }
+    })();
+  </script>
+</body>
+</html>

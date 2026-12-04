@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bioclimática — Portafolio UNAL</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Refuerzo de cuadrícula, bloques, embeds limpios y visor en pantalla completa (lightbox) */
+    .media-grid {
+      display: grid;
+      gap: 20px;
+      margin: 18px 0;
+    }
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+    }
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (max-width: 900px) {
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .media-card {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #1b1b1b;
+    }
+    .media-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+    .media-card img:hover {
+      transform: scale(1.02);
+    }
+
+    .bio-row-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 32%) minmax(0, 68%);
+      gap: 28px;
+      align-items: start;
+      margin: 28px 0;
+    }
+    @media (max-width: 900px) {
+      .bio-row-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bio-text-col h3 {
+      margin-top: 0;
+      text-transform: uppercase;
+    }
+
+    .bio-embed-col {
+      width: 100%;
+    }
+
+    .canva-embed-box {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-top: 56.25%;
+      box-shadow: 0 2px 8px 0 rgba(63, 69, 81, 0.16);
+      margin: 0;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #141414;
+      will-change: transform;
+    }
+    .canva-embed-box iframe {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      border: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* Lightbox pantalla completa */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.92);
+      padding: 24px;
+    }
+    .lightbox-modal.is-open {
+      display: flex;
+    }
+    .lightbox-img {
+      max-width: 95vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Portafolio UNAL">
+        <img src="assets/logo-unal-portafolio.png" alt="PORTAFOLIO UNAL" />
+      </a>
+      <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li class="has-dropdown">
+            <a href="proyectos.html">Proyectos</a>
+            <ul class="dropdown-menu">
+              <li><a href="proyectos-1.html">Proyectos 1</a></li>
+              <li><a href="proyectos-2.html">Proyectos 2</a></li>
+              <li><a href="proyectos-3.html">Proyectos 3</a></li>
+              <li><a href="proyectos-4.html">Proyectos 4</a></li>
+              <li><a href="proyectos-5.html">Proyectos 5</a></li>
+              <li><a href="proyectos-6.html">Proyectos 6</a></li>
+              <li><a href="proyectos-7.html">Proyectos 7</a></li>
+              <li><a href="enfasis-1.html">Énfasis 1</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="urbanismo.html">Urbanismo</a>
+            <ul class="dropdown-menu">
+              <li><a href="urbanismo-1.html">Urbanismo 1</a></li>
+              <li><a href="urbanismo-2.html">Urbanismo 2</a></li>
+              <li><a href="espacio-publico.html">Espacio Público</a></li>
+              <li><a href="pae-analisis-parques.html">PAE Análisis Parques</a></li>
+              <li><a href="paisaje-y-proyecto.html">Paisaje y Proyecto</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="historia.html">Historia</a>
+            <ul class="dropdown-menu">
+              <li><a href="historia-1.html">Historia 1</a></li>
+              <li><a href="historia-2.html">Historia 2</a></li>
+              <li><a href="historia-3.html">Historia 3</a></li>
+              <li><a href="historia-4.html">Historia 4</a></li>
+              <li><a href="historia-5.html">Historia 5</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnicas-de-representacion.html">Técnicas de representación</a>
+            <ul class="dropdown-menu">
+              <li class="has-dropdown">
+                <a href="tecnicas-de-representacion-1.html">Técnicas de representación 1</a>
+                <ul class="dropdown-menu">
+                  <li><a href="dibujo-arquitectonico.html">Dibujo Arquitectonico</a></li>
+                  <li><a href="dibujo-a-mano-alzada.html">Dibujo a mano alzada</a></li>
+                  <li><a href="exploracion-grafica.html">Exploración Grafica</a></li>
+                </ul>
+              </li>
+              <li><a href="tecnicas-de-representacion-2.html">Técnicas de representación 2</a></li>
+              <li><a href="tecnicas-de-representacion-3.html">Técnicas de representación 3</a></li>
+              <li><a href="3d-y-4d.html">3D y 4D</a></li>
+              <li><a href="introduccion-al-uso-de-bim.html">Introducción al uso de BIM</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnologia.html">Tecnología</a>
+            <ul class="dropdown-menu">
+              <li><a href="tecnologia-1.html">Tecnología 1</a></li>
+              <li><a href="tecnologia-2.html">Tecnología 2</a></li>
+              <li><a href="tecnologia-3.html">Tecnología 3</a></li>
+              <li><a href="tecnologia-4.html">Tecnología 4</a></li>
+              <li><a href="tecnologia-5.html">Tecnología 5</a></li>
+              <li><a href="tecnologia-6.html">Tecnología 6</a></li>
+              <li><a href="tecnologia-7.html">Tecnología 7</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="otros-trabajos.html" class="active">Otros Trabajos</a>
+            <ul class="dropdown-menu">
+              <li><a href="bioclimatica.html" class="active">Bioclimática</a></li>
+              <li><a href="diseno-en-guadua.html">Diseño en Guadua</a></li>
+              <li><a href="arquitectura-historia-y-cine.html">Arquitectura Historia y Cine</a></li>
+              <li><a href="laboratorio-de-tecnologia.html">Laboratorio de Tecnología</a></li>
+              <li><a href="introduccion-a-la-arquitectura.html">Introducción a la Arquitectura</a></li>
+              <li><a href="diseno-independientes.html">Diseño Independientes</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner" style="background-image: url('assets/294896395_orig.jpg');">
+    <div class="banner-overlay">
+      <h1 class="banner-title">Bioclimática</h1>
+    </div>
+  </section>
+
+  <main class="page-main">
+    <div class="container">
+      <!-- Introducción: ¿Qué es la bioclimática? -->
+      <section class="course-intro" id="que-es-la-bioclimatica">
+        <h2>¿QUÉ ES LA BIOCLIMÁTICA?</h2>
+        <div class="media-grid grid-2">
+          <div>
+            <p class="course-description">
+              La <strong>arquitectura bioclimática</strong> es un enfoque de diseño que busca aprovechar las condiciones climáticas y ambientales del lugar para crear construcciones más eficientes y confortables, minimizando el impacto ambiental. Utiliza estrategias pasivas como la orientación de la edificación, el uso de materiales con masa térmica, la ventilación natural y el control de la luz solar para reducir la necesidad de sistemas de calefacción, aire acondicionado e iluminación artificial. El objetivo es que la edificación se adapte al clima local, <strong>reduciendo el consumo de energía</strong> y promoviendo el bienestar de sus ocupantes, integrando la edificación de manera armoniosa con el entorno.
+            </p>
+          </div>
+          <div>
+            <figure class="media-card">
+              <img src="assets/294896395_orig.jpg" alt="Arquitectura bioclimática — referencia visual" loading="lazy" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <hr class="styled-hr" />
+
+      <!-- Módulos: Síndrome del Edificio Enfermo y Diseño Bioclimático -->
+      <section class="delivery-group" id="estudios-bioclimaticos">
+        <!-- Fila 1: Síndrome del Edificio Enfermo -->
+        <div class="bio-row-grid" id="sindrome-del-edificio-enfermo">
+          <article class="bio-text-col">
+            <h3>SINDROME DEL EDIFICIO ENFERMO</h3>
+            <p class="card-caption">
+              El <strong>Síndrome del Edificio Enfermo (SEE)</strong> es un conjunto de síntomas y afecciones de salud que se presentan en las personas que habitan o trabajan en un edificio, y que tienden a desaparecer o aliviarse al salir de él. Este problema se debe a la mala calidad del aire interior, causada por una ventilación deficiente y la acumulación de contaminantes físicos, químicos o biológicos, como el polvo, los químicos de los productos de limpieza, el moho o el polen. En esencia, se trata de una condición donde el diseño, la construcción o el mantenimiento de un edificio afectan negativamente la salud de sus ocupantes.
+            </p>
+          </article>
+
+          <div class="bio-embed-col">
+            <div class="canva-embed-box">
+              <iframe
+                loading="lazy"
+                src="https://www.canva.com/design/DAGxqMeWx6I/kLBTpPcYDWmGTY9cdN5XPA/view?embed"
+                allowfullscreen="allowfullscreen"
+                allow="fullscreen"
+                title="Presentación Síndrome del Edificio Enfermo"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fila 2: Diseño Bioclimático -->
+        <div class="bio-row-grid" id="diseno-bioclimatico">
+          <article class="bio-text-col">
+            <h3>DISEÑO BIOCLIMÁTICO</h3>
+            <p class="card-caption">
+              En el proyecto Villa Ramírez se analiza el comportamiento anual del clima, los vientos y la trayectoria solar como base para desarrollar una propuesta de diseño bioclimático. A través de este estudio se identifica que, pese a que la vivienda se ubica en un entorno con condiciones ambientales óptimas, sus áreas más recientes presentan serios problemas de acumulación de calor y disconfort térmico tanto en el día como en la noche, ocasionados principalmente por el uso de cubiertas en teja de Eternit y alturas de techo reducidas. A raíz de este diagnóstico, se plantea una redistribución espacial y arquitectónica de la casa que aprovecha las condiciones del lugar para optimizar la calidad de los espacios y garantizar un adecuado confort térmico.
+            </p>
+          </article>
+
+          <div class="bio-embed-col">
+            <div class="canva-embed-box">
+              <iframe
+                loading="lazy"
+                src="https://www.canva.com/design/DAGzqbU0Ut4/X4FzWen7_w2dJvJiasFNzw/view?embed"
+                allowfullscreen="allowfullscreen"
+                allow="fullscreen"
+                title="Presentación Caso de Estudio Villa Ramírez"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Navegación entre subpáginas -->
+      <nav class="page-pager" aria-label="Navegación entre páginas">
+        <a href="otros-trabajos.html" class="btn-nav" aria-label="Volver a Otros Trabajos">&lt;</a>
+        <a href="diseno-en-guadua.html" class="btn-nav" aria-label="Ir a Diseño en Guadua">&gt;</a>
+      </nav>
+    </div>
+  </main>
+
+  <!-- Modal Lightbox para ver cualquier imagen en pantalla completa -->
+  <div id="lightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">&times;</button>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Portafolio Académico de Arquitectura — Universidad Nacional de Colombia, Sede Manizales.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const toggle = document.querySelector('.nav-toggle');
+      const nav = document.querySelector('.main-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          const isOpen = nav.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      const modal = document.getElementById('lightboxModal');
+      const modalImg = document.getElementById('lightboxImg');
+      const closeBtn = document.getElementById('lightboxClose');
+
+      document.querySelectorAll('.media-card img').forEach(function (img) {
+        img.addEventListener('click', function () {
+          modalImg.src = img.currentSrc || img.src;
+          modalImg.alt = img.alt || 'Imagen ampliada';
+          modal.classList.add('is-open');
+        });
+      });
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modalImg.src = '';
+      }
+
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

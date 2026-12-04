@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historia 2 — Portafolio UNAL</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Refuerzo de cuadrícula, bloques de tarjetas y visor en pantalla completa (lightbox) */
+    .media-grid {
+      display: grid;
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    @media (max-width: 900px) {
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .media-card {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #1b1b1b;
+    }
+    .media-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+    .media-card img:hover {
+      transform: scale(1.02);
+    }
+
+    .history-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin: 24px 0;
+    }
+    @media (max-width: 900px) {
+      .history-cards-grid { grid-template-columns: 1fr; }
+    }
+
+    .history-box-card {
+      background: #141414;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .history-box-card h3 {
+      margin-top: 0;
+      text-align: center;
+    }
+    .card-caption {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .vertical-poster-wrap {
+      max-width: 420px;
+      margin: 28px auto;
+    }
+
+    /* Lightbox pantalla completa */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.92);
+      padding: 24px;
+    }
+    .lightbox-modal.is-open {
+      display: flex;
+    }
+    .lightbox-img {
+      max-width: 95vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Portafolio UNAL">
+        <img src="assets/logo-unal-portafolio.png" alt="PORTAFOLIO UNAL" />
+      </a>
+      <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li class="has-dropdown">
+            <a href="proyectos.html">Proyectos</a>
+            <ul class="dropdown-menu">
+              <li><a href="proyectos-1.html">Proyectos 1</a></li>
+              <li><a href="proyectos-2.html">Proyectos 2</a></li>
+              <li><a href="proyectos-3.html">Proyectos 3</a></li>
+              <li><a href="proyectos-4.html">Proyectos 4</a></li>
+              <li><a href="proyectos-5.html">Proyectos 5</a></li>
+              <li><a href="proyectos-6.html">Proyectos 6</a></li>
+              <li><a href="proyectos-7.html">Proyectos 7</a></li>
+              <li><a href="enfasis-1.html">Énfasis 1</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="urbanismo.html">Urbanismo</a>
+            <ul class="dropdown-menu">
+              <li><a href="urbanismo-1.html">Urbanismo 1</a></li>
+              <li><a href="urbanismo-2.html">Urbanismo 2</a></li>
+              <li><a href="espacio-publico.html">Espacio Público</a></li>
+              <li><a href="pae-analisis-parques.html">PAE Análisis Parques</a></li>
+              <li><a href="paisaje-y-proyecto.html">Paisaje y Proyecto</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="historia.html" class="active">Historia</a>
+            <ul class="dropdown-menu">
+              <li><a href="historia-1.html">Historia 1</a></li>
+              <li><a href="historia-2.html" class="active">Historia 2</a></li>
+              <li><a href="historia-3.html">Historia 3</a></li>
+              <li><a href="historia-4.html">Historia 4</a></li>
+              <li><a href="historia-5.html">Historia 5</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnicas-de-representacion.html">Técnicas de representación</a>
+            <ul class="dropdown-menu">
+              <li class="has-dropdown">
+                <a href="tecnicas-de-representacion-1.html">Técnicas de representación 1</a>
+                <ul class="dropdown-menu">
+                  <li><a href="dibujo-arquitectonico.html">Dibujo Arquitectonico</a></li>
+                  <li><a href="dibujo-a-mano-alzada.html">Dibujo a mano alzada</a></li>
+                  <li><a href="exploracion-grafica.html">Exploración Grafica</a></li>
+                </ul>
+              </li>
+              <li><a href="tecnicas-de-representacion-2.html">Técnicas de representación 2</a></li>
+              <li><a href="tecnicas-de-representacion-3.html">Técnicas de representación 3</a></li>
+              <li><a href="3d-y-4d.html">3D y 4D</a></li>
+              <li><a href="introduccion-al-uso-de-bim.html">Introducción al uso de BIM</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnologia.html">Tecnología</a>
+            <ul class="dropdown-menu">
+              <li><a href="tecnologia-1.html">Tecnología 1</a></li>
+              <li><a href="tecnologia-2.html">Tecnología 2</a></li>
+              <li><a href="tecnologia-3.html">Tecnología 3</a></li>
+              <li><a href="tecnologia-4.html">Tecnología 4</a></li>
+              <li><a href="tecnologia-5.html">Tecnología 5</a></li>
+              <li><a href="tecnologia-6.html">Tecnología 6</a></li>
+              <li><a href="tecnologia-7.html">Tecnología 7</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="otros-trabajos.html">Otros Trabajos</a>
+            <ul class="dropdown-menu">
+              <li><a href="bioclimatica.html">Bioclimática</a></li>
+              <li><a href="diseno-en-guadua.html">Diseño en Guadua</a></li>
+              <li><a href="arquitectura-historia-y-cine.html">Arquitectura Historia y Cine</a></li>
+              <li><a href="laboratorio-de-tecnologia.html">Laboratorio de Tecnología</a></li>
+              <li><a href="introduccion-a-la-arquitectura.html">Introducción a la Arquitectura</a></li>
+              <li><a href="diseno-independientes.html">Diseño Independientes</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner" style="background-image: url('assets/rhistoria2.jpg');">
+    <div class="banner-overlay">
+      <h1 class="banner-title">Historia: siglo XIV-Xviii</h1>
+    </div>
+  </section>
+
+  <main class="page-main">
+    <div class="container">
+      <!-- Introducción e Historia del Renacimiento -->
+      <section class="course-intro" id="historia-del-renacimiento">
+        <h2>Historia DEL RENACIMIENTO</h2>
+        <div class="media-grid grid-2">
+          <div>
+            <p class="course-description">
+              En historia 2, damos un salto en la historia hasta finales de la edad media, donde aprendemos sobre los estilos arquitectónicos que surgen principalmente en la arquitectura eclesiástica, pasando por el renacimiento que vive Florencia tras finalizar la peste y la combinación de cultura y arquitectura que dejan los musulmanes a su paso por España. finalmente terminamos el recorrido al cruzar por la revolución industrial, la cual dará inicio a la siguiente etapa, La Modernidad. Veremos cómo la arquitectura no solo es una expresión artística, sino también un reflejo de las necesidades, las aspiraciones y los cambios sociales de cada época.
+            </p>
+          </div>
+          <div class="media-grid grid-2">
+            <figure class="media-card">
+              <img src="assets/rhistoria2.jpg" alt="Historia del Renacimiento — referencia arquitectónica 1" loading="lazy" />
+            </figure>
+            <figure class="media-card">
+              <img src="assets/e2f4bbc964f6deee6b1c9ea1b45ce10f.jpg" alt="Historia del Renacimiento — referencia arquitectónica 2" loading="lazy" />
+            </figure>
+            <figure class="media-card">
+              <img src="assets/oiphistoria2.jpg" alt="Historia del Renacimiento — referencia arquitectónica 3" loading="lazy" />
+            </figure>
+            <figure class="media-card">
+              <img src="assets/oip-1historia2.jpg" alt="Historia del Renacimiento — referencia arquitectónica 4" loading="lazy" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <hr class="styled-hr" />
+
+      <!-- Módulos: Análisis, Bibliografía y Exposición (Auguste Perret) -->
+      <section class="delivery-group" id="auguste-perret">
+        <div class="history-cards-grid">
+          <!-- Columna 1: Análisis -->
+          <article class="history-box-card" id="analisis">
+            <h3>Analisis</h3>
+            <figure class="media-card">
+              <img src="assets/mapa-conceptual-historia-2-1.jpg" alt="Mapa conceptual Historia 2 — Análisis" loading="lazy" />
+            </figure>
+          </article>
+
+          <!-- Columna 2: Bibliografía -->
+          <article class="history-box-card" id="bibliografia">
+            <h3>bibliografía</h3>
+            <div class="media-grid grid-2">
+              <figure class="media-card">
+                <img src="assets/copia-de-presentacion-libros-page-0001_orig.jpg" alt="Bibliografía Auguste Perret — página 1" loading="lazy" />
+              </figure>
+              <figure class="media-card">
+                <img src="assets/copia-de-presentacion-libros-page-0002_orig.jpg" alt="Bibliografía Auguste Perret — página 2" loading="lazy" />
+              </figure>
+              <figure class="media-card">
+                <img src="assets/copia-de-presentacion-libros-page-0003_orig.jpg" alt="Bibliografía Auguste Perret — página 3" loading="lazy" />
+              </figure>
+              <figure class="media-card">
+                <img src="assets/copia-de-presentacion-libros-page-0004_orig.jpg" alt="Bibliografía Auguste Perret — página 4" loading="lazy" />
+              </figure>
+              <figure class="media-card">
+                <img src="assets/copia-de-presentacion-libros-page-0005_orig.jpg" alt="Bibliografía Auguste Perret — página 5" loading="lazy" />
+              </figure>
+              <figure class="media-card">
+                <img src="assets/copia-de-presentacion-libros-page-0006_orig.jpg" alt="Bibliografía Auguste Perret — página 6" loading="lazy" />
+              </figure>
+            </div>
+            <p class="card-caption">
+              Libros de los cuales se obtuvo la información de Auguste Perret
+            </p>
+          </article>
+
+          <!-- Columna 3: Exposición -->
+          <article class="history-box-card" id="exposicion">
+            <h3>exposición</h3>
+            <div class="media-grid grid-2">
+              <figure class="media-card">
+                <img src="assets/auguste-perret-expo-final-page-0001_orig.jpg" alt="Exposición Auguste Perret — página 1" loading="lazy" />
+              </figure>
+              <figure class="media-card">
+                <img src="assets/auguste-perret-expo-final-page-0002_orig.jpg" alt="Exposición Auguste Perret — página 2" loading="lazy" />
+              </figure>
+              <figure class="media-card">
+                <img src="assets/auguste-perret-expo-final-page-0003_orig.jpg" alt="Exposición Auguste Perret — página 3" loading="lazy" />
+              </figure>
+              <figure class="media-card">
+                <img src="assets/auguste-perret-expo-final-page-0004_orig.jpg" alt="Exposición Auguste Perret — página 4" loading="lazy" />
+              </figure>
+              <figure class="media-card">
+                <img src="assets/auguste-perret-expo-final-page-0005_orig.jpg" alt="Exposición Auguste Perret — página 5" loading="lazy" />
+              </figure>
+              <figure class="media-card">
+                <img src="assets/auguste-perret-expo-final-page-0006_orig.jpg" alt="Exposición Auguste Perret — página 6" loading="lazy" />
+              </figure>
+            </div>
+            <p class="card-caption">
+              Exposición sobre la historia del concreto y la influencia de Perret.
+            </p>
+          </article>
+        </div>
+
+        <!-- Lámina / trabajo final de Auguste Perret -->
+        <div class="vertical-poster-wrap" id="trabajo-final-perret">
+          <figure class="media-card">
+            <img src="assets/auguste-perret-trabajo-final-2-5x_orig.png" alt="Trabajo final Auguste Perret" loading="lazy" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- Navegación entre páginas de Historia -->
+      <nav class="page-pager" aria-label="Navegación entre páginas de Historia">
+        <a href="historia-1.html" class="btn-nav" aria-label="Ir a Historia 1">&lt;</a>
+        <a href="historia-3.html" class="btn-nav" aria-label="Ir a Historia 3">&gt;</a>
+      </nav>
+    </div>
+  </main>
+
+  <!-- Modal Lightbox para ver cualquier imagen en pantalla completa -->
+  <div id="lightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">&times;</button>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Portafolio Académico de Arquitectura — Universidad Nacional de Colombia, Sede Manizales.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const toggle = document.querySelector('.nav-toggle');
+      const nav = document.querySelector('.main-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          const isOpen = nav.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      const modal = document.getElementById('lightboxModal');
+      const modalImg = document.getElementById('lightboxImg');
+      const closeBtn = document.getElementById('lightboxClose');
+
+      document.querySelectorAll('.media-card img').forEach(function (img) {
+        img.addEventListener('click', function () {
+          modalImg.src = img.currentSrc || img.src;
+          modalImg.alt = img.alt || 'Imagen ampliada';
+          modal.classList.add('is-open');
+        });
+      });
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modalImg.src = '';
+      }
+
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

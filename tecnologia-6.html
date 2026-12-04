@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tecnología 6 — Portafolio UNAL</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .course-split {
+      display: grid;
+      grid-template-columns: 22% 1fr;
+      gap: 24px;
+      align-items: center;
+      margin: 24px 0;
+    }
+    .course-split h2 {
+      margin: 0;
+      text-align: center;
+    }
+    @media (max-width: 768px) {
+      .course-split {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+
+    .section-subtitle {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .two-col-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      align-items: start;
+      margin: 24px 0 32px;
+    }
+    @media (max-width: 900px) {
+      .two-col-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .canva-embed-wrap {
+      width: 100%;
+    }
+    .canva-embed-frame {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-top: 56.25%;
+      padding-bottom: 0;
+      box-shadow: 0 2px 8px 0 rgba(63, 69, 81, 0.16);
+      margin-top: 0.4em;
+      margin-bottom: 0.9em;
+      overflow: hidden;
+      border-radius: 8px;
+      will-change: transform;
+    }
+    .canva-embed-frame iframe {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      border: none;
+      padding: 0;
+      margin: 0;
+    }
+    .canva-source-link {
+      display: inline-block;
+      font-size: 0.92rem;
+      opacity: 0.85;
+      text-decoration: underline;
+    }
+    .canva-source-link:hover {
+      opacity: 1;
+    }
+
+    /* Botones inferiores de navegación (< y >) */
+    .page-pager {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      margin: 44px auto 24px;
+    }
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 118px;
+      height: 54px;
+      padding: 0 24px;
+      background-color: #ffffff;
+      color: #000000;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-nav:hover {
+      background-color: #e6e6e6;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Portafolio UNAL">
+        <img src="assets/logo-unal-portafolio.png" alt="PORTAFOLIO UNAL" />
+      </a>
+      <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li class="has-dropdown">
+            <a href="proyectos.html">Proyectos</a>
+            <ul class="dropdown-menu">
+              <li><a href="proyectos-1.html">Proyectos 1</a></li>
+              <li><a href="proyectos-2.html">Proyectos 2</a></li>
+              <li><a href="proyectos-3.html">Proyectos 3</a></li>
+              <li><a href="proyectos-4.html">Proyectos 4</a></li>
+              <li><a href="proyectos-5.html">Proyectos 5</a></li>
+              <li><a href="proyectos-6.html">Proyectos 6</a></li>
+              <li><a href="proyectos-7.html">Proyectos 7</a></li>
+              <li><a href="enfasis-1.html">Énfasis 1</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="urbanismo.html">Urbanismo</a>
+            <ul class="dropdown-menu">
+              <li><a href="urbanismo-1.html">Urbanismo 1</a></li>
+              <li><a href="urbanismo-2.html">Urbanismo 2</a></li>
+              <li><a href="espacio-publico.html">Espacio Público</a></li>
+              <li><a href="pae-analisis-parques.html">PAE Análisis Parques</a></li>
+              <li><a href="paisaje-y-proyecto.html">Paisaje y Proyecto</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="historia.html">Historia</a>
+            <ul class="dropdown-menu">
+              <li><a href="historia-1.html">Historia 1</a></li>
+              <li><a href="historia-2.html">Historia 2</a></li>
+              <li><a href="historia-3.html">Historia 3</a></li>
+              <li><a href="historia-4.html">Historia 4</a></li>
+              <li><a href="historia-5.html">Historia 5</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnicas-de-representacion.html">Técnicas de representación</a>
+            <ul class="dropdown-menu">
+              <li class="has-dropdown">
+                <a href="tecnicas-de-representacion-1.html">Técnicas de representación 1</a>
+                <ul class="dropdown-menu">
+                  <li><a href="dibujo-arquitectonico.html">Dibujo Arquitectonico</a></li>
+                  <li><a href="dibujo-a-mano-alzada.html">Dibujo a mano alzada</a></li>
+                  <li><a href="exploracion-grafica.html">Exploración Grafica</a></li>
+                </ul>
+              </li>
+              <li><a href="tecnicas-de-representacion-2.html">Técnicas de representación 2</a></li>
+              <li><a href="tecnicas-de-representacion-3.html">Técnicas de representación 3</a></li>
+              <li><a href="3d-y-4d.html">3D y 4D</a></li>
+              <li><a href="introduccion-al-uso-de-bim.html">Introducción al uso de BIM</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnologia.html" class="active">Tecnología</a>
+            <ul class="dropdown-menu">
+              <li><a href="tecnologia-1.html">Tecnología 1</a></li>
+              <li><a href="tecnologia-2.html">Tecnología 2</a></li>
+              <li><a href="tecnologia-3.html">Tecnología 3</a></li>
+              <li><a href="tecnologia-4.html">Tecnología 4</a></li>
+              <li><a href="tecnologia-5.html">Tecnología 5</a></li>
+              <li><a href="tecnologia-6.html" class="active">Tecnología 6</a></li>
+              <li><a href="tecnologia-7.html">Tecnología 7</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="otros-trabajos.html">Otros Trabajos</a>
+            <ul class="dropdown-menu">
+              <li><a href="bioclimatica.html">Bioclimática</a></li>
+              <li><a href="diseno-en-guadua.html">Diseño en Guadua</a></li>
+              <li><a href="arquitectura-historia-y-cine.html">Arquitectura Historia y Cine</a></li>
+              <li><a href="laboratorio-de-tecnologia.html">Laboratorio de Tecnología</a></li>
+              <li><a href="introduccion-a-la-arquitectura.html">Introducción a la Arquitectura</a></li>
+              <li><a href="diseno-independientes.html">Diseño Independientes</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner" style="background-image: url('assets/325420414.jpg'); background-position: 0% 85.58%;">
+    <div class="banner-overlay">
+      <h1 class="banner-title">Tecnología 6</h1>
+    </div>
+  </section>
+
+  <main class="page-main">
+    <div class="container">
+      <!-- Introducción del curso -->
+      <section class="course-intro" id="introduccion-tecnologia-6">
+        <div class="course-split">
+          <h2>Tecnología 6</h2>
+          <p class="course-description">
+            Tecnología seis es el intoductorio al mundo de las finanzas, en este se empieza a analizar no solo la estructura sino también el costo que tendrá esta y los acabados, qué tan rentable será y como se deben de formular presupuestos para los clientes y bajo que condiciones
+          </p>
+        </div>
+      </section>
+
+      <hr class="styled-hr" />
+
+      <!-- Entrega: Casa Tamayo -->
+      <section class="delivery-group" id="casa-tamayo">
+        <h2 class="section-subtitle">Casa Tamayo</h2>
+
+        <div class="two-col-split">
+          <div>
+            <p class="course-description">
+              El <strong>presupuesto de obra</strong> es un documento fundamental que establece la <strong>estimación detallada del costo total</strong> de una construcción, sirviendo como la principal herramienta de control financiero y la base para la contratación. Su desarrollo se basa en la minuciosa determinación del <strong>Análisis de Precio Unitario (APU)</strong> para cada actividad, desglosando los costos de materiales, mano de obra y equipos, más los indirectos y la utilidad. Para la <strong>Casa Tamayo</strong>, este análisis de precios unitarios se aplicó rigurosamente a todos los rubros críticos, garantizando la viabilidad económica del proyecto. Se calcularon con precisión los costos de la <strong>cimentación, estructuras, redes (hidrosanitarias y eléctricas), la cubierta, baños y vidriería</strong>. La suma de estos costos parciales, obtenidos al multiplicar el APU por las cantidades de obra, resultó en el presupuesto final que guió la ejecución y el control financiero de toda la edificación.
+            </p>
+          </div>
+
+          <div class="canva-embed-wrap">
+            <div class="canva-embed-frame">
+              <iframe
+                loading="lazy"
+                src="https://www.canva.com/design/DAGlx0vsRf0/8b2SbMpiIrF6xrIiG9m8Zw/view?embed"
+                allowfullscreen="allowfullscreen"
+                allow="fullscreen"
+                title="CASA TAMAYO CARDONA — Presentación de Jacobo Hidalgo Ramírez"
+              ></iframe>
+            </div>
+            <a
+              class="canva-source-link"
+              href="https://www.canva.com/design/DAGlx0vsRf0/8b2SbMpiIrF6xrIiG9m8Zw/view?utm_content=DAGlx0vsRf0&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link"
+              target="_blank"
+              rel="noopener"
+            >CASA TAMAYO CARDONA</a> de Jacobo Hidalgo Ramirez
+          </div>
+        </div>
+      </section>
+
+      <!-- Navegación entre páginas de Tecnología -->
+      <nav class="page-pager" aria-label="Navegación entre páginas de Tecnología">
+        <a href="tecnologia-5.html" class="btn-nav" aria-label="Ir a Tecnología 5">&lt;</a>
+        <a href="tecnologia-7.html" class="btn-nav" aria-label="Ir a Tecnología 7">&gt;</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Portafolio Académico de Arquitectura — Universidad Nacional de Colombia, Sede Manizales.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const toggle = document.querySelector('.nav-toggle');
+      const nav = document.querySelector('.main-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          const isOpen = nav.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+    });
+  </script>
+</body>
+</html>

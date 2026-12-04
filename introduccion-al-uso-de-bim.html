@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Introducción al uso de BIM — Técnicas de Representación — Portafolio UNAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amaranth:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    main.main-content .eg-container {
+      max-width: 1200px !important;
+      margin: 0 auto !important;
+      padding: 48px 30px !important;
+    }
+    main.main-content .eg-intro-grid {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr) !important;
+      gap: 28px !important;
+      align-items: center !important;
+      margin-bottom: 36px !important;
+    }
+    main.main-content .eg-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      margin-bottom: 12px;
+      background: #2b2b2b;
+      color: #f0f0f0;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    main.main-content .eg-title {
+      margin: 0 0 16px;
+      color: #ffffff;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      line-height: 1.2;
+    }
+    main.main-content .eg-intro-text p {
+      margin: 0;
+      color: #9e9e9e;
+      font-family: "Amaranth", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      letter-spacing: 0.8px;
+      text-align: justify;
+    }
+    main.main-content .eg-divider {
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      margin: 38px 0 !important;
+    }
+    main.main-content .eg-section-title {
+      margin: 0 0 20px !important;
+      color: #b0b0b0;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      font-size: clamp(1.2rem, 2vw, 1.5rem);
+      line-height: 1.3;
+      text-align: center;
+    }
+    main.main-content .bim-row-grid {
+      display: grid !important;
+      grid-template-columns: minmax(0, 0.52fr) minmax(0, 1fr) !important;
+      gap: 24px !important;
+      align-items: center !important;
+    }
+    main.main-content .bim-side-text h3 {
+      margin: 0 0 10px;
+      color: #ffffff;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 1.15rem;
+      line-height: 1.3;
+    }
+    main.main-content .bim-side-text p {
+      margin: 0 0 12px;
+      color: #c7c7c7;
+      font-family: "Amaranth", sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      letter-spacing: 0.7px;
+      text-align: justify;
+    }
+    main.main-content .bim-side-text p:last-child {
+      margin-bottom: 0;
+    }
+    main.main-content .eg-card {
+      margin: 0 !important;
+      width: 100% !important;
+      height: auto !important;
+      background: #141414;
+      overflow: hidden !important;
+      border-radius: 2px;
+      border: 1px solid #333333;
+    }
+    main.main-content .eg-intro-media img {
+      width: 100% !important;
+      max-height: 360px !important;
+      object-fit: cover !important;
+      display: block !important;
+      cursor: zoom-in;
+    }
+    main.main-content .bim-canva-col {
+      width: 100%;
+      min-width: 0;
+    }
+    main.main-content .canva-embed-wrap {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-top: 79.5%;
+      box-shadow: 0 2px 8px 0 rgba(63, 69, 81, 0.16);
+      overflow: hidden;
+      border-radius: 8px;
+      background: #1a1a1a;
+      will-change: transform;
+    }
+    main.main-content .canva-embed-wrap--7-5 {
+      padding-top: 75.5%;
+    }
+    main.main-content .canva-embed-wrap iframe {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      border: none;
+      padding: 0;
+      margin: 0;
+    }
+    main.main-content .canva-caption-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      color: #a0a0a0;
+      text-decoration: none;
+    }
+    main.main-content .canva-caption-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+    main.main-content .eg-nav-arrows {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 12px 0 8px;
+    }
+    main.main-content .eg-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 38px;
+      padding: 0 14px;
+      background: #ffffff;
+      color: #000000;
+      font-family: "Montserrat", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    main.main-content .eg-nav-btn:hover {
+      opacity: 0.85;
+      transform: translateY(-1px);
+    }
+    main.main-content .eg-credits {
+      text-align: center;
+      color: #d5d5d5;
+      font-family: "Montserrat", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.7;
+      text-transform: uppercase;
+    }
+    .eg-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .eg-lightbox.is-open {
+      display: flex;
+    }
+    .eg-lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      object-fit: contain;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.75);
+    }
+    .eg-lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 24px;
+      background: transparent;
+      border: 0;
+      color: #ffffff;
+      font-size: 36px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      main.main-content .eg-intro-grid,
+      main.main-content .bim-row-grid {
+        grid-template-columns: 1fr !important;
+      }
+      main.main-content .eg-intro-media img {
+        max-height: 300px !important;
+      }
+    }
+  </style>
+</head>
+<body class="portfolio-page subpage-tecnicas">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Inicio Portafolio UNAL">
+        <img src="assets/logo-unal-portafolio.png" alt="PORTAFOLIO UNAL">
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li class="has-dropdown">
+            <a href="proyectos.html">Proyectos</a>
+            <ul class="dropdown-menu">
+              <li><a href="proyectos-1.html">Proyectos 1</a></li>
+              <li><a href="proyectos-2.html">Proyectos 2</a></li>
+              <li><a href="proyectos-3.html">Proyectos 3</a></li>
+              <li><a href="proyectos-4.html">Proyectos 4</a></li>
+              <li><a href="proyectos-5.html">Proyectos 5</a></li>
+              <li><a href="proyectos-6.html">Proyectos 6</a></li>
+              <li><a href="proyectos-7.html">Proyectos 7</a></li>
+              <li><a href="enfasis-1.html">Énfasis 1</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="urbanismo.html">Urbanismo</a>
+            <ul class="dropdown-menu">
+              <li><a href="urbanismo-1.html">Urbanismo 1</a></li>
+              <li><a href="urbanismo-2.html">Urbanismo 2</a></li>
+              <li><a href="espacio-publico.html">Espacio Público</a></li>
+              <li><a href="pae-analisis-parques.html">PAE Análisis Parques</a></li>
+              <li><a href="paisaje-y-proyecto.html">Paisaje y Proyecto</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="historia.html">Historia</a>
+            <ul class="dropdown-menu">
+              <li><a href="historia-1.html">Historia 1</a></li>
+              <li><a href="historia-2.html">Historia 2</a></li>
+              <li><a href="historia-3.html">Historia 3</a></li>
+              <li><a href="historia-4.html">Historia 4</a></li>
+              <li><a href="historia-5.html">Historia 5</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown is-active">
+            <a href="tecnicas-de-representacion.html" class="active">Técnicas de representación</a>
+            <ul class="dropdown-menu">
+              <li class="has-dropdown">
+                <a href="tecnicas-de-representacion-1.html">Técnicas de representación 1</a>
+                <ul class="dropdown-menu">
+                  <li><a href="dibujo-arquitectonico.html">Dibujo Arquitectonico</a></li>
+                  <li><a href="dibujo-a-mano-alzada.html">Dibujo a mano alzada</a></li>
+                  <li><a href="exploracion-grafica.html">Exploración Grafica</a></li>
+                </ul>
+              </li>
+              <li><a href="tecnicas-de-representacion-2.html">Técnicas de representación 2</a></li>
+              <li><a href="tecnicas-de-representacion-3.html">Técnicas de representación 3</a></li>
+              <li><a href="3d-y-4d.html">3D y 4D</a></li>
+              <li><a href="introduccion-al-uso-de-bim.html" class="active">Introducción al uso de BIM</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnologia.html">Tecnología</a>
+            <ul class="dropdown-menu">
+              <li><a href="tecnologia-1.html">Tecnología 1</a></li>
+              <li><a href="tecnologia-2.html">Tecnología 2</a></li>
+              <li><a href="tecnologia-3.html">Tecnología 3</a></li>
+              <li><a href="tecnologia-4.html">Tecnología 4</a></li>
+              <li><a href="tecnologia-5.html">Tecnología 5</a></li>
+              <li><a href="tecnologia-6.html">Tecnología 6</a></li>
+              <li><a href="tecnologia-7.html">Tecnología 7</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="otros-trabajos.html">Otros Trabajos</a>
+            <ul class="dropdown-menu">
+              <li><a href="bioclimatica.html">Bioclimática</a></li>
+              <li><a href="diseno-en-guadua.html">Diseño en Guadua</a></li>
+              <li><a href="arquitectura-historia-y-cine.html">Arquitectura Historia y Cine</a></li>
+              <li><a href="laboratorio-de-tecnologia.html">Laboratorio de Tecnología</a></li>
+              <li><a href="introduccion-a-la-arquitectura.html">Introducción a la Arquitectura</a></li>
+              <li><a href="diseno-independientes.html">Diseño Independientes</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="eg-container">
+      <section class="eg-intro-grid" aria-labelledby="bim-titulo">
+        <div class="eg-intro-text">
+          <span class="eg-badge">TÉCNICAS DE REPRESENTACIÓN</span>
+          <h1 id="bim-titulo" class="eg-title">Qué es introducción al uso de BIM</h1>
+          <p><strong>Building Information Modeling (BIM)</strong> se define como una <strong>metodología de trabajo colaborativo</strong> para la gestión de la información de una inversión, que utiliza una <strong>representación digital compartida</strong> de un activo para facilitar su diseño, construcción y operación. Esta herramienta transforma el dibujo tradicional en un <strong>prototipo digital inteligente</strong> compuesto por objetos paramétricos que integran geometría con una vasta base de datos de propiedades físicas, técnicas y funcionales. Su importancia en la industria AEC (arquitectura, ingeniería y construcción) es crítica, ya que centraliza la información en una <strong>"única fuente de verdad"</strong> confiable para la toma de decisiones durante todo el ciclo de vida del proyecto. En la construcción actual, el impacto de BIM es definitivo al <strong>reducir la incertidumbre en costos y la inestabilidad de los cronogramas</strong>, optimizando la planificación y la logística antes de iniciar la obra física. Uno de sus beneficios más tangibles es la <strong>detección temprana de interferencias</strong> (<em>Clash Detection</em>), lo que permite resolver conflictos espaciales en el entorno virtual y reducir los costos de retrabajo en campo entre un <strong>60% y 80%</strong>. Asimismo, el <strong>93% de los profesionales</strong> reporta una mejora significativa en la <strong>calidad y funcionalidad</strong> del diseño final gracias a estas capacidades de coordinación interdisciplinaria.</p>
+        </div>
+        <div class="eg-intro-media">
+          <figure class="eg-card">
+            <img src="assets/681032797_orig.jpg" alt="Introducción al uso de BIM">
+          </figure>
+        </div>
+      </section>
+
+      <hr class="eg-divider">
+
+      <section aria-labelledby="bim-3d-titulo">
+        <h2 id="bim-3d-titulo" class="eg-section-title">BIM tercera dimensión</h2>
+        <div class="bim-row-grid">
+          <div class="bim-side-text">
+            <p>Las <strong>dimensiones BIM</strong> representan los diversos niveles de información y funcionalidad (desde la estrategia inicial 1D hasta la industrialización y construcción digital 10D) que se integran sistemáticamente en un modelo digital para enriquecer la gestión del ciclo de vida de una infraestructura. Cada dimensión actúa como una capa de datos específica —como el tiempo, el costo o la sostenibilidad— que transforma el modelo de una simple visualización en un ecosistema de información integral y dinámico.</p>
+            <p>La <strong>tercera dimensión (3D)</strong> constituye el núcleo esencial de esta metodología, consistiendo en un <strong>modelo digital tridimensional</strong> compuesto por <strong>objetos paramétricos inteligentes</strong> que vinculan la geometría volumétrica con metadatos técnicos específicos como materiales, resistencias y especificaciones mecánicas. Su impacto es definitivo en las fases de <strong>diseño y ejecución</strong>, ya que permite la coordinación interdisciplinaria avanzada y el <strong>Clash Detection</strong> para resolver conflictos espaciales en el entorno virtual antes de que estos generen sobrecostos reales y retrasos críticos en la obra física.</p>
+          </div>
+          <div class="bim-canva-col">
+            <div class="canva-embed-wrap">
+              <iframe
+                loading="lazy"
+                src="https://www.canva.com/design/DAHDkHah7Fs/OGud6tYx0i1CqGdCHv4aEQ/view?embed"
+                title="INFOGRAFIA_G2_3D"
+                allowfullscreen="allowfullscreen"
+                allow="fullscreen">
+              </iframe>
+            </div>
+            <a
+              class="canva-caption-link"
+              href="https://www.canva.com/design/DAHDkHah7Fs/OGud6tYx0i1CqGdCHv4aEQ/view?utm_content=DAHDkHah7Fs&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link"
+              target="_blank"
+              rel="noopener">
+              INFOGRAFIA_G2_3D — Abrir en Canva
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <hr class="eg-divider">
+
+      <section aria-labelledby="modelar-titulo">
+        <h2 id="modelar-titulo" class="eg-section-title">Aprendiendo a modelar</h2>
+        <div class="bim-row-grid">
+          <div class="bim-side-text">
+            <h3>Villa Emma</h3>
+            <p>Este trabajo presenta los resultados y competencias adquiridas en la asignatura <strong>Introducción al uso del BIM</strong>. A través del dominio de la herramienta Autodesk Revit, se desarrolló un proyecto arquitectónico integral que abarcó desde el modelado paramétrico y la correcta georreferenciación y orientación del edificio, hasta la creación de familias personalizadas. Finalmente, el flujo de trabajo se consolidó con la extracción de documentación técnica (planos constructivos) y la generación de visualizaciones fotorrealistas (renders) para la comunicación efectiva del proyecto.</p>
+          </div>
+          <div class="bim-canva-col">
+            <div class="canva-embed-wrap canva-embed-wrap--7-5">
+              <iframe
+                loading="lazy"
+                src="https://www.canva.com/design/DAHbmbuj9l0/54ZBtFDYgDN8TJHqQmxgPg/view?embed"
+                title="Villa Emma"
+                allowfullscreen="allowfullscreen"
+                allow="fullscreen">
+              </iframe>
+            </div>
+            <a
+              class="canva-caption-link"
+              href="https://www.canva.com/design/DAHbmbuj9l0/54ZBtFDYgDN8TJHqQmxgPg/view?utm_content=DAHbmbuj9l0&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link"
+              target="_blank"
+              rel="noopener">
+              Villa Emma — Abrir en Canva
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <hr class="eg-divider">
+
+      <section aria-labelledby="trabajo-final-titulo">
+        <h2 id="trabajo-final-titulo" class="eg-section-title">Trabajo final</h2>
+        <div class="bim-row-grid">
+          <div class="bim-side-text">
+            <h3>Villa Ramírez</h3>
+            <p>Como proyecto final, decidí modelar mi propia casa: una finca de arquitectura tradicional cafetera. Este fue un gran desafío técnico, ya que su riqueza en ornamentos y detalles poco comunes en la construcción actual obligó a modelar casi todos sus elementos desde cero, desde las hojas de las puertas hasta las guaduas que rodean el corredor.</p>
+            <p>El objetivo fue desafiar los parámetros de Autodesk Revit para conocer su verdadero alcance. En el proceso entendí que en este programa todo se puede modelar, pero exige gran destreza y explorar familias fuera de lo convencional. A pesar de su complejidad, demostró ser una herramienta extraordinaria que facilita enormemente el trabajo cuando se sabe manejar.</p>
+          </div>
+          <div class="bim-canva-col">
+            <div class="canva-embed-wrap canva-embed-wrap--7-5">
+              <iframe
+                loading="lazy"
+                src="https://www.canva.com/design/DAHbmc1ZV_Q/OsdsdzW7CeBG_L9fnDp2ZA/view?embed"
+                title="Villa Ramírez"
+                allowfullscreen="allowfullscreen"
+                allow="fullscreen">
+              </iframe>
+            </div>
+            <a
+              class="canva-caption-link"
+              href="https://www.canva.com/design/DAHbmc1ZV_Q/OsdsdzW7CeBG_L9fnDp2ZA/view?utm_content=DAHbmc1ZV_Q&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link"
+              target="_blank"
+              rel="noopener">
+              Villa Ramírez — Abrir en Canva
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <hr class="eg-divider">
+
+      <nav class="eg-nav-arrows" aria-label="Navegación entre módulos de técnicas de representación">
+        <a href="3d-y-4d.html" class="eg-nav-btn" aria-label="Ir a 3D y 4D">&lt;</a>
+        <a href="tecnologia.html" class="eg-nav-btn" aria-label="Ir a Tecnología">&gt;</a>
+      </nav>
+
+      <hr class="eg-divider">
+
+      <div class="eg-credits">
+        © LOS CONTENIDOS DE ESTE PORTAFOLIO SON PROPIEDAD DE JACOBO HIDALGO RAMIREZ,<br>
+        ESTUDIANTE DE ARQUITECTURA UNIVERSIDAD NACIONAL DE COLOMBIA SEDE MANIZALES.
+      </div>
+    </div>
+  </main>
+
+  <div id="egLightbox" class="eg-lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <button id="egLightboxClose" class="eg-lightbox-close" type="button" aria-label="Cerrar">&times;</button>
+    <img id="egLightboxImg" src="" alt="">
+  </div>
+
+  <script>
+    (function () {
+      var navToggle = document.querySelector(".nav-toggle");
+      var mainNav = document.querySelector(".main-nav");
+      if (navToggle && mainNav) {
+        navToggle.addEventListener("click", function () {
+          var isOpen = mainNav.classList.toggle("is-open");
+          navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+      }
+
+      var dropdownItems = document.querySelectorAll(".main-nav .has-dropdown");
+      var closeTimers = new WeakMap();
+
+      function clearCloseTimer(el) {
+        var timer = closeTimers.get(el);
+        if (timer) {
+          clearTimeout(timer);
+          closeTimers.delete(el);
+        }
+      }
+
+      function closeSiblings(item) {
+        var parentList = item.parentElement;
+        if (!parentList) return;
+        Array.from(parentList.children).forEach(function (sibling) {
+          if (sibling !== item && sibling.classList.contains("is-open")) {
+            sibling.classList.remove("is-open");
+            var link = sibling.querySelector(":scope > a");
+            if (link) link.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      dropdownItems.forEach(function (item) {
+        clearCloseTimer(item);
+
+        item.addEventListener("mouseenter", function () {
+          if (window.innerWidth <= 960) return;
+          clearCloseTimer(item);
+          closeSiblings(item);
+          item.classList.add("is-open");
+          var link = item.querySelector(":scope > a");
+          if (link) link.setAttribute("aria-expanded", "true");
+        });
+
+        item.addEventListener("mouseleave", function () {
+          if (window.innerWidth <= 960) return;
+          clearCloseTimer(item);
+          var timer = setTimeout(function () {
+            item.classList.remove("is-open");
+            var link = item.querySelector(":scope > a");
+            if (link) link.setAttribute("aria-expanded", "false");
+          }, 240);
+          closeTimers.set(item, timer);
+        });
+      });
+
+      document.querySelectorAll(".site-header a").forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          var parentItem = link.parentElement;
+          var hasSubmenu = parentItem && parentItem.classList.contains("has-dropdown");
+
+          if (window.innerWidth <= 960 && hasSubmenu && !parentItem.classList.contains("is-open")) {
+            e.preventDefault();
+            closeSiblings(parentItem);
+            parentItem.classList.add("is-open");
+            link.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".site-header")) {
+          document.querySelectorAll(".main-nav .is-open").forEach(function (el) {
+            el.classList.remove("is-open");
+            var link = el.querySelector(":scope > a");
+            if (link) link.setAttribute("aria-expanded", "false");
+          });
+        }
+      });
+
+      var lightbox = document.getElementById("egLightbox");
+      var lightboxImg = document.getElementById("egLightboxImg");
+      var lightboxClose = document.getElementById("egLightboxClose");
+
+      document.querySelectorAll("main img").forEach(function (img) {
+        img.addEventListener("click", function () {
+          if (!lightbox || !lightboxImg) return;
+          lightboxImg.src = img.currentSrc || img.src;
+          lightboxImg.alt = img.alt || "";
+          lightbox.classList.add("is-open");
+        });
+      });
+
+      function closeLightbox() {
+        if (!lightbox || !lightboxImg) return;
+        lightbox.classList.remove("is-open");
+        lightboxImg.src = "";
+      }
+
+      if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener("click", function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeLightbox();
+          document.querySelectorAll(".main-nav .is-open").forEach(function (el) {
+            el.classList.remove("is-open");
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

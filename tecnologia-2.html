@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tecnología 2 — Portafolio UNAL</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .media-grid {
+      display: grid;
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .media-card {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #1b1b1b;
+    }
+    .media-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+    .media-card img:hover {
+      transform: scale(1.02);
+    }
+
+    .tec2-intro-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-top: 16px;
+    }
+    .tec2-intro-title {
+      margin: 0;
+      text-align: center;
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .tec2-intro-text {
+      text-align: justify;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: #d4d4d4;
+      margin: 0;
+    }
+    @media (max-width: 767px) {
+      .tec2-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+
+    .section-divider {
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      margin: 34px 0;
+    }
+
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.92);
+      padding: 24px;
+    }
+    .lightbox-modal.is-open {
+      display: flex;
+    }
+    .lightbox-img {
+      max-width: 95vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Portafolio UNAL">
+        <img src="assets/logo-unal-portafolio.png" alt="PORTAFOLIO UNAL" />
+      </a>
+      <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li class="has-dropdown">
+            <a href="proyectos.html">Proyectos</a>
+            <ul class="dropdown-menu">
+              <li><a href="proyectos-1.html">Proyectos 1</a></li>
+              <li><a href="proyectos-2.html">Proyectos 2</a></li>
+              <li><a href="proyectos-3.html">Proyectos 3</a></li>
+              <li><a href="proyectos-4.html">Proyectos 4</a></li>
+              <li><a href="proyectos-5.html">Proyectos 5</a></li>
+              <li><a href="proyectos-6.html">Proyectos 6</a></li>
+              <li><a href="proyectos-7.html">Proyectos 7</a></li>
+              <li><a href="enfasis-1.html">Énfasis 1</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="urbanismo.html">Urbanismo</a>
+            <ul class="dropdown-menu">
+              <li><a href="urbanismo-1.html">Urbanismo 1</a></li>
+              <li><a href="urbanismo-2.html">Urbanismo 2</a></li>
+              <li><a href="espacio-publico.html">Espacio Público</a></li>
+              <li><a href="pae-analisis-parques.html">PAE Análisis Parques</a></li>
+              <li><a href="paisaje-y-proyecto.html">Paisaje y Proyecto</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="historia.html">Historia</a>
+            <ul class="dropdown-menu">
+              <li><a href="historia-1.html">Historia 1</a></li>
+              <li><a href="historia-2.html">Historia 2</a></li>
+              <li><a href="historia-3.html">Historia 3</a></li>
+              <li><a href="historia-4.html">Historia 4</a></li>
+              <li><a href="historia-5.html">Historia 5</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnicas-de-representacion.html">Técnicas de representación</a>
+            <ul class="dropdown-menu">
+              <li class="has-dropdown">
+                <a href="tecnicas-de-representacion-1.html">Técnicas de representación 1</a>
+                <ul class="dropdown-menu">
+                  <li><a href="dibujo-arquitectonico.html">Dibujo Arquitectonico</a></li>
+                  <li><a href="dibujo-a-mano-alzada.html">Dibujo a mano alzada</a></li>
+                  <li><a href="exploracion-grafica.html">Exploración Grafica</a></li>
+                </ul>
+              </li>
+              <li><a href="tecnicas-de-representacion-2.html">Técnicas de representación 2</a></li>
+              <li><a href="tecnicas-de-representacion-3.html">Técnicas de representación 3</a></li>
+              <li><a href="3d-y-4d.html">3D y 4D</a></li>
+              <li><a href="introduccion-al-uso-de-bim.html">Introducción al uso de BIM</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnologia.html" class="active">Tecnología</a>
+            <ul class="dropdown-menu">
+              <li><a href="tecnologia-1.html">Tecnología 1</a></li>
+              <li><a href="tecnologia-2.html" class="active">Tecnología 2</a></li>
+              <li><a href="tecnologia-3.html">Tecnología 3</a></li>
+              <li><a href="tecnologia-4.html">Tecnología 4</a></li>
+              <li><a href="tecnologia-5.html">Tecnología 5</a></li>
+              <li><a href="tecnologia-6.html">Tecnología 6</a></li>
+              <li><a href="tecnologia-7.html">Tecnología 7</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="otros-trabajos.html">Otros Trabajos</a>
+            <ul class="dropdown-menu">
+              <li><a href="bioclimatica.html">Bioclimática</a></li>
+              <li><a href="diseno-en-guadua.html">Diseño en Guadua</a></li>
+              <li><a href="arquitectura-historia-y-cine.html">Arquitectura Historia y Cine</a></li>
+              <li><a href="laboratorio-de-tecnologia.html">Laboratorio de Tecnología</a></li>
+              <li><a href="introduccion-a-la-arquitectura.html">Introducción a la Arquitectura</a></li>
+              <li><a href="diseno-independientes.html">Diseño Independientes</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner" style="background-image: url('assets/330153324.jpg');">
+    <div class="banner-overlay">
+      <h1 class="banner-title">Tecnología 2</h1>
+    </div>
+  </section>
+
+  <main class="page-main">
+    <div class="container">
+      <!-- Introducción -->
+      <section class="delivery-group" id="introduccion-tecnologia-2">
+        <div class="tec2-intro-grid">
+          <h2 class="tec2-intro-title">Tecnología 2</h2>
+          <p class="tec2-intro-text">
+            Tecnología dos nos da la introducción al cálculo básico de fuerzas, donde aprendemos a hacer un uso más eficiente de los espacios y materiales en base a la física que en estos juega.
+          </p>
+        </div>
+      </section>
+
+      <!-- Fuerzas en una viga -->
+      <section class="delivery-group" id="fuerzas-en-una-viga">
+        <h3>Fuerzas en una viga</h3>
+        <div class="media-grid grid-2">
+          <figure class="media-card">
+            <img src="assets/img-20230512-095331_orig.jpg" alt="Fuerzas en una viga — Cálculo gráfico 1" class="zoomable-img" />
+          </figure>
+          <figure class="media-card">
+            <img src="assets/img-20230519-110347-2_orig.jpg" alt="Fuerzas en una viga — Cálculo gráfico 2" class="zoomable-img" />
+          </figure>
+        </div>
+      </section>
+
+      <hr class="section-divider" />
+
+      <!-- Tensión en cuerdas y centro de gravedad -->
+      <section class="delivery-group" id="tension-en-cuerdas-y-centro-de-gravedad">
+        <h3>Tensión en cuerdas y centro de gravedad</h3>
+        <div class="media-grid grid-4">
+          <figure class="media-card">
+            <img src="assets/20241030-142143.jpg" alt="Tensión en cuerdas y centro de gravedad — Registro 1" class="zoomable-img" />
+          </figure>
+          <figure class="media-card">
+            <img src="assets/20241030-142127.jpg" alt="Tensión en cuerdas y centro de gravedad — Registro 2" class="zoomable-img" />
+          </figure>
+          <figure class="media-card">
+            <img src="assets/20241030-142107.jpg" alt="Tensión en cuerdas y centro de gravedad — Registro 3" class="zoomable-img" />
+          </figure>
+          <figure class="media-card">
+            <img src="assets/20241030-142047.jpg" alt="Tensión en cuerdas y centro de gravedad — Registro 4" class="zoomable-img" />
+          </figure>
+          <figure class="media-card">
+            <img src="assets/20241030-142027.jpg" alt="Tensión en cuerdas y centro de gravedad — Registro 5" class="zoomable-img" />
+          </figure>
+          <figure class="media-card">
+            <img src="assets/20241030-142006.jpg" alt="Tensión en cuerdas y centro de gravedad — Registro 6" class="zoomable-img" />
+          </figure>
+          <figure class="media-card">
+            <img src="assets/20241030-141943.jpg" alt="Tensión en cuerdas y centro de gravedad — Registro 7" class="zoomable-img" />
+          </figure>
+          <figure class="media-card">
+            <img src="assets/20241030-141808.jpg" alt="Tensión en cuerdas y centro de gravedad — Registro 8" class="zoomable-img" />
+          </figure>
+        </div>
+      </section>
+
+      <hr class="section-divider" />
+
+      <!-- Cerchas y como estas distribuyen pesos -->
+      <section class="delivery-group" id="cerchas-y-distribucion-de-pesos">
+        <h3>Cerchas y como estas distribuyen pesos</h3>
+        <div class="media-grid grid-4">
+          <figure class="media-card">
+            <img src="assets/img-20230517-094124-2_orig.jpg" alt="Cerchas y distribución de pesos — Modelo y cálculo 1" class="zoomable-img" />
+          </figure>
+          <figure class="media-card">
+            <img src="assets/img-20230517-094048-2.jpg" alt="Cerchas y distribución de pesos — Modelo y cálculo 2" class="zoomable-img" />
+          </figure>
+          <figure class="media-card">
+            <img src="assets/20241030-142717_orig.jpg" alt="Cerchas y distribución de pesos — Modelo y cálculo 3" class="zoomable-img" />
+          </figure>
+          <figure class="media-card">
+            <img src="assets/img-20230512-095201-2_orig.jpg" alt="Cerchas y distribución de pesos — Modelo y cálculo 4" class="zoomable-img" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- Navegación entre páginas de Tecnología -->
+      <nav class="page-pager" aria-label="Navegación entre páginas de Tecnología">
+        <a href="tecnologia-1.html" class="btn-nav" aria-label="Ir a Tecnología 1">&lt;</a>
+        <a href="tecnologia-3.html" class="btn-nav" aria-label="Ir a Tecnología 3">&gt;</a>
+      </nav>
+    </div>
+  </main>
+
+  <!-- Modal Lightbox para ver cualquier imagen en pantalla completa -->
+  <div id="lightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">&times;</button>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Portafolio Académico de Arquitectura — Universidad Nacional de Colombia, Sede Manizales.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      function initPage() {
+        const toggle = document.querySelector('.nav-toggle');
+        const nav = document.querySelector('.main-nav');
+        if (toggle && nav) {
+          toggle.addEventListener('click', function () {
+            const isOpen = nav.classList.toggle('is-open');
+            toggle.setAttribute('aria-expanded', String(isOpen));
+          });
+        }
+
+        const modal = document.getElementById('lightboxModal');
+        const modalImg = document.getElementById('lightboxImg');
+        const closeBtn = document.getElementById('lightboxClose');
+
+        document.querySelectorAll('.zoomable-img').forEach(function (img) {
+          img.addEventListener('click', function () {
+            if (!modal || !modalImg) return;
+            modalImg.src = img.getAttribute('src') || img.currentSrc || img.src;
+            modalImg.alt = img.alt || 'Imagen ampliada';
+            modal.classList.add('is-open');
+          });
+        });
+
+        function closeModal() {
+          if (!modal || !modalImg) return;
+          modal.classList.remove('is-open');
+          modalImg.src = '';
+        }
+
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (modal) {
+          modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeModal();
+          });
+        }
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) {
+            closeModal();
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initPage);
+      } else {
+        initPage();
+      }
+    })();
+  </script>
+</body>
+</html>

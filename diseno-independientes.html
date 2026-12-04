@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diseño Independientes — Portafolio UNAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amaranth:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body.guadua-page {
+      background-color: #1c1c1c;
+      color: #e6e6e6;
+      margin: 0;
+    }
+
+    body.guadua-page .page-main,
+    body.guadua-page .site-footer {
+      background-color: #1c1c1c;
+    }
+
+    /* Banner de lado a lado pegado a la barra superior, oscuro y desenfocado */
+    .di-edge-banner {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      overflow: hidden;
+      background-color: #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .di-edge-banner::before {
+      content: "";
+      position: absolute;
+      inset: -16px;
+      background: url("assets/di-banner-mobiliario.jpg") center / cover no-repeat;
+      filter: blur(5px) brightness(0.42);
+      transform: scale(1.08);
+      z-index: 0;
+    }
+
+    .di-edge-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.58));
+      z-index: 1;
+    }
+
+    .di-edge-banner-title {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      padding: 0 24px;
+      color: #ffffff;
+      font-family: "Oswald", sans-serif;
+      font-size: clamp(1.15rem, 2.3vw, 1.7rem);
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .guadua-wrapper {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 44px 28px 64px;
+    }
+
+    .guadua-section-title {
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin: 0 0 28px;
+      font-family: "Oswald", sans-serif;
+    }
+
+    .guadua-top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .guadua-panel {
+      background-color: #141414;
+      padding: 26px 28px;
+      box-sizing: border-box;
+      border: 1px solid #2b2b2b;
+    }
+
+    .guadua-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      margin-bottom: 12px;
+      background: #242424;
+      color: #e6e6e6;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .guadua-panel p {
+      margin: 0;
+      font-family: "Amaranth", sans-serif;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: #d8d8d8;
+      text-align: justify;
+    }
+
+    .guadua-panel p + p {
+      margin-top: 14px;
+    }
+
+    .guadua-photo-box {
+      background-color: #141414;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      border: 1px solid #2b2b2b;
+    }
+
+    .guadua-photo-box img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+
+    .guadua-divider {
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      margin: 44px 0 40px;
+    }
+
+    /* 3 columnas horizontales: Texto limpio | Visor 16:10 | Carrusel 16:10 */
+    .di-project-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .di-desc-box {
+      padding: 4px 0;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .di-location {
+      display: block;
+      margin-bottom: 10px;
+      color: #bcbcbc;
+      font-family: "Amaranth", sans-serif;
+      font-style: italic;
+      font-size: 0.92rem;
+      letter-spacing: 0.4px;
+    }
+
+    .di-desc-box p {
+      margin: 0;
+      color: #a8a8a8;
+      font-family: "Amaranth", sans-serif;
+      font-size: 0.93rem;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    .di-media-slot {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background-color: #141414;
+      border: 1px solid #2b2b2b;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .di-media-slot .sketchfab-embed-wrapper,
+    .di-media-slot iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
+    }
+
+    .di-video-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 18px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      background: linear-gradient(rgba(16, 16, 16, 0.86), rgba(16, 16, 16, 0.86)), url("assets/image2casasai-000_orig.png") center / cover no-repeat;
+    }
+
+    .di-video-fallback-title {
+      color: #ffffff;
+      font-family: "Oswald", sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .di-video-fallback-note {
+      color: #c8c8c8;
+      font-family: "Amaranth", sans-serif;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      max-width: 260px;
+    }
+
+    .di-video-link {
+      display: inline-block;
+      padding: 8px 14px;
+      background-color: #ffffff;
+      color: #1c1c1c;
+      font-family: "Montserrat", sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .di-video-link:hover {
+      background-color: #e2e2e2;
+    }
+
+    .di-carousel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .di-carousel-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background-color: #141414;
+      border: 1px solid #2b2b2b;
+      overflow: hidden;
+    }
+
+    .di-slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    .di-slide.is-active {
+      display: block;
+    }
+
+    .di-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+
+    .di-slide img:hover {
+      transform: scale(1.03);
+    }
+
+    .di-carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 30px;
+      height: 30px;
+      border: 0;
+      background: rgba(0, 0, 0, 0.68);
+      color: #ffffff;
+      font-family: "Montserrat", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .di-carousel-btn:hover {
+      background: #ffffff;
+      color: #1c1c1c;
+    }
+
+    .di-carousel-prev {
+      left: 8px;
+    }
+
+    .di-carousel-next {
+      right: 8px;
+    }
+
+    .di-carousel-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px;
+    }
+
+    .di-carousel-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .di-dot {
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #444444;
+      cursor: pointer;
+    }
+
+    .di-dot.is-active {
+      background: #ffffff;
+      transform: scale(1.2);
+    }
+
+    .di-counter {
+      color: #b5b5b5;
+      font-family: "Montserrat", sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .di-cta-wrap {
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .di-cta-btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background-color: #ffffff;
+      color: #1c1c1c;
+      font-family: "Montserrat", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .di-cta-btn:hover {
+      background-color: #e2e2e2;
+    }
+
+    .guadua-pager {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .guadua-pager a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 28px;
+      background-color: #ffffff;
+      color: #1c1c1c;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .guadua-pager a:hover {
+      background-color: #e2e2e2;
+    }
+
+    .di-credits {
+      text-align: center;
+      color: #d5d5d5;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.7;
+      text-transform: uppercase;
+    }
+
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.92);
+      padding: 24px;
+    }
+
+    .lightbox-modal.is-open {
+      display: flex;
+    }
+
+    .lightbox-img {
+      max-width: 95vw;
+      max-height: 90vh;
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      width: 40px;
+      height: 40px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .guadua-top-grid,
+      .di-project-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="guadua-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Portafolio UNAL">
+        <img src="assets/logo-unal-portafolio.png" alt="PORTAFOLIO UNAL" />
+      </a>
+      <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li class="has-dropdown">
+            <a href="proyectos.html">Proyectos</a>
+            <ul class="dropdown-menu">
+              <li><a href="proyectos-1.html">Proyectos 1</a></li>
+              <li><a href="proyectos-2.html">Proyectos 2</a></li>
+              <li><a href="proyectos-3.html">Proyectos 3</a></li>
+              <li><a href="proyectos-4.html">Proyectos 4</a></li>
+              <li><a href="proyectos-5.html">Proyectos 5</a></li>
+              <li><a href="proyectos-6.html">Proyectos 6</a></li>
+              <li><a href="proyectos-7.html">Proyectos 7</a></li>
+              <li><a href="enfasis-1.html">Énfasis 1</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="urbanismo.html">Urbanismo</a>
+            <ul class="dropdown-menu">
+              <li><a href="urbanismo-1.html">Urbanismo 1</a></li>
+              <li><a href="urbanismo-2.html">Urbanismo 2</a></li>
+              <li><a href="espacio-publico.html">Espacio Público</a></li>
+              <li><a href="pae-analisis-parques.html">PAE Análisis Parques</a></li>
+              <li><a href="paisaje-y-proyecto.html">Paisaje y Proyecto</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="historia.html">Historia</a>
+            <ul class="dropdown-menu">
+              <li><a href="historia-1.html">Historia 1</a></li>
+              <li><a href="historia-2.html">Historia 2</a></li>
+              <li><a href="historia-3.html">Historia 3</a></li>
+              <li><a href="historia-4.html">Historia 4</a></li>
+              <li><a href="historia-5.html">Historia 5</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnicas-de-representacion.html">Técnicas de representación</a>
+            <ul class="dropdown-menu">
+              <li class="has-dropdown">
+                <a href="tecnicas-de-representacion-1.html">Técnicas de representación 1</a>
+                <ul class="dropdown-menu">
+                  <li><a href="dibujo-arquitectonico.html">Dibujo Arquitectonico</a></li>
+                  <li><a href="dibujo-a-mano-alzada.html">Dibujo a mano alzada</a></li>
+                  <li><a href="exploracion-grafica.html">Exploración Grafica</a></li>
+                </ul>
+              </li>
+              <li><a href="tecnicas-de-representacion-2.html">Técnicas de representación 2</a></li>
+              <li><a href="tecnicas-de-representacion-3.html">Técnicas de representación 3</a></li>
+              <li><a href="3d-y-4d.html">3D y 4D</a></li>
+              <li><a href="introduccion-al-uso-de-bim.html">Introducción al uso de BIM</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="tecnologia.html">Tecnología</a>
+            <ul class="dropdown-menu">
+              <li><a href="tecnologia-1.html">Tecnología 1</a></li>
+              <li><a href="tecnologia-2.html">Tecnología 2</a></li>
+              <li><a href="tecnologia-3.html">Tecnología 3</a></li>
+              <li><a href="tecnologia-4.html">Tecnología 4</a></li>
+              <li><a href="tecnologia-5.html">Tecnología 5</a></li>
+              <li><a href="tecnologia-6.html">Tecnología 6</a></li>
+              <li><a href="tecnologia-7.html">Tecnología 7</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="otros-trabajos.html" class="active">Otros Trabajos</a>
+            <ul class="dropdown-menu">
+              <li><a href="bioclimatica.html">Bioclimática</a></li>
+              <li><a href="diseno-en-guadua.html">Diseño en Guadua</a></li>
+              <li><a href="arquitectura-historia-y-cine.html">Arquitectura Historia y Cine</a></li>
+              <li><a href="laboratorio-de-tecnologia.html">Laboratorio de Tecnología</a></li>
+              <li><a href="introduccion-a-la-arquitectura.html">Introducción a la Arquitectura</a></li>
+              <li><a href="diseno-independientes.html" class="active">Diseño Independientes</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="di-edge-banner" aria-label="Diseño de mobiliario, espacios e ideas">
+    <h1 class="di-edge-banner-title">DISEÑO DE MOBILIARIO - ESPACIOS - IDEAS</h1>
+  </section>
+
+  <main class="page-main">
+    <div class="guadua-wrapper">
+      <section aria-labelledby="di-titulo">
+        <h2 id="di-titulo" class="guadua-section-title">DISEÑOS INDEPENDIENTES</h2>
+        <div class="guadua-top-grid">
+          <div class="guadua-panel">
+            <span class="guadua-badge">OTROS TRABAJOS</span>
+            <p>
+              Mi experiencia en trabajos independientes ha sido un puente clave entre la teoría académica y la arquitectura del día a día. A través de encargos en diseño interior —con especial énfasis en cocinas—, viviendas rurales/urbanas y proyectos comerciales, he aprendido a trabajar con restricciones reales de espacio y recursos.
+            </p>
+            <p>
+              Cada proyecto ha fortalecido mi capacidad para realizar levantamientos precisos, pulir e interpretar bocetos preliminares de los clientes y transformar sus ideas en propuestas 3D claras, funcionales y ejecutables.
+            </p>
+          </div>
+          <div class="guadua-photo-box">
+            <img src="assets/di-intro-render.png" alt="Diseños independientes — Propuesta espacial" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      <hr class="guadua-divider" />
+
+      <!-- PROYECTO 1: BELLA VISTA -->
+      <section aria-labelledby="bella-vista-titulo">
+        <h2 id="bella-vista-titulo" class="guadua-section-title">BELLA VISTA</h2>
+        <div class="di-project-grid">
+          <div class="di-desc-box">
+            <span class="di-location">Cuchilla del Salado</span>
+            <p>
+              Proyecto en el que se desarrolló el modelado 3D y la planimetría para orientar la toma de decisiones sobre elementos y distribuciones espaciales. A partir del diseño preconcebido por los propietarios, se formularon recomendaciones para los distintos espacios y se generó el modelo 3D con sus respectivas imágenes de apoyo.
+            </p>
+          </div>
+
+          <div class="di-media-slot">
+            <div class="di-video-fallback">
+              <div class="di-video-fallback-title">Video / Modelo 3D — Bella Vista</div>
+              <div class="di-video-fallback-note">Espacio reservado para insertar el enlace o modelo 3D de Bella Vista.</div>
+            </div>
+          </div>
+
+          <div class="di-carousel" data-carousel>
+            <div class="di-carousel-stage">
+              <figure class="di-slide is-active"><img src="assets/bella-vista-01.jpg" alt="Bella Vista — Imagen 1" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/bella-vista-02.jpg" alt="Bella Vista — Imagen 2" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/bella-vista-03.jpg" alt="Bella Vista — Imagen 3" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/bella-vista-04.jpg" alt="Bella Vista — Imagen 4" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/bella-vista-05.jpg" alt="Bella Vista — Imagen 5" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/bella-vista-06.jpg" alt="Bella Vista — Imagen 6" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/bella-vista-07.jpg" alt="Bella Vista — Imagen 7" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/bella-vista-08.jpg" alt="Bella Vista — Imagen 8" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/bella-vista-09.jpg" alt="Bella Vista — Imagen 9" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/bella-vista-10.jpg" alt="Bella Vista — Imagen 10" loading="lazy" /></figure>
+              <button type="button" class="di-carousel-btn di-carousel-prev" aria-label="Imagen anterior">&lt;</button>
+              <button type="button" class="di-carousel-btn di-carousel-next" aria-label="Siguiente imagen">&gt;</button>
+            </div>
+            <div class="di-carousel-footer">
+              <div class="di-carousel-dots" aria-label="Selector de imagen"></div>
+              <span class="di-counter">1 / 10</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="guadua-divider" />
+
+      <!-- PROYECTO 2: COCINA CABLE MIX -->
+      <section aria-labelledby="cable-mix-titulo">
+        <h2 id="cable-mix-titulo" class="guadua-section-title">COCINA CABLE MIX</h2>
+        <div class="di-project-grid">
+          <div class="di-desc-box">
+            <span class="di-location">Sector Terminal - Cable Aéreo | Manizales</span>
+            <p>
+              Ubicado en un punto estratégico de alta concurrencia, este encargo responde a la necesidad de revitalizar la presencia comercial del restaurante frente a su entorno urbano. La propuesta transforma la relación del local con el flujo diario de visitantes mediante una distribución más acogedora, materiales duraderos de fácil mantenimiento y una propuesta cromática y lumínica que aporta calidez al espacio, ofreciendo un refugio cómodo dentro del ajetreo del sector.
+            </p>
+          </div>
+
+          <div class="di-media-slot">
+            <div class="sketchfab-embed-wrapper">
+              <iframe title="Cocina Cable Mix" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/a2a20ac6154b4e99b9bc1758b7b39e86/embed"></iframe>
+            </div>
+          </div>
+
+          <div class="di-carousel" data-carousel>
+            <div class="di-carousel-stage">
+              <figure class="di-slide is-active"><img src="assets/image2_orig.png" alt="Cocina Cable MIX — Imagen 1" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/image3_orig.png" alt="Cocina Cable MIX — Imagen 2" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/image4_orig.png" alt="Cocina Cable MIX — Imagen 3" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/image5_orig.png" alt="Cocina Cable MIX — Imagen 4" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/image6_orig.png" alt="Cocina Cable MIX — Imagen 5" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/image7_orig.png" alt="Cocina Cable MIX — Imagen 6" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/image8_orig.png" alt="Cocina Cable MIX — Imagen 7" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/image9_orig.png" alt="Cocina Cable MIX — Imagen 8" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/image10_orig.png" alt="Cocina Cable MIX — Imagen 9" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/image11_orig.png" alt="Cocina Cable MIX — Imagen 10" loading="lazy" /></figure>
+              <button type="button" class="di-carousel-btn di-carousel-prev" aria-label="Imagen anterior">&lt;</button>
+              <button type="button" class="di-carousel-btn di-carousel-next" aria-label="Siguiente imagen">&gt;</button>
+            </div>
+            <div class="di-carousel-footer">
+              <div class="di-carousel-dots" aria-label="Selector de imagen"></div>
+              <span class="di-counter">1 / 10</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="guadua-divider" />
+
+      <!-- PROYECTO 3: COCINA LINEAL -->
+      <section aria-labelledby="cocina-lineal-titulo">
+        <h2 id="cocina-lineal-titulo" class="guadua-section-title">COCINA LINEAL</h2>
+        <div class="di-project-grid">
+          <div class="di-desc-box">
+            <span class="di-location">Manizales, Colombia</span>
+            <p>
+              Este proyecto aborda la delimitación y aprovechamiento eficiente de un espacio multifuncional reducido. Frente a la fricción espacial entre la cocina y la zona de ropas, se diseñó un límite arquitectónico limpio que otorga independencia a cada uso sin saturar el pasillo. A través de un uso coherente de materiales y tonos afines, la intervención logra un ambiente equilibrado, ordenado y adaptado a la dinámica cotidiana del apartamento.
+            </p>
+          </div>
+
+          <div class="di-media-slot">
+            <div class="sketchfab-embed-wrapper">
+              <iframe title="Cocina Líneal" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/a2641e0ed5e64ee99fd7cc937abd9f83/embed"></iframe>
+            </div>
+          </div>
+
+          <div class="di-carousel" data-carousel>
+            <div class="di-carousel-stage">
+              <figure class="di-slide is-active"><img src="assets/cocinalinealo1_orig.png" alt="Cocina Lineal — Imagen 1" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/cocinalinealo1-2_orig.png" alt="Cocina Lineal — Imagen 2" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/cocinalinealo1-3_orig.png" alt="Cocina Lineal — Imagen 3" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/cocinalinealo1-4_orig.png" alt="Cocina Lineal — Imagen 4" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/cocinalinealo2_orig.png" alt="Cocina Lineal — Imagen 5" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/cocinalinealo2-1_orig.png" alt="Cocina Lineal — Imagen 6" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/cocinalinealo2-2_orig.png" alt="Cocina Lineal — Imagen 7" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/cocinalinealo2-3_orig.png" alt="Cocina Lineal — Imagen 8" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/cocinalinealo2-4_orig.png" alt="Cocina Lineal — Imagen 9" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/cocinalinealo3-1_orig.png" alt="Cocina Lineal — Imagen 10" loading="lazy" /></figure>
+              <button type="button" class="di-carousel-btn di-carousel-prev" aria-label="Imagen anterior">&lt;</button>
+              <button type="button" class="di-carousel-btn di-carousel-next" aria-label="Siguiente imagen">&gt;</button>
+            </div>
+            <div class="di-carousel-footer">
+              <div class="di-carousel-dots" aria-label="Selector de imagen"></div>
+              <span class="di-counter">1 / 10</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="guadua-divider" />
+
+      <!-- PROYECTO 4: RISARALDA BAR -->
+      <section aria-labelledby="risaralda-bar-titulo">
+        <h2 id="risaralda-bar-titulo" class="guadua-section-title">RISARALDA BAR</h2>
+        <div class="di-project-grid">
+          <div class="di-desc-box">
+            <span class="di-location">Risaralda, Caldas</span>
+            <p>
+              Proyecto de interiorismo residencial enfocado en la activación de una zona residual bajo el flujo de las escaleras. El diseño transforma un vacío subutilizado en un punto de encuentro social e íntimo, integrando de forma eficiente una cava de vinos y una estación de café. Mediante un mobiliario a medida y una cuidada selección de acabados, la intervención logra un aprovechamiento óptimo del espacio, agregando valor funcional y estético a la vivienda.
+            </p>
+          </div>
+
+          <div class="di-media-slot">
+            <div class="sketchfab-embed-wrapper">
+              <iframe title="Cocina Risaralda" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/7bd8589b246c4947b0c00146a1ab80a0/embed"></iframe>
+            </div>
+          </div>
+
+          <div class="di-carousel" data-carousel>
+            <div class="di-carousel-stage">
+              <figure class="di-slide is-active"><img src="assets/imagebar1_orig.png" alt="Risaralda Bar — Imagen 1" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/imagebar2_orig.png" alt="Risaralda Bar — Imagen 2" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/imagebar3_orig.png" alt="Risaralda Bar — Imagen 3" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/imagebar4_orig.png" alt="Risaralda Bar — Imagen 4" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/imagebar5_orig.png" alt="Risaralda Bar — Imagen 5" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/imagebar6_orig.png" alt="Risaralda Bar — Imagen 6" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/imagebar7_orig.png" alt="Risaralda Bar — Imagen 7" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/imagebar8_orig.png" alt="Risaralda Bar — Imagen 8" loading="lazy" /></figure>
+              <button type="button" class="di-carousel-btn di-carousel-prev" aria-label="Imagen anterior">&lt;</button>
+              <button type="button" class="di-carousel-btn di-carousel-next" aria-label="Siguiente imagen">&gt;</button>
+            </div>
+            <div class="di-carousel-footer">
+              <div class="di-carousel-dots" aria-label="Selector de imagen"></div>
+              <span class="di-counter">1 / 8</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="guadua-divider" />
+
+      <!-- PROYECTO 5: CASA AL REVÉS - SAI -->
+      <section aria-labelledby="casa-sai-titulo">
+        <h2 id="casa-sai-titulo" class="guadua-section-title">CASA AL REVÉS - SAI</h2>
+        <div class="di-project-grid">
+          <div class="di-desc-box">
+            <span class="di-location">Isla de San Andrés, Colombia</span>
+            <p>
+              Este proyecto aborda la conceptualización espacial de un nuevo punto de interés gastronómico y de ocio en la isla. La propuesta busca aprovechar la brisa y las vistas marinas mientras ofrece un entorno interactivo mediante espacios y áreas de restaurante totalmente ambientados al revés. El encargo se enfocó en materializar el concepto inicial del cliente, transformando su visión en modelos 3D y planos preliminares aptos para la validación del proyecto.
+            </p>
+          </div>
+
+          <div class="di-media-slot">
+            <div class="di-video-fallback">
+              <div class="di-video-fallback-title">Recorrido / Video — Casa Al revés - Sai</div>
+              <div class="di-video-fallback-note">El reproductor embebido devolvió Error 153; puedes ver el video directamente en YouTube.</div>
+              <a href="https://youtu.be/JNx8Qtk_ai0" target="_blank" rel="noopener noreferrer" class="di-video-link">Ver video en YouTube</a>
+            </div>
+          </div>
+
+          <div class="di-carousel" data-carousel>
+            <div class="di-carousel-stage">
+              <figure class="di-slide is-active"><img src="assets/image2casasai-000_orig.png" alt="Casa Al revés - Sai — Imagen 1" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/image3casasai_orig.png" alt="Casa Al revés - Sai — Imagen 2" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/image4casasai_orig.png" alt="Casa Al revés - Sai — Imagen 3" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/image5casasai_orig.png" alt="Casa Al revés - Sai — Imagen 4" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/image6casasai_orig.png" alt="Casa Al revés - Sai — Imagen 5" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/image7casasai_orig.png" alt="Casa Al revés - Sai — Imagen 6" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/image8casasai_orig.png" alt="Casa Al revés - Sai — Imagen 7" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/image9casasai_orig.png" alt="Casa Al revés - Sai — Imagen 8" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/image10casasai_orig.png" alt="Casa Al revés - Sai — Imagen 9" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/image11casasai_orig.png" alt="Casa Al revés - Sai — Imagen 10" loading="lazy" /></figure>
+              <figure class="di-slide"><img src="assets/image24casasai.png" alt="Casa Al revés - Sai — Imagen 11" loading="lazy" /></figure>
+              <button type="button" class="di-carousel-btn di-carousel-prev" aria-label="Imagen anterior">&lt;</button>
+              <button type="button" class="di-carousel-btn di-carousel-next" aria-label="Siguiente imagen">&gt;</button>
+            </div>
+            <div class="di-carousel-footer">
+              <div class="di-carousel-dots" aria-label="Selector de imagen"></div>
+              <span class="di-counter">1 / 11</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="guadua-divider" />
+
+      <div class="di-cta-wrap">
+        <a href="tecnologia-1.html" class="di-cta-btn">Let's start your project today</a>
+      </div>
+
+      <hr class="guadua-divider" />
+
+      <nav class="guadua-pager" aria-label="Navegación entre subpáginas">
+        <a href="introduccion-a-la-arquitectura.html" aria-label="Anterior">&lt;</a>
+        <a href="otros-trabajos.html" aria-label="Siguiente">&gt;</a>
+      </nav>
+
+      <hr class="guadua-divider" />
+
+      <div class="di-credits">
+        © LOS CONTENIDOS DE ESTE PORTAFOLIO SON PROPIEDAD DE JACOBO HIDALGO RAMIREZ,<br />
+        ESTUDIANTE DE ARQUITECTURA UNIVERSIDAD NACIONAL DE COLOMBIA SEDE MANIZALES.
+      </div>
+    </div>
+  </main>
+
+  <div id="lightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">&times;</button>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Portafolio Académico de Arquitectura — Universidad Nacional de Colombia, Sede Manizales.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const toggle = document.querySelector('.nav-toggle');
+      const nav = document.querySelector('.main-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          const isOpen = nav.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      document.querySelectorAll('[data-carousel]').forEach(function (carousel) {
+        const slides = Array.from(carousel.querySelectorAll('.di-slide'));
+        const prevBtn = carousel.querySelector('.di-carousel-prev');
+        const nextBtn = carousel.querySelector('.di-carousel-next');
+        const dotsWrap = carousel.querySelector('.di-carousel-dots');
+        const counter = carousel.querySelector('.di-counter');
+        let currentIndex = 0;
+
+        if (!slides.length) return;
+
+        const dots = slides.map(function (_, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'di-dot' + (idx === 0 ? ' is-active' : '');
+          btn.setAttribute('aria-label', 'Ir a imagen ' + (idx + 1));
+          btn.addEventListener('click', function () {
+            goToSlide(idx);
+          });
+          if (dotsWrap) dotsWrap.appendChild(btn);
+          return btn;
+        });
+
+        function goToSlide(index) {
+          currentIndex = (index + slides.length) % slides.length;
+          slides.forEach(function (slide, i) {
+            slide.classList.toggle('is-active', i === currentIndex);
+          });
+          dots.forEach(function (dot, i) {
+            dot.classList.toggle('is-active', i === currentIndex);
+          });
+          if (counter) {
+            counter.textContent = (currentIndex + 1) + ' / ' + slides.length;
+          }
+        }
+
+        if (prevBtn) {
+          prevBtn.addEventListener('click', function () {
+            goToSlide(currentIndex - 1);
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () {
+            goToSlide(currentIndex + 1);
+          });
+        }
+      });
+
+      const modal = document.getElementById('lightboxModal');
+      const modalImg = document.getElementById('lightboxImg');
+      const closeBtn = document.getElementById('lightboxClose');
+
+      document.querySelectorAll('.guadua-photo-box img, .di-slide img').forEach(function (img) {
+        img.addEventListener('click', function () {
+          modalImg.src = img.currentSrc || img.src;
+          modalImg.alt = img.alt || 'Imagen ampliada';
+          modal.classList.add('is-open');
+        });
+      });
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modalImg.src = '';
+      }
+
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
